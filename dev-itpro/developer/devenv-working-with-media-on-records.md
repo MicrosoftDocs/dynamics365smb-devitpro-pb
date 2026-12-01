@@ -128,7 +128,7 @@ MediaTargetTable.Modify(true);
 This example will create a new media set that contains the shared media object references. When you delete the media set (by deleting the MediaTargetTable record), the runtime will detect that the media object is used in multiple media sets, so it won't delete the media objects. The media objects might eventually be deleted when the runtime can't find other references. 
 
 > [!IMPORTANT]  
-> The simple field copy statement `mediaTargetTable.MediaSetField := mediaSourceTable.MediaSetField;` can only be used if `mediaTargetTable`is declared as the same record subtype as `mediaSourceTable`, and the target and source field IDs are the same.  
+> The simple field copy statement `mediaTargetTable.MediaSetField := mediaSourceTable.MediaSetField;` compiles and runs for any record type and field ID, and the target field keeps the media set after `Modify` and `Get`. But the runtime looks for other references to a media object only in the same field of the same table, as described in [Automatic deletion of unused Media objects](#automatic-deletion-of-unused-media-objects). So only use the statement if `mediaTargetTable` is declared as the same record subtype as `mediaSourceTable`, and the target and source field IDs are the same. In other cases, use the `Insert` method as shown in the example.  
 
 ## Changing an RDLC report to use Media fields instead of BLOB fields
 
