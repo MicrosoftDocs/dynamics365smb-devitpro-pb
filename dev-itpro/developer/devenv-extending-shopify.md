@@ -31,7 +31,7 @@ If you build apps for other merchants, join the [Shopify Partner Program](https:
 
 ### Registering the Shopify app
 
-Follow [Create apps using the Dev Dashboard](https://shopify.dev/docs/apps/build/dev-dashboard/create-apps-using-dev-dashboard) to create your app, release a version, and install it on a development store. Keep the **Client ID** and **Client secret** from the app's **Settings** page for the connector changes below.
+Follow [Create apps using the Dev Dashboard](https://shopify.dev/docs/apps/build/dev-dashboard/create-apps-using-dev-dashboard) to create your app. Configure the connector-specific redirect URL and scopes described below before releasing a version and installing it on a development store. Keep the **Client ID** and **Client secret** from the app's **Settings** page for the connector changes below.
 
 In the app's **Allowed redirection URL(s)** field, enter the connector's OAuth redirect URL. Use the exact value returned by [GetDefaultRedirectURL()](/dynamics365/business-central/application/system-application/codeunit/system.security.authentication.oauth2#getdefaultredirecturl). Development URLs use the format `<Server>[:port]/<ServerInstance>/OauthLanding.htm`, for example, `https://bc-shopify.westeurope.cloudapp.azure.com/BC/OauthLanding.htm` or `https://localhost:48900/BC/OAuthLanding.htm`.
 
