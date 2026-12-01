@@ -270,11 +270,11 @@ The following AL code shows how value sets in a `case` statement are evaluated i
 MyCode := 'ABC';  
 case MyCode of  
     'abc':  
-        message('This message is not displayed.');   
+        message('This message is displayed.');   
     'def':  
         message('This message is not displayed.');  
     else  
-        message('The value set does not match the expression.');
+        message('This message is not displayed.');
 end;
 ```
 
@@ -285,7 +285,7 @@ var
     MyCode : Code[10];
 ```  
 
-The value set 'abc' isn't converted because the evaluated expression MyCode is a code variable.  
+Because the evaluated expression MyCode is a `Code` variable, the value set 'abc' is converted to `Code`, which makes it 'ABC'. It matches MyCode, so the first message is displayed. If MyCode were a `Text` variable, 'abc' wouldn't be converted and wouldn't match 'ABC'.
 
 ## AL repetitive statements
 
