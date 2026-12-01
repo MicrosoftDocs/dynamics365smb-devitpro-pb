@@ -44,7 +44,7 @@ An instance of the [FieldRef](fieldref-data-type.md) data type.
 
 If you omit NewValue, the method returns the current value of the field.  
   
-If you want to format the value of a FieldRef you must use `Format(FieldRef)` instead of `Format(FieldRef.Value)`.  
+`Format(FieldRef)` and `Format(FieldRef.Value)` return the same text. Neither one uses the DecimalPlaces property of the field. For example, for a Decimal field with `DecimalPlaces = 2:2` and the value 1234.5, `Format(Rec.Field)` returns 1,234.50, but `Format(FieldRef)` and `Format(FieldRef.Value)` both return 1,234.5.  
   
 ## Example
 
