@@ -33,7 +33,7 @@ PrintOnlyIfDetail = true;
   
 ## Remarks  
 
-This property has no effect on a data item that does not have any child data items. If this property is **false** and there is no record in the child data item that corresponds to the current record in the parent data item, then the report prints data from the current record in the parent data item, even though there is no data for the child data item. If this property is **true** and there is no record in the child data item that corresponds to the current record in the parent data item, then the report does not print data from the current record in the parent data item.  
+If this property is **true** on a data item that doesn't have any child data items, the report doesn't print any data from that data item. If this property is **false** and there is no record in the child data item that corresponds to the current record in the parent data item, then the report prints data from the current record in the parent data item, even though there is no data for the child data item. If this property is **true** and there is no record in the child data item that corresponds to the current record in the parent data item, then the report does not print data from the current record in the parent data item.  
   
 If there are more than two data items, then the report iterates through each parent-child relationship in the same way.  
   
