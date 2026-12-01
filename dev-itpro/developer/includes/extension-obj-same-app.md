@@ -6,7 +6,7 @@ From runtime 13.0 and onwards, large applications have the ability to maintain a
 
 When table extensions live in the same app as their target, their fields and keys are integrated into the base table. This integration eliminates the need for SQL-joins during runtime. 
 
-All types of extension objects; enums, pages, reports, tables, and XMLports, can coexist with their target within the same app. This allows for various combinations, such as a single table with its table extension, a single page with multiple page extensions, multiple enum extensions, and so forth. This flexibility supports a wide range of application structures and functionalities.
+From runtime 13.0, supported extension objects can coexist with their targets in the same app. For example, an app can contain a table and its table extension, a page and multiple page extensions, or an enum and its enum extensions. This flexibility supports a wide range of application structures and functionalities.
 
 Permitting extension objects to coexist with their target within the same app is useful for nondisruptive code refactoring within an app. It allows for dividing objects into modules based on specific functionalities, or for preparing to move objects into a separate app in anticipation of future releases.
 
