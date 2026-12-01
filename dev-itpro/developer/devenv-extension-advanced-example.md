@@ -1,16 +1,17 @@
 ---
 author: SusanneWindfeldPedersen
 title: Building an Advanced Sample Extension
-description: Includes code for an advanced example extension using Business Central and AL in Visual Studio Code.
-ms.date: 12/29/2022
+description: Build an advanced Customer Rewards extension in AL for Business Central, using tables, pages, events, and installation code to prepare for tests.
+ms.date: 11/30/2026
 ms.topic: concept-article
 ms.author: solsen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 
 # Building an advanced sample extension
 
-It's required to submit tests with your extension in order to pass validation. This walkthrough builds an advanced sample extension, which is used as the foundation for writing a test, which you can read about in the [Test the advanced sample extension](devenv-extension-advanced-example-test.md) article. If you're new to building extensions, we suggest that you get familiar with [Building your first sample extension that uses new objects and extension objects](devenv-extension-example.md). 
+Automated testing is strongly recommended for Marketplace extensions, but you aren't required to submit a test package with your extension. This walkthrough builds an advanced sample extension, which is used as the foundation for writing a test, which you can read about in the [Test the advanced sample extension](devenv-extension-advanced-example-test.md) article. If you're new to building extensions, we suggest that you get familiar with [Building your first sample extension that uses new objects and extension objects](devenv-extension-example.md).
 
 Learn more about submitting your app to Marketplace in [Checklist for submitting your app](devenv-checklist-submission.md).
 
@@ -20,19 +21,21 @@ This walkthrough guides you through all the steps that you must follow to create
 
 This walkthrough illustrates the following tasks:
 
-- Developing a sample extension that uses codeunits, tables, card pages, list pages, navigate page (Assisted Setup) actions, and events and it includes tooltips and links to context-sensitive Help.  
+- Developing a sample extension that uses codeunits, tables, card pages, list pages, navigate page (Assisted Setup) actions, and events and it includes tooltips and links to context-sensitive Help.
 
-- Creating extension objects that can be used to modify page and table objects.  
+- Creating extension objects that can be used to modify page and table objects.
 
-- Initializing the database during the installation of the extension.  
+- Initializing the database during the installation of the extension.
 
-- Developing a sample test that tests external calls to a service, events, permissions, actions, navigate page (Assisted Setup), and other modified pages.  
+The companion [Test the advanced sample extension](devenv-extension-advanced-example-test.md) walkthrough covers these tasks:
 
-- Running the sample test using the Test Tool.  
+- Developing a sample test for external service calls, events, permissions, actions, Assisted Setup, and other modified pages.
+
+- Running the sample test using the Test Tool.
 
 ## Prerequisites
 
-To complete this walkthrough, you need: 
+To complete this walkthrough, you need:
 
 - The [!INCLUDE[d365fin_long_md](includes/d365fin_long_md.md)] tenant
 - Visual Studio Code
@@ -42,19 +45,19 @@ Learn more about how to get started with your first extension for [!INCLUDE[d365
 
 ## Customer Rewards extension overview
 
-This sample extension enables the ability to set up any number of reward levels and the minimum number of rewards points required to attain that level. When the sample extension is installed, customers begin to accrue one reward point per sales order. When no reward levels are set up, the customer's reward level is set to 'NONE' even though the customer might have reward points. To begin using the sample extension, the user must accept the extension terms and activate the extension by entering a valid activation code using the **Customer Rewards Assisted Setup Wizard**. Following all the steps of this walkthrough allows you to publish the extension on your tenant and create a possible new feature for your customers. 
+This sample extension enables the ability to set up any number of reward levels and the minimum number of rewards points required to attain that level. The sample increments the sell-to customer's reward points when its sales-document release subscriber runs for a document whose status is `Released`. It doesn't enforce one point per sales order. When no reward levels are set up, the customer's reward level is set to 'NONE' even though the customer might have reward points. To begin using the sample extension, the user must accept the extension terms and activate the extension by entering a valid activation code using the **Customer Rewards Assisted Setup Wizard**. Following all the steps of this walkthrough allows you to publish the extension on your tenant and create a possible new feature for your customers.
 
 ## Developing the sample Customer Rewards extension
 
-In the following section, you're adding the objects that are needed for the Customer Rewards extension. 
+In the following section, you're adding the objects that are needed for the Customer Rewards extension.
 
 ### Customer Rewards table objects
 
-First, we get started with the table objects that store the data. 
+First, we get started with the table objects that store the data.
 
 #### Reward Level table object
 
-The following code adds a new table 50100 **Reward Level** for storing reward level information set up by the user. The table consists of two fields: **Level** and **Minimum Reward Points**. 
+The following code adds a new table 50100 **Reward Level** for storing reward level information set up by the user. The table consists of two fields: **Level** and **Minimum Reward Points**.
 
 ```AL
 table 50100 "Reward Level" 
@@ -103,9 +106,9 @@ table 50100 "Reward Level"
 } 
 ```
 
-#### Activation Code Information table object 
+#### Activation Code Information table object
 
-The following code adds a new table 50101 **Activation Code Information** for storing activation information for the extension. The table consists of three fields: **ActivationCode**, **Date Activated**, and **Expiration Date**. 
+The following code adds a new table 50101 **Activation Code Information** for storing activation information for the extension. The table consists of three fields: **ActivationCode**, **Date Activated**, and **Expiration Date**.
 
 ```AL
 table 50101 "Activation Code Information" 
@@ -138,7 +141,7 @@ table 50101 "Activation Code Information"
 }
 ``` 
 
-#### Customer Rewards Mgt. Setup table object 
+#### Customer Rewards Mgt. Setup table object
 
 The following code adds a new table 50102 **Customer Rewards Mgt. Setup** for storing information about the codeunit that should be used to handle events in the extension. This enables us to mock events in our sample test. The table consists of two fields: **Primary Key** and **Customer Rewards Ext. Mgt. Codeunit ID**.
 
@@ -167,18 +170,18 @@ table 50102 "Customer Rewards Mgt. Setup"
 } 
 ```
 
-### Customer Rewards table extension objects 
+### Customer Rewards table extension objects
 
-#### Customer table extension object 
+#### Customer table extension object
 
-The **Customer** table, like many other tables, is part of the [!INCLUDE[d365fin_long_md](includes/d365fin_long_md.md)] service and it can't be modified directly by developers. To add more fields or to change properties on this table, developers must create a new type of object; a table extension. The following code creates a table extension for the **Customer** table and adds the **RewardPoints** field. 
+The **Customer** table, like many other tables, is part of the [!INCLUDE[d365fin_long_md](includes/d365fin_long_md.md)] service and it can't be modified directly by developers. To add more fields or to change properties on this table, developers must create a table extension. The following code creates a table extension for the **Customer** table and adds the **RewardPoints** field. The field ID is for a new sample project. Don't renumber an existing deployed field without a data-migration plan.
 
 ```AL
 tableextension 50100 "CustomerTable Ext." extends Customer 
 { 
     fields 
     { 
-        field(10001; RewardPoints; Integer) 
+        field(50100; RewardPoints; Integer)
         { 
             MinValue = 0; 
         } 
@@ -188,11 +191,11 @@ tableextension 50100 "CustomerTable Ext." extends Customer
 
 ### Customer Rewards page objects
 
-For each page object, you can specify the target Help page that describes the feature that the page object is part of. The `ContextSensitiveHelpPage` property on the page object works together with the link that is specified in the app.json file. Learn more in [Configure context-sensitive help](../help/context-sensitive-help.md).  
+For each page object, you can specify the target Help page that describes the feature that the page object is part of. The `ContextSensitiveHelpPage` property on the page object works together with `contextSensitiveHelpUrl` in `app.json`. Set a nonempty base URL, such as `"contextSensitiveHelpUrl": "https://contoso.com/help/"`, before building this sample. The compiler appends `sales-rewards` to that base URL. Replace the example URL with your Help site. Learn more in [Configure context-sensitive help](../help/context-sensitive-help.md).
 
 #### Customer Rewards Wizard page object
 
-The following code adds the 50100 **Customer Rewards Wizard** page that enables the user to accept the terms for using the extension and activating the extension. The page consists of a welcome step, an activation step, and a finish step. The welcome step has a checkbox for the Terms of Use that must be enabled. The activation step has a text box where the activation code must be entered for validation. A valid activation code for this sample extension is any 14 character alphanumeric code. 
+The following code adds the 50100 **Customer Rewards Wizard** page that enables the user to accept the terms for using the extension and activating the extension. The page consists of a welcome step, an activation step, and a finish step. The welcome step has a checkbox for the Terms of Use that must be enabled. The activation step has a text box where the activation code must be entered for validation. The wizard requires a 14-character activation code. This sample returns a dummy success response; it doesn't validate the characters or contact an activation service.
 
 ```AL
 page 50100 "Customer Rewards Wizard" 
@@ -264,6 +267,7 @@ page 50100 "Customer Rewards Wizard"
 
                         field(EnableFeature; EnableCustomerRewards) 
                         { 
+                            ToolTip = 'Specifies whether you accept the terms for using Customer Rewards.';
                             ApplicationArea = All; 
                             MultiLine = true; 
                             Editable = true; 
@@ -299,11 +303,12 @@ page 50100 "Customer Rewards Wizard"
                     group(ActivationMessage) 
                     { 
                         Caption = ''; 
-                        InstructionalText = 'Enter your 14 digit activation code to continue'; 
+                        InstructionalText = 'Enter your 14-character activation code to continue';
                         Visible = SecondPageVisible; 
 
                         field(Activationcode; ActivationCode) 
                         { 
+                            ToolTip = 'Specifies the 14-character activation code for Customer Rewards.';
                             ApplicationArea = All; 
                             ShowCaption = false; 
                             Editable = true; 
@@ -384,12 +389,12 @@ page 50100 "Customer Rewards Wizard"
                         Error('Activation code cannot be blank.'); 
 
                     if Text.StrLen(ActivationCode) <> 14 then 
-                        Error('Activation code must have 14 digits.'); 
+                        Error('Activation code must have 14 characters.');
 
                     if CustomerRewardsExtMgt.ActivateCustomerRewards(ActivationCode) then 
                         NextStep(false) 
                     else 
-                        Error('Activation failed. Please check the activtion code you entered.'); 
+                        Error('Activation failed. Please check the activation code you entered.');
                 end; 
             } 
 
@@ -520,7 +525,7 @@ page 50100 "Customer Rewards Wizard"
 
 #### Rewards Level List page object
 
-The following code adds the 50101 **Rewards Level List** page that enables the user to view, edit, or add new reward levels and their corresponding minimum required points. The code example includes tooltips for controls and a relative link to context-sensitive Help.  
+The following code adds the 50101 **Rewards Level List** page that enables the user to view, edit, or add new reward levels and their corresponding minimum required points. The code example includes tooltips for controls and a relative link to context-sensitive Help.
 
 ```AL
 page 50101 "Rewards Level List"
@@ -564,11 +569,11 @@ page 50101 "Rewards Level List"
 } 
 ```
 
-### Customer Rewards page extension objects 
+### Customer Rewards page extension objects
 
 #### Customer card page extension object
 
-A page extension object can be used to add new functionality to pages that are part of the [!INCLUDE[d365fin_long_md](includes/d365fin_long_md.md)] service. The following page extension object extends the **Customer Card** page object by adding two field controls: **RewardLevel** and **RewardPoints** after the **Name** field control on the page. The fields are added in the layout section. 
+A page extension object can be used to add new functionality to pages that are part of the [!INCLUDE[d365fin_long_md](includes/d365fin_long_md.md)] service. The following page extension object extends the **Customer Card** page object by adding two field controls: **RewardLevel** and **RewardPoints** after the **Name** field control on the page. The fields are added in the layout section.
 
 ```AL
 pageextension 50100 "Customer Card Ext." extends "Customer Card" 
@@ -609,10 +614,10 @@ pageextension 50100 "Customer Card Ext." extends "Customer Card"
         RewardLevel: Text; 
 } 
 ```
- 
+
 #### Customer list page extension object
 
-A page extension object can be used to add new functionality to pages that are part of the [!INCLUDE[d365fin_long_md](includes/d365fin_long_md.md)] service. The following page extension object extends the **Customer List** page object by adding one action control; **Reward Levels** to the **Customer** group on the page. 
+A page extension object can be used to add new functionality to pages that are part of the [!INCLUDE[d365fin_long_md](includes/d365fin_long_md.md)] service. The following page extension object extends the **Customer List** page object by adding one action control; **Reward Levels** to the **Customer** group on the page.
 
 ```AL
 pageextension 50101 "Customer List Ext." extends "Customer List" 
@@ -649,12 +654,12 @@ pageextension 50101 "Customer List Ext." extends "Customer List"
         CustomerRewardsExtMgt: Codeunit "Customer Rewards Ext. Mgt."; 
 } 
 ```
- 
-### Customer Rewards codeunit objects 
+
+### Customer Rewards codeunit objects
 
 #### Customer Rewards Install Logic codeunit object
 
-The following code adds the 50100 **Customer Rewards Install Logic** codeunit that initializes the default codeunit that will be used for handling events. Because this is an install codeunit, it has its **Subtype** property set to **Install**. The **OnInstallAppPerCompany** trigger is run when the extension is installed for the first time and the same version is reinstalled. 
+The following code adds the 50100 **Customer Rewards Install Logic** codeunit that initializes the default codeunit that will be used for handling events. Because this is an install codeunit, it has its **Subtype** property set to **Install**. The **OnInstallAppPerCompany** trigger is run when the extension is installed for the first time and the same version is reinstalled.
 
 ```AL
 codeunit 50100 "Customer Rewards Install Logic" 
@@ -679,11 +684,11 @@ codeunit 50100 "Customer Rewards Install Logic"
     end; 
 } 
 ```
- 
+
 #### Customer Rewards Ext. Mgt. codeunit object
 
-The 50101 **Customer Rewards Ext. Mgt.**  codeunit encapsulates most of the logic and functionality required for the Customer Rewards extension. This codeunit contains examples of how we can use events to react to specific actions or behavior that occurs within our extension. In this sample extension, there's the need to make a call to an external service or API to validate activation codes entered by the user. Typically, you might do this by defining procedures that take in the activation code and then make calls to the API. Instead of using that approach, we use events in AL. Let us look at the following code from the codeunit. 
- 
+The 50101 **Customer Rewards Ext. Mgt.** codeunit encapsulates most of the logic and functionality required for the Customer Rewards extension. This codeunit contains examples of how we can use events to react to specific actions or behavior that occurs within our extension. The sample publishes an event at the activation-service boundary. Its default handler uses a dummy response, which you can replace with a real service call or a test implementation. Typically, you might call an API directly from an activation procedure. Instead of using that approach, we use events in AL. The following code shows this event boundary.
+
 ```AL
     // Activates Customer Rewards if activation code is validated successfully  
     procedure ActivateCustomerRewards(ActivationCode: Text): Boolean
@@ -746,14 +751,14 @@ The 50101 **Customer Rewards Ext. Mgt.**  codeunit encapsulates most of the 
         exit(true); 
     end; 
 ```
- 
-We define an event publisher method **OnGetActivationCodeStatusFromServer** that accepts the activation code entered by the user as a parameter, and, a subscriber method **OnGetActivationCodeStatusFromServerSubscriber** to listen for and handle the event. When the **ActivateCustomerRewards** procedure is run, the **OnGetActivationCodeStatusFromServer** event is raised. Because the **EventSubscriberInstance** property for the codeunit is set to **Static-Automatic** by default, the **OnGetActivationCodeStatusFromServerSubscriber** procedure is called. In this procedure, we handle the raised event by first checking if the current codeunit has been defined for handling this event. If the codeunit can handle the event, the **GetHttpResponse** helper procedure is called to validate the activation code. Depending on the response, Customer Rewards is activated or not. 
 
-By using events when the extension makes external calls to a service, we're able to mock the behavior of what happens when events are raised. This becomes useful when writing tests for the extension. 
+We define an event publisher method `OnGetActivationCodeStatusFromServer` that accepts the activation code entered by the user as a parameter, and a subscriber method `OnGetActivationCodeStatusFromServerSubscriber` to listen for and handle the event. When the `ActivateCustomerRewards` procedure is run, the `OnGetActivationCodeStatusFromServer` event is raised. Because the `EventSubscriberInstance` property for the codeunit is set to `Static-Automatic` by default, the `OnGetActivationCodeStatusFromServerSubscriber` procedure is called. In this procedure, we handle the raised event by first checking if the current codeunit has been defined for handling this event. If the codeunit can handle the event, the `GetHttpResponse` helper procedure returns a dummy response for the activation code. Depending on the response, Customer Rewards is activated or not.
 
-Learn more about events in [Events](devenv-events-in-al.md). 
+By using events when the extension makes external calls to a service, we're able to mock the behavior of what happens when events are raised. This becomes useful when writing tests for the extension.
 
-Below is the full code for this codeunit. 
+Learn more about events in [Events](devenv-events-in-al.md).
+
+Below is the full code for this codeunit.
 
 ```AL
 codeunit 50101 "Customer Rewards Ext. Mgt." 
@@ -879,7 +884,7 @@ codeunit 50101 "Customer Rewards Ext. Mgt."
         exit(true); 
     end; 
 
-    // Subcribes to the OnAfterReleaseSalesDoc event and increases reward points for the sell to customer in posted sales order 
+    // Subscribes to OnAfterReleaseSalesDoc and increments the sell-to customer's reward points when the document status is Released.
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Sales Document", 'OnAfterReleaseSalesDoc', '', false, false)] 
     local procedure OnAfterReleaseSalesDocSubscriber(var SalesHeader: Record "Sales Header"; PreviewMode: Boolean; LinesWereModified: Boolean)
     var 
@@ -889,7 +894,7 @@ codeunit 50101 "Customer Rewards Ext. Mgt."
             exit; 
 
         Customer.Get(SalesHeader."Sell-to Customer No."); 
-        Customer.RewardPoints += 1; // Add a point for each new sales order 
+        Customer.RewardPoints += 1; // Add a point each time this subscriber processes a released document.
         Customer.Modify; 
     end; 
 
@@ -907,7 +912,7 @@ codeunit 50101 "Customer Rewards Ext. Mgt."
 
 ### Conclusion
 
-At this point, the Customer Rewards sample extension can be published and installed on your sandbox. Learn more about writing tests for the sample extension in [Test the advanced sample extension](devenv-extension-advanced-example-test.md). 
+At this point, the Customer Rewards sample extension can be published and installed on your sandbox. Learn more about writing tests for the sample extension in [Test the advanced sample extension](devenv-extension-advanced-example-test.md).
 
 ## Related information
 

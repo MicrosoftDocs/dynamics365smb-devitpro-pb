@@ -1,31 +1,38 @@
 ---
-title: Test reports
-description: How to validate if a report produces correct data
+title: Test Report Datasets with AL Test Codeunits
+description: Test report datasets with AL test codeunits, load report output into memory, and verify values with the Library - Report Dataset codeunit.
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
-ms.topic: article
+ms.topic: how-to
 ms.author: solsen
-ms.date: 04/01/2021
+ms.date: 11/27/2026
+ai-usage: ai-assisted
 ---
 
 # Test reports
 
-Testing your report requires you to run it and to verify the data output. This practice helps you ensure that your customers are presented with complete and accurate data.  
+Test your report dataset to verify that customers receive complete and accurate data. Dataset tests check the data output, not the visual layout.
 
-Before extensions, the output of a report was saved to a file, but extensions deployed to [!INCLUDE[d365fin_long_md](includes/d365fin_long_md.md)] can't access the file system and therefore must save the output of a report to a stream. Codeunit 131007 `Library - Report Dataset` offers a high-level API for running and testing the output of reports that doesn't require direct access to the file system.
+Use streams to test report output in [!INCLUDE[d365fin_long_md](includes/d365fin_long_md.md)] without depending on direct access to the server file system. Codeunit 131007, `Library - Report Dataset`, provides a high-level API for this approach. File-based report APIs remain relevant for supported on-premises and legacy test scenarios.
 
-## Example
+## Run a report and verify its dataset
 
-The following example shows how to initialize the codeunit 131007 `Library - Report Dataset` by using the `RunReportAndLoad` method. This method is preferred as it runs the report and initialize the `Library - Report DataSet` codeunit. To verify the output, call either the `AssertElementWithValueExists` or the `AssertElementWithValueNotExist` method. The other methods in the library should work as well if they don't contain “Tag” in the name. `RunRequestPage` and `[RequestPageHandler]` are optional and you can use them when you want to open the request page. 
+We recommend using `RunReportAndLoad` for new dataset tests. It runs the report and loads the dataset into `Library - Report Dataset`. Use `AssertElementWithValueExists` or `AssertElementWithValueNotExist` to verify values.
 
-> [!TIP]  
-> If you want to run the report separately and load the data from the input stream manually, you can use the `LoadDataFromInstream` method.
+The following example also calls `Report.RunRequestPage` and registers a `[RequestPageHandler]` to accept the default request-page settings. If your test doesn't need to open a request page, you can supply the required parameter XML directly to `RunReportAndLoad`.
 
-```AL
+Before running the example:
+
+- Make `Library - Report Dataset` and its dependencies available to your test app.
+- Use a dedicated test company with company information, general ledger setup, and an existing vendor.
+- Create one persisted, nonzero vendor payment journal line in the `GENERAL` journal template and the `REPORTTEST` batch. These are example fixture names. Set up that template and batch, or replace the names in the sample.
+- Use a test transaction model that permits `Commit()`. Complete any setup writes before opening the request page, and arrange cleanup of your test data.
+
+```al
 codeunit 50105 MyReportTesting
 {
     Subtype = Test;
-    
+
     [Test]
     [HandlerFunctions('RemittanceAdviceJournalRequestPageHandler')]
     procedure TestingReports()
@@ -34,38 +41,51 @@ codeunit 50105 MyReportTesting
         LibraryReportDataset: Codeunit "Library - Report Dataset";
         GenJournalLine: Record "Gen. Journal Line";
     begin
-        // CreateRemittanceAdvices();
-        // Commit(); // required after data changes and before calling RunRequestPage
+        GenJournalLine.SetRange("Journal Template Name", 'GENERAL');
+        GenJournalLine.SetRange("Journal Batch Name", 'REPORTTEST');
+        GenJournalLine.SetRange("Document Type", GenJournalLine."Document Type"::Payment);
+        GenJournalLine.SetRange("Account Type", GenJournalLine."Account Type"::Vendor);
+        GenJournalLine.SetFilter(Amount, '<>0');
+        GenJournalLine.FindFirst();
+        GenJournalLine.TestField("Account No.");
+        GenJournalLine.SetRecFilter();
+        Commit(); // Complete any setup writes before opening the request page.
 
-        // Run the Report Remittance Advice - Journal. 
         XmlParameters := Report.RunRequestPage(Report::"Remittance Advice - Journal");
         LibraryReportDataset.RunReportAndLoad(Report::"Remittance Advice - Journal", GenJournalLine, XmlParameters);
 
-        // Verifying Total Amount on Report. 
         LibraryReportDataset.AssertElementWithValueExists('Amt_GenJournalLine', GenJournalLine.Amount);
     end;
 
     [RequestPageHandler]
     procedure RemittanceAdviceJournalRequestPageHandler(var RemittanceAdviceJournal: TestRequestPage "Remittance Advice - Journal")
     begin
-        // Empty handler used to close the request page. We use default settings. 
+        RemittanceAdviceJournal.OK().Invoke();
     end;
 }
 ```
 
-Any changes done in the handler above results in the `XmlParameters` being changed and applied automatically when the report runs. Examples of the implementation in the existing tests are in codeunit 133770 `ERM Remittance Report UT` and codeunit 134141 `ERM Bank Reconciliation`.
+Request-page options and filters set in the handler are returned in `XmlParameters` when the page is accepted and applied when the report runs. The `OK().Invoke()` call explicitly accepts the page. It doesn't complete setup transactions or replace `Commit()`.
 
-## Remarks
+Examples of this testing pattern are in codeunit 133770, `ERM Remittance Report UT`, and codeunit 134141, `ERM Bank Reconciliation`.
 
-[TestRequestPage.SaveAsXML](methods-auto/testrequestpage/testrequestpage-saveasxml-method.md) uses a different format than [Report.SaveAsXML](methods-auto/report/report-saveasxml-method.md) or [Report.SaveAs](methods-auto/report/report-saveas-method.md) by serializing the output of **Report Previewer**. This is a component that will be deprecated in the future and replaced with the new methods that can be used for the new tests. Another difference is that `TestRequestPage.SaveAsXML` requires files to be saved to disk and loaded, while other methods work in memory, making them more efficient. 
+> [!TIP]
+> To run the report separately and load its output from an input stream, use `LoadFromInStream`.
 
-> [!NOTE]  
-> The existing tests still need support and the codeunit solves this problem by supporting both formats for now. `TestRequestPage.SaveAsXML` uses Tags for values, while the new format uses attributes. This means that you cannot use any public method that contains "Tag" in the name to test the reports generated in the memory.
+## Choose methods for the dataset format
+
+[TestRequestPage.SaveAsXML](methods-auto/testrequestpage/testrequestpage-saveasxml-method.md) writes the legacy, preview-compatible XML dataset format. [Report.SaveAsXML](methods-auto/report/report-saveasxml-method.md) and [Report.SaveAs](methods-auto/report/report-saveas-method.md) with `ReportFormat::Xml` produce the current XML dataset format.
+
+`TestRequestPage.SaveAsXML` and `Report.SaveAsXML` are file-based APIs. `Report.SaveAs` writes to an `OutStream`. `RunReportAndLoad` uses this stream-based route and loads the dataset from a `Temp Blob`, avoiding a dataset file write/read round trip.
+
+The library supports both XML formats. In the current format, `Column` elements identify columns with `name` attributes and contain the field values. Methods with `Tag` in their names target the legacy format. They aren't supported for current-format XML, whether it's loaded from a stream or a file.
+
+Use assertions that support the current format, such as `AssertElementWithValueExists` and `AssertElementWithValueNotExist`. A method without `Tag` in its name isn't necessarily compatible. For example, `SetRange`, `SetRangeWithTrimmedValues`, and `AssertParameterValueExists` depend on legacy structures.
 
 [!INCLUDE [send-report-xml](../developer/includes/send-report-xml.md)]
 
 ## Related information
 
-[Reports Overview](devenv-reports.md)  
+[Reports overview](devenv-reports.md)  
 [Test pages](devenv-testing-pages.md)  
-[Test Codeunits and Test Methods](devenv-test-codeunits-and-test-methods.md)
+[Test codeunits and test methods](devenv-test-codeunits-and-test-methods.md)  
