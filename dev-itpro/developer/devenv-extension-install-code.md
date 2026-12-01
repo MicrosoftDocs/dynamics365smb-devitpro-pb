@@ -1,21 +1,22 @@
 ---
 author: jswymer
-title: "Writing extensions installation code"
-description: "Describes how to add code to run to initialize data when an extension is installed."
-ms.date: 02/04/2022
+title: Writing Extension Installation Code
+description: Write extension install code in AL to initialize Business Central data, distinguish first installation from reinstallation, and use install triggers.
+ms.date: 11/30/2026
 ms.topic: install-set-up-deploy
+ai-usage: ai-assisted
 ---
 
-# Writing Extension Install Code
+# Writing extension install code
 
-There might be operations outside of the extension code itself that you want run when an extension is installed. Operations could include, for example, populating empty records with data, service callbacks and telemetry, version checks, and messages to users. To do these types of operations, you write extension install code. Extension install code is run when:
+There might be operations outside of the extension code itself that you want to run when an extension is installed. Operations could include, for example, populating empty records with data, service callbacks and telemetry, version checks, and messages to users. To do these types of operations, you write extension install code. Extension install code is run when:
 
 - An extension is installed for the first time.
 - An uninstalled version is installed again.
 
 This behavior enables you to write different code for initial installation and reinstallation.
 
-Install code is run only when an extension version is first installed or reinstalled by running the [Install-NAVApp cmdlet](/powershell/module/microsoft.dynamics.nav.apps.management/install-navapp) or from the **Extension Management** page in the client. Install code isn't run when a new version of an existing extension is installed as part the upgrade operation by running the [Start-NAVAppDataUgrade cmdlet](/powershell/module/microsoft.dynamics.nav.apps.management/start-navappdataupgrade). For upgrade, see [Upgrading Extensions](devenv-upgrading-extensions.md).
+Install code runs when an extension version is first installed or reinstalled, for example by using the [Install-NAVApp cmdlet](/powershell/module/microsoft.dynamics.nav.apps.management/install-navapp) or the **Extension Management** page in the client. Install code isn't run when a new version of an existing extension is installed as part of the upgrade operation by running the [Start-NAVAppDataUpgrade cmdlet](/powershell/module/microsoft.dynamics.nav.apps.management/start-navappdataupgrade). For upgrade, see [Upgrading extensions](devenv-upgrading-extensions.md).
 
 ## How to write install code
 
@@ -54,11 +55,11 @@ codeunit [ID] [NAME]
 
 ### Get information about an extension
 
-Each extension version has a set of properties that contain information about the extension, including: AppVersion, DataVersion, Dependencies, ID, Name, and Publisher. This information can be useful when installing. For example, one of the more important properties is the `DataVersion` property, which tells you what version of data you're dealing with. These properties are encapsulated in a `ModuleInfo` data type. You can access these properties by through the `NAVApp.GetCurrentModuleInfo()` and `NAVAPP.GetModuleInfo()` methods. For more information, see [NavApp Data Type](methods-auto/navapp/navapp-data-type.md)
+Each extension version has a set of properties that contain information about the extension, including `AppVersion`, `DataVersion`, `Dependencies`, `Id`, `Name`, and `Publisher`. This information can be useful when installing. For example, one of the more important properties is the `DataVersion` property, which tells you what version of data you're dealing with. These properties are encapsulated in a `ModuleInfo` data type. You can access these properties through the `NAVApp.GetCurrentModuleInfo()` and `NAVAPP.GetModuleInfo()` methods. Learn more in [NavApp Data Type](methods-auto/navapp/navapp-data-type.md).
 
 ### Install codeunit example
 
-This example uses the ` OnInstallAppPerDatabase()` trigger to check whether an extension version is being installed for the first time or it's being reinstalled.
+This example uses the `OnInstallAppPerDatabase()` trigger to check whether an extension version is being installed for the first time or it's being reinstalled.
 
 ```AL
 codeunit 50100 MyInstallCodeunit
@@ -101,9 +102,9 @@ codeunit 50100 MyInstallCodeunit
 
 ```
 
-## Related information  
-[Developing Extensions](devenv-dev-overview.md)  
-[Get Started with AL](devenv-get-started.md)  
-[How to: Publish and Install an Extension](devenv-how-publish-and-install-an-extension-v2.md)  
-[Converting Extensions V1 to Extensions V2](devenv-upgrade-v1-to-v2-overview.md)  
-[Build your first sample extension with extension objects, install code, and upgrade code](devenv-extension-example.md)
+## Related information
+[Developing extensions](devenv-dev-overview.md)  
+[Get started with AL](devenv-get-started.md)  
+[How to: Publish and install an extension](devenv-how-publish-and-install-an-extension-v2.md)  
+[Converting extensions V1 to extensions V2](devenv-upgrade-v1-to-v2-overview.md)  
+[Build your first sample extension with extension objects, install code, and upgrade code](devenv-extension-example.md)  

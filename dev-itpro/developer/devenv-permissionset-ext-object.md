@@ -1,11 +1,12 @@
 ---
 title: Permission Set Extension Object
-description: Description of the permission set extension object in AL for Business Central.
+description: Use AL permission set extension objects in Business Central to add permissions to existing sets and design targeted changes that avoid excess access.
 author: SusanneWindfeldPedersen
-ms.date: 06/02/2025
+ms.date: 11/30/2026
 ms.topic: concept-article
 ms.author: solsen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 
 # Permission set extension object
@@ -34,8 +35,8 @@ The following permission set extension example extends the `Sales Person` [permi
 
 ```AL
 permissionsetextension 50140 "Extended Sales Doc" extends "Sales Person"
-{​
-    Permissions =​ tabledata Currency = ID;
+{
+    Permissions = tabledata Currency = ID;
 }
 ```
 
@@ -47,4 +48,4 @@ permissionsetextension 50140 "Extended Sales Doc" extends "Sales Person"
 [Permission set object](devenv-permissionset-object.md)  
 [Permissions on database objects](devenv-permissions-on-database-objects.md)  
 [Assignable property](properties/devenv-assignable-property.md)  
-[Permissions property](properties/devenv-permissions-property.md)
+[Permissions property](properties/devenv-permissions-property.md)  

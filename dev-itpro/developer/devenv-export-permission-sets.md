@@ -1,35 +1,36 @@
 ---
-title: Export Permission Sets to XML
-description: Learn more about exporting permission sets to XML in Business Central.
+title: Export Permission Sets to XML Files
+description: Export Business Central permission sets from the client or generate XML in Visual Studio Code, and understand permission values and object type mappings.
 author: SusanneWindfeldPedersen
-ms.date: 01/10/2025
+ms.date: 11/30/2026
 ms.topic: how-to
 ms.author: solsen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 
 # Export permission sets to XML
 
-Permission sets that exist in [!INCLUDE [prod_short](includes/prod_short.md)] can be exported and packaged for your extension directly from the client, instead of defining XML by hand. These permission sets are also known as *tenant* permissions, and are shown in the UI as **Extension** permissions. The underlying functionality of permissions has changed with the latest version of [!INCLUDE [prod_short](includes/prod_short.md)].
+Permission sets in [!INCLUDE [prod_short](includes/prod_short.md)] can be defined in AL or created as user-defined permission sets in the tenant. You can export selected permission sets from the client and package them for your extension instead of defining XML by hand.
 
-> [!IMPORTANT]  
-> With the latest version of [!INCLUDE [prod_short](includes/prod_short.md)] permissions are no longer defined as data in the application database. Permissions that can be created by using AL objects are called *system* permissions. Learn more in [Entitlements and permission sets overview](devenv-entitlements-and-permissionsets-overview.md).
+> [!IMPORTANT]
+> AL-defined permission sets aren't directly editable in the client. User-defined tenant permission sets remain stored as data and can be edited. System and extension-defined permission sets are different from user-defined tenant permission sets. Learn more in [Entitlements and permission sets overview](devenv-entitlements-and-permissionsets-overview.md).
 
 ## To export permission sets from [!INCLUDE [prod_short](includes/prod_short.md)]
 
 1. In [!INCLUDE [prod_short](includes/prod_short.md)], search for **Permission Sets**, and then choose the relevant link.
-2. On the **Permission Sets** page, choose the permissions that you want to export, and then choose **Export Permission Sets**.
-3. Save the file to your extension folder.
-4. Delete the permission sets from [!INCLUDE [prod_short](includes/prod_short.md)]. 
+1. On the **Permission Sets** page, choose the permissions that you want to export, and then choose **Export Permission Sets**.
+1. Save the file to your extension folder.
+1. If you're replacing a user-defined permission set with an extension-defined set, review its assignments and migration plan before deleting the original. System and extension-defined permission sets can't be deleted here.
 
 You can generate a permission set file which contains permissions to all the files in your extension. This makes it easier to start setting up permissions for your app. You can do this by simply creating an extension with some objects as described below.
 
 ## To export permission sets using Visual Studio Code
 
-1. In Visual Studio Code, open your extension with objects; pages, reports, tables, queries, codeunits, and/or XMLports.  
-2. Open the command palette using the `Ctrl+Shift+P` keys and select the **AL: Generate permission set as XML file containing current extension objects** command.  
-    > [!NOTE]  
-    > If you do this repeatedly, Visual Studio Code will probe for overwriting the file, there's no support for merging manual corrections into newly generated content.
+1. In Visual Studio Code, open your extension with objects; pages, reports, tables, queries, codeunits, and/or XMLports.
+1. Open the command palette using the `Ctrl+Shift+P` keys and select the **AL: Generate permission set as XML file containing current extension objects** command.
+    > [!NOTE]
+    > Regeneration preserves existing permission values for matching object type and object ID and adds permissions for newly discovered objects. It rewrites the XML file, so review the result and don't assume that arbitrary manual XML changes are preserved.
 
 Now, you have the XML file with default permissions to all your objects.
 
@@ -37,8 +38,8 @@ Now, you have the XML file with default permissions to all your objects.
 
 The following example illustrates the generated .xml file from **MyProject** which contains a table with objectID 50106 and two object types are generated; `<ObjectType>0</ObjectType>` is `TableData` and `<ObjectType>1</ObjectType>` is `Table`.
 
-> [!NOTE]  
-> The maximum length of the RoleID attribute is 20 characters. If the RoleID exceeds this length, then the XML schema validation fails and the corresponding permission set file is not included in the resulting app package. You will get a warning in the Visual Studio output panel.
+> [!NOTE]
+> Keep `RoleID` within 20 characters. The compiler emits a warning when a `RoleID` exceeds 20 characters; the current XML schema doesn't enforce this limit.
 
 
 ```xml
@@ -72,7 +73,7 @@ The following example illustrates the generated .xml file from **MyProject** whi
 
 ### Object type mapping
 
-The mapping of object types in the XML such as `<ObjectType>0</ObjectType>` generated from Visual Studio Code is the following:
+The generator creates permission entries for the following object types. A table generates both `TableData` and `Table` entries, as shown in the XML example.
 
 |Object type      |Number|
 |-----------------|------|
@@ -83,13 +84,18 @@ The mapping of object types in the XML such as `<ObjectType>0</ObjectType>` gene
 |XMLPort          |  6   |
 |Page             |  8   |
 |Query            |  9   |
-|FieldNumber      |  11  |
-|PageExtension    |  14  |
-|TableExtension   |  15  |
-|Enum             |  16  |
-|EnumExtension    |  17  |
-|Profile          |  18  |
-|ProfileExtension |  19  |
+
+The following internal object type values are included for reference. They aren't additional object types emitted by this generator. The schema limits numeric permission XML values to a maximum of 12, so values 14 through 19 aren't valid numeric permission entries.
+
+| Internal object type | Number | Permission XML context |
+|----------------------|--------|------------------------|
+| FieldNumber | 11 | Within the schema's numeric range, but not emitted by this generator. |
+| PageExtension | 14 | Not a valid numeric permission entry. |
+| TableExtension | 15 | Not a valid numeric permission entry. |
+| Enum | 16 | Not a valid numeric permission entry. |
+| EnumExtension | 17 | Not a valid numeric permission entry. |
+| Profile | 18 | Not a valid numeric permission entry. |
+| ProfileExtension | 19 | Not a valid numeric permission entry. |
 
 ## Related information
 
