@@ -2,10 +2,11 @@
 title: Rules and guidelines for AL code
 description: Describing the steps you must go through to successfully submit your Dynamics 365 Business Central app to Marketplace.
 author: SusanneWindfeldPedersen
-ms.date: 04/11/2023
+ms.date: 12/01/2026
 ms.reviewer: solsen
 ms.topic: overview
 ms.author: solsen
+ai-usage: ai-assisted
 ---
 
 # Rules and guidelines for AL code
@@ -27,7 +28,7 @@ This page defines the rules and guidelines to follow when writing AL code in an 
 
 ## Common pitfalls
 
-To help you save time, we're sharing a list of the top 15 common pitfalls that regularly lead to app validation failures.  
+To help you save time, we're sharing a list of the top 14 common pitfalls that regularly lead to app validation failures.  
 
 1. Prefix/Suffix missing
 
@@ -72,10 +73,7 @@ To help you save time, we're sharing a list of the top 15 common pitfalls that r
 13. You tested using SUPER permissions
 
     You tested your app, but your user had SUPER permissions. This can hide critical errors. You must test with a user that doesn't have the SUPER permissions. The user must have the ESSENTIAL license. For more information, see [Testing your Extension](apptest-testingyourextension.md).  
-14. User scenario document unclear
-
-    Our validation team is testing your app functionality manually, so we need to be able to understand the core functionality of your app. If your user scenario document is missing important details that are needed for us to properly walk through your app's setup and usage scenarios, we can't validate your app successfully. For more information, see [User Scenario Documentation](apptest-userscenario.md).
-15. The .json file is incorrect
+14. The .json file is incorrect
 
     There are many values in the app.json file that may not be mandatory to compile your app, but are mandatory for your app to be in Marketplace. For example, your app can't be published to a production tenant if the **target** value is set to *OnPrem*. It must be set to *Cloud*. For information, see [JSON Files](../developer/devenv-json-files.md).
 

@@ -5,7 +5,7 @@ author: qutreson
 ms.author: solsen
 ms.reviewer: solsen
 ms.topic: article
-ms.date: 11/14/2023
+ms.date: 12/01/2026
 ms.custom: bap-template
 ai-usage: ai-assisted
 ---
@@ -39,7 +39,7 @@ Let's consider that you have the following versions of your app publicly availab
 
 You're now submitting a new version 1.5.0.0 with the `application` property set to 21.0.0.0.
 
-On their upgrade to the next major, your customers on [!INCLUDE [prod_short](includes/prod_short.md)] version 21 who will be running version 1.5.0.0 would then be upgraded to version 2.0.0.0, which targets [!INCLUDE [prod_short](includes/prod_short.md)] 22.0, so version 1.5.0.0 will be validated for all [!INCLUDE [prod_short](includes/prod_short.md)] releases from 21.0 (included) to 22.0 (excluded).
+On their upgrade to the next major, your customers on [!INCLUDE [prod_short](includes/prod_short.md)] version 21 who will be running version 1.5.0.0 would then be upgraded to version 2.0.0.0, which targets [!INCLUDE [prod_short](includes/prod_short.md)] 22.0, so version 1.5.0.0 targets the [!INCLUDE [prod_short](includes/prod_short.md)] releases from 21.0 (included) to 22.0 (excluded).
 
 ### Example 2 - Multiple versions targeting the next release
 
@@ -53,7 +53,7 @@ Let's consider that you have the following versions of your app publicly availab
 
 You're now submitting a new version 1.5.0.0 with the `application` property set to 21.0.0.0.
 
-On their upgrade to the next major, your customers on [!INCLUDE [prod_short](includes/prod_short.md)] version 21 who will be running version 1.5.0.0 would then be upgraded to version 3.0.0.0, which targets [!INCLUDE [prod_short](includes/prod_short.md)] 22.0, so version 1.5.0.0 is validated for all [!INCLUDE [prod_short](includes/prod_short.md)] releases from 21.0 (included) to 22.0 (excluded).
+On their upgrade to the next major, your customers on [!INCLUDE [prod_short](includes/prod_short.md)] version 21 who will be running version 1.5.0.0 would then be upgraded to version 3.0.0.0, which targets [!INCLUDE [prod_short](includes/prod_short.md)] 22.0, so version 1.5.0.0 targets the [!INCLUDE [prod_short](includes/prod_short.md)] releases from 21.0 (included) to 22.0 (excluded).
 
 ### Example 3 - Multiple versions targeting the next releases
 
@@ -67,7 +67,7 @@ Let's consider that you have the following versions of your app publicly availab
 
 You're now submitting a new version 1.5.0.0 with the `application` property set to 21.0.0.0.
 
-On their upgrade to the next major, your customers on [!INCLUDE [prod_short](includes/prod_short.md)] version 21 who will be running version 1.5.0.0 would then be upgraded to version 2.0.0.0, which targets [!INCLUDE [prod_short](includes/prod_short.md)] 22.0, so version 1.5.0.0 is validated for all [!INCLUDE [prod_short](includes/prod_short.md)] releases from 21.0 (included) to 22.0 (excluded).
+On their upgrade to the next major, your customers on [!INCLUDE [prod_short](includes/prod_short.md)] version 21 who will be running version 1.5.0.0 would then be upgraded to version 2.0.0.0, which targets [!INCLUDE [prod_short](includes/prod_short.md)] 22.0, so version 1.5.0.0 targets the [!INCLUDE [prod_short](includes/prod_short.md)] releases from 21.0 (included) to 22.0 (excluded).
 
 ### Example 4 - Submitting a hotfix with application equal to the next versions
 
@@ -80,7 +80,7 @@ Let's consider that you have the following versions of your app publicly availab
 
 You're now submitting a new version 1.5.0.0 with the `application` property set to 22.0.0.0.
 
-The technical validation should then validate version 1.5.0.0 for all [!INCLUDE [prod_short](includes/prod_short.md)] releases from 22.0 (included) to 22.0 (excluded) which isn't possible. In this case, the technical validation ignores the upper limit and validates the submission for all releases of [!INCLUDE [prod_short](includes/prod_short.md)].
+Version 1.5.0.0 would then target the [!INCLUDE [prod_short](includes/prod_short.md)] releases from 22.0 (included) to 22.0 (excluded), which isn't possible. In this case, technical validation ignores the upper limit imposed by the next app version and uses the submission's normal target-release range.
 
 Submitting a version, which isn't the latest for the targeted [!INCLUDE [prod_short](includes/prod_short.md)] isn't recommended. Instead, you should submit a new latest version 2.1.0.0 or 3.0.0.0.
 
@@ -101,7 +101,7 @@ Let's consider that you have the following versions of your app publicly availab
 
 You're now submitting a new version 1.5.0.0 with the `application` property set to 23.0.0.0.
 
-The technical validation should then validate version 1.5.0.0 for all [!INCLUDE [prod_short](includes/prod_short.md)] releases from 23.0 (included) to 22.0 (excluded) which isn't possible. In this case, the technical validation ignores the upper limit and validates the submission for all releases of [!INCLUDE [prod_short](includes/prod_short.md)].
+Version 1.5.0.0 would then target the [!INCLUDE [prod_short](includes/prod_short.md)] releases from 23.0 (included) to 22.0 (excluded), which isn't possible. In this case, technical validation ignores the upper limit imposed by the next app version and uses the submission's normal target-release range.
 
 Submitting a version, which isn't the latest for the targeted [!INCLUDE [prod_short](includes/prod_short.md)] isn't recommended. Instead, you should submit a new latest version 3.1.0.0 or 4.0.0.0.
 

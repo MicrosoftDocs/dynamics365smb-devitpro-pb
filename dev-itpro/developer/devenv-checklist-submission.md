@@ -2,7 +2,7 @@
 title: Technical Validation Checklist
 description: Check technical requirements and validate your Business Central extension with AppSourceCop and BcContainerHelper before submitting it to Marketplace.
 author: SusanneWindfeldPedersen
-ms.date: 11/27/2026
+ms.date: 12/01/2026
 ms.reviewer: jswymer
 ms.topic: checklist
 ai-usage: ai-assisted
@@ -66,7 +66,7 @@ These steps apply to the main extension and the libraries it requires.
 
 After your extension passes these initial validation steps, the system computes the minimum release for your submission as described in [Computation of releases for validation](#against-which-releases-of-business-central-is-your-submission-validated).
 
-For **each country/region and each release** targeted by your submission, the following steps are run **for each extension** in the submission:
+The following steps are run **for each extension** in the submission, for the countries/regions and releases targeted by your submission:
 
 1. If the extension with the same version has already been validated for the country/region, further validation for this extension is skipped.
 2. The set of dependencies for your extension is resolved. **Any unresolved dependencies will cause the submission to be rejected. If you include extensions created by Microsoft in your submission, it will also be rejected.**
@@ -76,6 +76,8 @@ For **each country/region and each release** targeted by your submission, the fo
 5. The extension is tested against the resolved baselines using the AppSourceCop analyzer. If any **violations or breaking changes are identified, the submission is rejected.**
 6. If the **runtime version of the extension is not supported by the release targeted, the submission is rejected.**
 
+To reduce the validation time, the service doesn't necessarily run these steps separately for each country/region and release. The same validation result can be reported for several releases of [!INCLUDE [prod_short](includes/prod_short.md)] or several countries/regions.
+
 > [!NOTE]
 > You're required to include the dependencies for your extension as part of your submission only if you're submitting a newer version for them. If you don't include them in your submission, the system automatically downloads them if they're publicly available in [!INCLUDE [prod_short](includes/prod_short.md)] for the targeted countries/regions. If you're making your libraries available in new countries/regions, increase the version number.
 
@@ -84,7 +86,7 @@ Additionally, if the extension submitted isn't the latest version and a higher v
 1. The next version of your extension and its dependencies are resolved using the [App Management API](../administration/appmanagement/app-management-api.md).
 2. The system tests the next version of your extension against the version you submitted by using the AppSourceCop analyzer. If any violations or breaking changes are identified, the system rejects the submission.
 
-If all extensions in the submission pass validation for each country/region and release without errors, the service accepts the submission.
+If all extensions in the submission pass validation without errors, the service accepts the submission.
 
 ## Running technical validation yourself
 
@@ -167,7 +169,9 @@ Learn more about the signals sent to telemetry during the technical validation i
 
 ## Against which releases of Business Central is your submission validated?
 
-When you submit an extension to the Marketplace, the validation process checks the extension for all countries and regions you specify in the submission, and for all releases you target in the submission. As part of the validation, the process determines the minimum release for your submission. The validation process then checks the extension for all releases from this minimum release up to the current release in production. For example, if the minimum release for your submission is 18.0 and the latest minor release in production is 18.3, the validation process checks your submission against versions 18.0, 18.1, 18.2, and 18.3.
+When you submit an extension to the Marketplace, the validation process determines the minimum release for your submission. Your submission targets all releases from this minimum release up to and including the current release in production, for all countries and regions you specify in the submission. For example, if the minimum release for your submission is 18.0 and the latest minor release in production is 18.3, your submission targets versions 18.0, 18.1, 18.2, and 18.3.
+
+To reduce the validation time, the service doesn't necessarily validate each targeted release separately. The same validation result can be reported for several releases.
 
 Thirty days before a new major release, the validation process also checks submissions against the upcoming release.
 
