@@ -5,7 +5,8 @@ author: SusanneWindfeldPedersen
 ms.author: sodragon
 ms.reviewer: solsen
 ms.topic: article
-ms.date: 03/31/2025
+ms.date: 12/01/2026
+ai-usage: ai-assisted
 ---
 
 # Development process for moving tables and fields between extensions
@@ -220,7 +221,7 @@ The rule of thumb when publishing extensions that perform a move to Marketplace,
 
 ### Validation across target releases
 
-When you submit an extension with any move, its validity is checked across all the possible releases of [!INCLUDE [prod_short](includes/prod_short.md)] where this extension could be installed. For example, if the `application` property in the extension is '24.0.0.0' and the latest release of [!INCLUDE [prod_short](includes/prod_short.md)] is '26.0.0.0', then the move needs to be valid across all of these releases.
+When you submit an extension with any move, the move must be valid in all the releases of [!INCLUDE [prod_short](includes/prod_short.md)] where this extension could be installed. For example, if the `application` property in the extension is '24.0.0.0' and the latest release of [!INCLUDE [prod_short](includes/prod_short.md)] is '26.0.0.0', then the move needs to be valid across all of these releases.
 
 ## Handling dependencies of moved tables or fields
 

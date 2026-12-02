@@ -2,10 +2,11 @@
 title: FAQ About Updating Your Business Central App
 description: Find answers about updating Business Central apps, including validation, version compatibility, environment updates, dependencies, and critical hotfixes.
 author: jswymer
-ms.date: 11/09/2026
+ms.date: 12/01/2026
 ms.reviewer: jswymer
 ms.topic: faq
 ms.author: jswymer
+ai-usage: ai-assisted
 ---
 
 # FAQ about updating your Business Central app
@@ -36,7 +37,7 @@ Learn more about [Marketplace app previews](devenv-checklist-submission-app-prev
 
 ## What version of Business Central is my updated app compatible with?
 
-The validation service uses your app's `app.json` manifest to determine the minimum targeted release. It validates the submission against releases from that minimum through the current production release. The service also validates submissions against an upcoming major release during the period described in the [technical validation process FAQ](devenv-checklist-submission-validation-process.md#against-which-releases-are-my-apps-validated).
+The validation service uses your app's `app.json` manifest to determine the minimum targeted release. The submission targets the releases from that minimum up to and including the current production release. The service also validates submissions against an upcoming major release during the period described in the [technical validation process FAQ](devenv-checklist-submission-validation-process.md#against-which-releases-are-my-apps-validated).
 
 The update is available for environments running versions for which it passed validation. It isn't limited to the latest version of [!INCLUDE[prod_short](includes/prod_short.md)]. An environment below the update's minimum supported release can't install that update, but might still be able to install an earlier compatible app version.
 
