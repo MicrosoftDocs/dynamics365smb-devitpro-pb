@@ -2,11 +2,12 @@
 title: Test the advanced sample extension
 description: Includes test code for the advanced example extension.
 author: SusanneWindfeldPedersen
-ms.date: 03/16/2026
+ms.date: 12/01/2026
 ms.topic: how-to
 ms.author: solsen
 ms.reviewer: solsen
 ms.custom: sfi-image-nochange
+ai-usage: ai-assisted
 ---
 
 # Test the advanced sample extension
@@ -28,7 +29,7 @@ Learn more in [Get started with the container sandbox development environment](d
 
 Before writing tests for your extension, you need to identify all the areas of the extension that need to be tested.  
 
-- Ensure that your tests cover the setup and usage scenario steps found in the [user scenario document](../compliance/apptest-userscenario.md). This includes Assisted Setup, pages, fields, actions, events, and other controls and objects used by your extension.  
+- Ensure that your tests cover the setup and usage scenarios of your extension. This includes Assisted Setup, pages, fields, actions, events, and other controls and objects used by your extension.  
 - The CRONUS demo company is used in this walkthrough. If your app requires setup within the core product or any more data, remember to include that in your tests. 
 - As part of your tests, remember to include tests that verify that the extension works as expected for **a user that does not have SUPER permissions**. Learn more in [Special permission sets](../administration/administration-special-permission-sets.md).
 - Your tests **should not make any requests to an external service**. Mock your external calls to prevent this from happening. 

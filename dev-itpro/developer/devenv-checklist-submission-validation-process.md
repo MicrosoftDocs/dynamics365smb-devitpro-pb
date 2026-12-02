@@ -2,7 +2,7 @@
 title: Marketplace Technical Validation Process FAQ
 description: Describes the most common questions about the validation process when submitting your app to Marketplace for Business Central.
 author: qutreson
-ms.date: 11/27/2026
+ms.date: 12/01/2026
 ms.reviewer: solsen
 ms.topic: faq
 ms.author: solsen
@@ -16,9 +16,9 @@ This article addresses some of the most frequently asked questions about how sub
 
 ## Against which releases are my apps validated?
 
-The extensions in your submission are validated for all the releases targeted by your submission.
+Based on the `app.json` file of your extension, the service automatically computes the minimum release targeted by your submission. Your submission targets all releases from this minimum release up to and including the current release in production. Learn more in the example in [Technical validation checklist](devenv-checklist-submission.md#against-which-releases-of-business-central-is-your-submission-validated).
 
-Based on the `app.json` file of your extension, the service automatically computes the minimum release targeted by your submission and the extensions are then validated for all releases from this minimum release to the current release in production. Learn more in the example in [Technical validation checklist](devenv-checklist-submission.md#against-which-releases-of-business-central-is-your-submission-validated). The **Target Release** setting (**Current**, **Next Minor**, **Next Major**) available under **Supplemental Content** in Partner Center is ignored and will be removed.
+To reduce the validation time, the service doesn't necessarily validate each targeted release separately. The same validation result can be reported for several releases of [!INCLUDE[prod_short](../includes/prod_short.md)].
 
 > [!IMPORTANT]
 > The minimum release computed for your submission also defines the availability in [!INCLUDE[prod_short](../includes/prod_short.md)] of all the extensions in your submission.
@@ -57,17 +57,15 @@ For example, let's consider an app A, which has an offer in the Marketplace and 
 
 ## How long does the 'Automated application validation' take?
 
-During **Automated application validation**, the service validates the apps in your submission for each of the countries or regions and each of the releases of [!INCLUDE[prod_short](../includes/prod_short.md)] targeted. If you already have a version of these extensions published to Marketplace, the service also runs breaking-change validation by using the apps currently in Marketplace as baselines. Depending on the size of your app, the validation time can vary. The service processes submissions within a few minutes and expects to process all submissions in under three hours. However, if your app contains thousands of AL files, this process can take longer. Split the app into smaller modules because it also improves the development experience and the maintainability of your code base.
+During **Automated application validation**, the service validates the apps in your submission for the countries or regions and the releases of [!INCLUDE[prod_short](../includes/prod_short.md)] targeted. If you already have a version of these extensions published to Marketplace, the service also runs breaking-change validation by using the apps currently in Marketplace as baselines. Depending on the size of your app, the validation time can vary. The service processes submissions within a few minutes and expects to process all submissions in under three hours. However, if your app contains thousands of AL files, this process can take longer. Split the app into smaller modules because it also improves the development experience and the maintainability of your code base.
 
 ## How many automated tests do we need to run for validation and how high must the test coverage be?
-
-When you set up your offer in Partner Center, you must still include a test package in **App Tests Automation**, but the validation process doesn't use it.
 
 Test automation is something we expect you to run, to test your app, and to make sure that the quality of your app is high. We don't run tests of your apps, nor do we have a set value for a required code coverage. Instead, we rely on you to test your app properly to give your customers a good experience.
 
 ## When I submit an app to Marketplace, is the Key Usage Scenario document used for manual validation?
 
-When you set up your offer in Partner Center, you must still include a document in **Key Usage Scenario**, but automated technical validation doesn't use it.
+No. Partner Center no longer asks for a **Key Usage Scenario** document.
 
 Business Central automated technical validation doesn't manually execute your app's usage scenarios. Marketplace certification is a separate process. Rely on your own testing to ensure your app provides a good customer experience.
 
@@ -121,7 +119,7 @@ At this stage, your extensions are validated to assess whether they meet the req
 - If this stage failed with the following error message `Automated validation of the submission has failed. Please retry the operation and contact Partner Center support if it fails again. `, create a new submission in Partner Center. If your submission fails again, create a support case in Partner Center. Learn more in [Channels to ask questions or report issues](devenv-checklist-submission-channels.md).
 
 > [!NOTE]
-> Because the extensions in your submission are validated for each release and country/region targeted by the submission, the validation results can be verbose and can't always be displayed in their full length in Partner Center. The error message then ends with `...(Truncated)`. If that happens for your submission, enable Azure Application Insights in your extension, run the self-validation script, or fix the visible errors and iterate on your submission.
+> Because validation results are reported for each release and country/region targeted by the submission, they can be verbose and can't always be displayed in their full length in Partner Center. The error message then ends with `...(Truncated)`. If that happens for your submission, enable Azure Application Insights in your extension, run the self-validation script, or fix the visible errors and iterate on your submission.
 
 > [!NOTE]
 > To reduce the validation time, the same validation result can be reported for several releases of [!INCLUDE[prod_short](../includes/prod_short.md)] or several countries/regions. In that case, an error message can mention a release of [!INCLUDE[prod_short](../includes/prod_short.md)] or a country/region other than the one it's reported for.

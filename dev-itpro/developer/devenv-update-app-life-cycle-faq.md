@@ -5,7 +5,7 @@ author: SusanneWindfeldPedersen
 ms.topic: faq
 ai-usage: ai-assisted
 ms.author: solsen
-ms.date: 11/27/2026
+ms.date: 12/01/2026
 ms.reviewer: jswymer
 ---
 
@@ -25,7 +25,7 @@ Submit an updated app through the same Partner Center offer as the original vers
 6. Make any other required changes to the offer.
 7. Select **Review and publish**, review the included changes, and select **Publish** to submit.
 
-Technical validation is automated. It checks the releases and countries/regions targeted by the submission, from the manifest-derived minimum release through the current production release. During the 30 days before a major release, submissions must also be compatible with the upcoming release.
+Technical validation is automated. It covers the releases and countries/regions targeted by the submission, from the manifest-derived minimum release up to and including the current production release. During the 30 days before a major release, submissions must also be compatible with the upcoming release.
 
 Automated checks include compilation and AppSourceCop checks. Microsoft doesn't run your functional tests or manually validate your app's usage scenarios. You're responsible for functional and upgrade testing.
 

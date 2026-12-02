@@ -7763,6 +7763,11 @@
       "source_path": "dev-itpro/developer/devenv-running-cside-and-al-side-by-side.md",
       "redirect_url": "/dynamics365/business-central/dev-itpro/developer/devenv-get-started",
       "redirect_document_id": false
+    },
+    {
+      "source_path": "dev-itpro/compliance/apptest-userscenario.md",
+      "redirect_url": "/dynamics365/business-central/dev-itpro/developer/devenv-checklist-submission-validation-process#when-i-submit-an-app-to-marketplace-is-the-key-usage-scenario-document-used-for-manual-validation",
+      "redirect_document_id": false
     }
   ] 
 }

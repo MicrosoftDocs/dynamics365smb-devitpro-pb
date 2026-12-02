@@ -1313,7 +1313,6 @@
 ### [Using a prefix or suffix](compliance/apptest-prefix-suffix.md)
 ### [Instrumenting an application for telemetry](developer/devenv-instrument-application-for-telemetry.md)
 ### [Testing your extension](compliance/apptest-testingyourextension.md)
-### [User scenario documentation](compliance/apptest-userscenario.md)
 ### [Restrictions on UI for objects exposed as web services](compliance/apptest-webservices.md)
 ### [Replacing OnBeforeCompanyOpen and OnAfterCompanyOpen](compliance/apptest-onbeforecompanyopen.md)
 ### [Move from OnCompanyOpen](developer/devenv-oncompanyopencompleted.md)
@@ -1334,7 +1333,6 @@
 ##### [Adding custom telemetry](developer/devenv-instrument-application-for-telemetry.md)
 ##### [Adding usage telemetry](https://github.com/microsoft/BCApps/tree/main/src/System%20Application/App/Telemetry)
 #### [Code deprecation](developer/devenv-deprecation-guidelines.md)
-#### [User scenarios](compliance/apptest-userscenario.md)
 #### [Requirements for connectivity apps](compliance/connectivity-apps-requirements.md)
 #### Testing
 ##### [Testing your extension](compliance/apptest-testingyourextension.md)
