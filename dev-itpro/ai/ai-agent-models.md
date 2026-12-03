@@ -1,6 +1,6 @@
 ---
 title: AI Models for Agents (preview)
-description: Learn about AI model availability, lifecycle, and how to select models for agents in Dynamics 365 Business Central.
+description: Learn about AI model availability and lifecycle, check model updates, and select models for agents in Dynamics 365 Business Central.
 author: solsen
 ms.author: solsen
 ms.reviewer: solsen
@@ -8,8 +8,9 @@ ms.topic: conceptual
 ms.collection:
   - get-started
   - bap-ai-copilot
-ms.date: 06/02/2026
+ms.date: 12/01/2026
 ms.update-cycle: 180-days
+ai-usage: ai-assisted
 ---
 
 # AI models for agents (preview)
@@ -18,18 +19,29 @@ ms.update-cycle: 180-days
 
 [!INCLUDE [ai-designer-preview](../includes/ai-designer-preview.md)]
 
-Agents in [!INCLUDE [prod_short](../includes/prod_short.md)] can run on different AI models. The model an agent uses can affect its behavior, performance, and results. Multiple models can be available at the same time, and each agent can either use a specific model or rely on the automatic (default) model selection. 
+Agents in [!INCLUDE [prod_short](../includes/prod_short.md)] can run on different AI models. The model an agent uses can affect its behavior, performance, and results. Multiple models can be available at the same time, and each agent can either use a specific model or rely on the automatic (default) model selection.
 
 > [!NOTE]
 > The AI models available for agents in [!INCLUDE [prod_short](../includes/prod_short.md)] are determined by Microsoft and may change over time. Model availability can depend on factors such as the agent's capabilities, the environment, and the stage of the model lifecycle.
+
+## Model update in late November and early December 2026
+
+The AI models used for custom agent execution are being updated to GPT-5.6-Ceres and GPT-6-Luna, bringing improved quality and performance. The update rolls out gradually to environments across all regions.
+
+To check whether an environment has the updated models, use either of these options:
+
+- On the **Agents** page, select **Related** > **Agent Models**. The **Agent Models** page shows available models, models pending obsolescence, and retired models.
+- In the agent design experience in a sandbox environment, open the agent configuration page and select **Model** in the **Agent Model** section.
+
+We recommend evaluating your custom agents after their models have been updated to verify behavior and accuracy. Update their instructions if needed. You can't evaluate the new models in an environment before that environment receives the update.
 
 ## Where to see and control models
 
 You can view and manage AI models in two ways:
 
-- **Agent configuration in the UI**  
+- **Agent configuration in the UI**<br>
   For agents created from the agent design experience, the agent card and setup pages show the current model and allow you to change it. A dedicated list page shows all available models. For coded agents, the model in use isn't visible in the UI.
-- **Agents coded in AL**  
+- **Agents coded in AL**<br>
   APIs allow you to list available models and set the model on an agent or on individual tasks programmatically.
 
 ## Select a model for a designed agent
@@ -81,13 +93,14 @@ The following points apply:
 
 When a model becomes obsolete or retired, the following indicators help you detect and respond to the change:
 
-- **UI indicators**  
+- **UI indicators**<br>
   Annotations for retired or obsolete models are shown on the agent card and model list.
-- **Developer communication**  
+- **Developer communication**<br>
   Model lifecycle changes are communicated through AL Home notifications, documentation updates, and telemetry signals.
 
 ## Related information
 
+[Business Central AI resources (preview)](../developer/ai-dev-tools-resources.md)  
 [Configure agents programmatically (preview)](ai-agent-sdk-configuration.md)  
 [Coding agents in AL (preview)](ai-agent-sdk-overview.md)  
 [Define and register an agent programmatically (preview)](ai-agent-sdk-define-register.md)  

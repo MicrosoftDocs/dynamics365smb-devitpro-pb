@@ -8,7 +8,7 @@ ms.topic: article
 ms.collection:
   - get-started
   - bap-ai-copilot
-ms.date: 11/25/2026
+ms.date: 12/01/2026
 ms.update-cycle: 180-days
 ai-usage: ai-assisted
 ---
@@ -27,14 +27,17 @@ In certain cases, partners or customers might need to use their own Azure OpenAI
 
 ## Supported models
 
-The following Azure OpenAI models are supported when using the [!INCLUDE [prod_short](includes/prod_short.md)] developer tools for Copilot and [!INCLUDE [prod_short](includes/prod_short.md)] AI resources.
+Starting in late November and early December 2026, the chat model used by [!INCLUDE [prod_short](includes/prod_short.md)] AI resources is being updated to GPT-5.6-Ceres. The update brings improved quality and performance and rolls out gradually to environments across all regions.
 
 |Azure OpenAI model|Supported|
 |------------------|---------|
-|GPT-4.1|Yes|
-|GPT-4.1-mini|Yes|
+|GPT-5.6-Ceres|Rolling out. Used after an environment receives the update.|
+|GPT-4.1|Available only until the rollout of GPT-5.6-Ceres is complete.|
+|GPT-4.1-mini|Available only until the rollout of GPT-5.6-Ceres is complete.|
 
-You can read more about each of the models here [Azure OpenAI Models](/azure/ai-services/openai/concepts/models?tabs=global-standard%2Cstandard-chat-completions).
+We recommend evaluating your features after the update to verify their behavior and accuracy. Update your prompt instructions if needed. If you use your own Azure OpenAI subscription to access models of your choice, this update doesn't affect you.
+
+Learn more about Azure OpenAI models in [Azure OpenAI models](/azure/ai-services/openai/concepts/models?tabs=global-standard%2Cstandard-chat-completions).
 
 ## Benefits of relying on the [!INCLUDE [prod_short](includes/prod_short.md)] AI resources
 
@@ -62,12 +65,14 @@ This allows customers to:
 
 [!INCLUDE [prod_short](includes/prod_short.md)] AI resources are billed in alignment with Copilot Studio message billing, and follow the AI Tools rates, that depends on the underlying language model of the Copilot feature prompts.
 
+The following table lists the documented rates for the models used before the GPT-5.6-Ceres update. These rates don't establish the rate for GPT-5.6-Ceres. Review the billing guidance linked below for current rates.
+
 |Business Central AI resources model|AI Tools rate|
 |-----------------------------------|-------------|
 |GPT-4.1|Standard|
 |GPT-4.1-mini|Basic|
 
-Learn more about the rates under AI Tools in [Billing rates and management](/microsoft-copilot-studio/requirements-messages-management#message-scenarios)
+Learn more about the rates under AI Tools in [Billing rates and management](/microsoft-copilot-studio/requirements-messages-management#message-scenarios).
 
 > [!NOTE]
 > It's important to note that the AI billing model isn't intended to replace the existing Marketplace monetization pathway for [!INCLUDE [prod_short](includes/prod_short.md)] apps. Instead, it serves as another option to simplify AI consumption for customers and partners, with the Marketplace monetization option available to ISVs to monetize their intellectual property (IP).
@@ -109,7 +114,7 @@ By using the [!INCLUDE [prod_short](includes/prod_short.md)] developer tools for
 |Area|Business Central AI resources|Your own AOAI subscription|
 |----|-----------------------------|--------------------------|
 |Deployment|Microsoft manages the AI resources. <br><br>We ask you to have an active Azure OpenAI subscription for sign-up, but no model. | You must handle deploying models, keep them up to date, set up Azure subscriptions, take care of geography and data residency, etc. <br><br>You're charged for deployed models even if they aren't used.|
-|Model support|Production-ready models available (today GPT-4.1, GPT-4.1 mini and their preview equivalent, more in the future). <br><br> Get notified via developer telemetry when new models are coming, and old models are obsoleted. When models are no longer supported, partners are accountable for migrating to newer models and model versions as dictated by Microsoft within communicated SLA.<br><br>Embeddings aren't yet available.|Choose from the Azure OpenAI models available for your region and deployment type. For EU customers, review the [model selection guidance](#choose-models-for-eu-customers). <br><br>Follow Azure OpenAI model deprecation timelines. <br><br>Embeddings and fine tuning are available depending on your model.|
+|Model support|Production-ready models and their preview equivalents are available. Microsoft manages model availability, including the gradual update to GPT-5.6-Ceres. Review [Supported models](#supported-models) for rollout details. <br><br> Get notified via developer telemetry when new models are coming, and old models are obsoleted. When models are no longer supported, partners are accountable for migrating to newer models and model versions as dictated by Microsoft within communicated SLA.<br><br>Embeddings aren't yet available.|Choose from the Azure OpenAI models available for your region and deployment type. For EU customers, review the [model selection guidance](#choose-models-for-eu-customers). <br><br>Follow Azure OpenAI model deprecation timelines. <br><br>Embeddings and fine tuning are available depending on your model.|
 |Responsible AI|Azure OpenAI content filters predefined by Business Central. <br><br>Microsoft automatically appends safeguard prompts to your system prompt that increase protection against typical harms such as generation of harmful content and prompt injection attacks.|Azure OpenAI content filters, configurable by you. <br><br>Microsoft automatically appends safeguard prompts to your system prompt that increase protection against typical harms such as generation of harmful content and prompt injection attacks in Saas|
 |Environments|SaaS only|Can be used in SaaS, and for testing in containers.|
 |Billing|Microsoft charges the customer when they use AI. <br><br> Customers can track usage, set limits, and get a single, detailed invoice across Copilot features that use the toolkit AI resources. <br><br>You charge the customer for your IP.|You must track billing, split billing if multiple customers share the same subscription, manage spending limits, provide usage statistics etc.|
@@ -122,6 +127,8 @@ Models evolve and are replaced over time. By using the [!INCLUDE [prod_short](in
 ## Using the [!INCLUDE [prod_short](includes/prod_short.md)] AI resources and your own subscription in AL
 
 The default and recommended approach is to use the developer toolkit AI resources when extending Copilot in [!INCLUDE [prod_short](includes/prod_short.md)]. All you need to do is to authenticate with the `SetManagedResourceAuthorization` method in the [AI Module AzureOpenAI](/dynamics365/business-central/application/system-application/codeunit/system.ai.azure-openai) codeunit.
+
+The deployment selector used in the following examples is an AL API identifier. Its name alone doesn't identify the underlying model deployed by Microsoft.
 
 ```al
 // Example of using the default toolkit AI resources in AL 
@@ -155,7 +162,7 @@ The following code snippet demonstrates how to use the `EnvironmentInformation` 
 
 ```al
 If not EnvironmentInformation.IsSaaSInfrastructure() then
-    AzureOpenAI.SetAuthorization(Enum::"AOAI Model Type"::"Chat Completions",GetEndpoint(),GetDeployment(),GetApiKey());
+    AzureOpenAI.SetAuthorization(Enum::"AOAI Model Type"::"Chat Completions",GetEndpoint(),GetDeployment(),GetApiKey())
 else
     AzureOpenAI.SetManagedResourceAuthorization(Enum::"AOAI Model Type"::"Chat Completions", AOAIDeployments.GetGPT41Latest());
 ```
@@ -166,5 +173,6 @@ You can find further AL code examples on using and calling LLM resources on [htt
 
 ## Related information
 
+[AI models for agents (preview)](../ai/ai-agent-models.md)  
 [Integrating AI using Developer Tools for Copilot](ai-integration-landing-page.yml)  
 [Transparency note: Developer tools for Copilot in Business Central](../ai/transparency-note-dev-tools-for-copilot.md)  
