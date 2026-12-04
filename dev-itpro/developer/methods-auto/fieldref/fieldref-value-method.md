@@ -2,10 +2,11 @@
 title: "FieldRef.Value([Any]) Method"
 description: "Sets or gets the value of the field that is currently selected."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/04/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -44,7 +45,7 @@ An instance of the [FieldRef](fieldref-data-type.md) data type.
 
 If you omit NewValue, the method returns the current value of the field.  
   
-`Format(FieldRef)` and `Format(FieldRef.Value)` return the same text. Neither one uses the DecimalPlaces property of the field. For example, for a Decimal field with `DecimalPlaces = 2:2` and the value 1234.5, `Format(Rec.Field)` returns 1,234.50, but `Format(FieldRef)` and `Format(FieldRef.Value)` both return 1,234.5.  
+For an initialized `FieldRef`, the default calls `Format(FieldRef)` and `Format(FieldRef.Value)` return the same text. Neither uses the field's `DecimalPlaces` property. For example, with the regional format set to English (United States), `Format(Rec.Field)` returns 1,234.50 for a `Decimal` field with `DecimalPlaces = 2:2` and the value 1234.5. Both `Format(FieldRef)` and `Format(FieldRef.Value)` return 1,234.5 for the same field.
   
 ## Example
 
