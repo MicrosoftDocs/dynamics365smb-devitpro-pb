@@ -84,7 +84,7 @@ This table illustrates type conversion in integer operator expressions.
 |`+`|Time addition|Time + Integer|Time|  
 |`-`|Time difference|Time - Time|Integer|  
 
-The time unit is milliseconds. If time is undefined \(0T\), a runtime error occurs.  
+The time unit is milliseconds. If one operand is the undefined time \(0T\), a runtime error occurs. The exception is 0T - 0T, which returns 0 without an error.  
 
 ## Example 2
 

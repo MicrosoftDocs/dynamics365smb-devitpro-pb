@@ -1,13 +1,14 @@
 ---
 title: AL control statements
 description: Compound, conditional, and repetitive control statements in AL for Business Central.
-ms.date: 03/26/2025
+ms.date: 12/04/2026
 ms.update-cycle: 1095-days
 ms.topic: concept-article
 author: SusanneWindfeldPedersen
 ms.author: solsen
 ms.reviewer: solsen
 ms.collection: get-started
+ai-usage: ai-assisted
 ---
 
 # AL control statements
@@ -212,7 +213,7 @@ Case statements are also called multiple option statements and are typically use
 
 The data type of the value sets must be the same as the data type of *`<Expression>`* or at least be convertible to the same data type.  
 
-In most cases, the data type of the value sets is converted to the data type of the evaluated expression. The only exception is if the evaluated expression is a Code variable. If the evaluated expression is a `Code` variable, then the value sets aren't converted to the `Code` data type.  
+The data type of the value sets is converted to the data type of the evaluated expression when needed. If the evaluated expression is a `Code` variable, text value sets are converted to `Code`, including uppercase conversion.
 
 > [!NOTE]  
 > This type conversion can cause an overflow at runtime if the resulting data type can't hold the values of the datasets.  
@@ -270,11 +271,11 @@ The following AL code shows how value sets in a `case` statement are evaluated i
 MyCode := 'ABC';  
 case MyCode of  
     'abc':  
-        message('This message is not displayed.');   
+        message('This message is displayed.');   
     'def':  
         message('This message is not displayed.');  
     else  
-        message('The value set does not match the expression.');
+        message('This message is not displayed.');
 end;
 ```
 
@@ -285,7 +286,7 @@ var
     MyCode : Code[10];
 ```  
 
-The value set 'abc' isn't converted because the evaluated expression MyCode is a code variable.  
+Because the evaluated expression MyCode is a `Code` variable, the value set 'abc' is converted to `Code`, which makes it 'ABC'. It matches MyCode, so the first message is displayed. If MyCode were a `Text` variable, 'abc' wouldn't be converted and wouldn't match 'ABC'.
 
 ## AL repetitive statements
 
