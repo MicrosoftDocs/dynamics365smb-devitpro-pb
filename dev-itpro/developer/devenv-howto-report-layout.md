@@ -3,10 +3,11 @@ title: Creating a Word layout report
 description: Learn how to create a report that uses a Word layout.
 author: SusanneWindfeldPedersen
 ms.custom: bap-template
-ms.date: 02/13/2025
+ms.date: 12/04/2026
 ms.reviewer: solsen
 ms.topic: how-to
 ms.author: solsen
+ai-usage: ai-assisted
 ---
 
 # Creating a Word layout report
@@ -107,7 +108,7 @@ Specifically for Word layouts, there's no way to control formatting of data elem
 When you specify a data item in the `WordMergeDataItem` property, the [!INCLUDE[server](includes/server.md)] iterates over that dataitem and does a "Mail merge" between that data item (and the ones below it) and the Word layout when rendering the report using the Word layout. This way, the Word layout is applied to each element in the specified data item.
 
 > [!NOTE]
-> Before [!INCLUDE[prod_short](includes/prod_short.md)] 2024 release wave 2, defining design elements like first pages, page numbers, and totals didn’t work properly in Word layouts that included sections. The elements would reset for each data item, causing errors when using the `WordMergeDataItem` property. Users would get an error message about conflicting section breaks: `You cannot run the report because the {0} layout contains section breaks that conflict with the sections in the report. Remove the section breaks from the report layout, and then run the report`. Starting from version 2024 release wave 2, this restriction is removed for PDF output. When the report is saved as Word, a layout with section breaks still fails with a similar error: `You cannot save this report to Word or html formats because the Microsoft Word layout contains section breaks that conflict with the sections in the report. Remove the section breaks from the report layout, and then run the report.`
+> Before [!INCLUDE[prod_short](includes/prod_short.md)] 2024 release wave 2, defining design elements like first pages, page numbers, and totals didn’t work properly in Word layouts that included sections. The elements would reset for each data item, causing errors when using the `WordMergeDataItem` property. Users would get an error message about conflicting section breaks: `You cannot run the report because the {0} layout contains section breaks that conflict with the sections in the report. Remove the section breaks from the report layout, and then run the report`. Starting from version 2024 release wave 2, this restriction is removed for PDF output. If the `WordMergeDataItem` produces more than one document and the layout contains multiple sections, saving the report as Word still fails with a similar error: `You cannot save this report to Word or html formats because the Microsoft Word layout contains section breaks that conflict with the sections in the report. Remove the section breaks from the report layout, and then run the report.`
 
 Learn more, including an example, in [WordMergeDataItem Property](properties/devenv-wordmergedataitem-property.md).
 
