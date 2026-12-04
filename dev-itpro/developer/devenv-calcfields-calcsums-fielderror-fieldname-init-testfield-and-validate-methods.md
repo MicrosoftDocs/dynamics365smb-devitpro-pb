@@ -60,7 +60,7 @@ CalcSums has the following syntax.
 [Ok :=] Record.CalcSums (Field1, [Field2],...);  
 ```  
 
-For CalcSums, a key that contains the SumIndexFields must be selected as the current key. Similar to CalcFields, CalcSums uses the current filter settings when it performs the calculation.  
+CalcSums doesn't require a specific current key. It returns the correct sum also when the current key doesn't contain the fields as SumIndexFields, for example when the primary key is the current key. Similar to CalcFields, CalcSums uses the current filter settings when it performs the calculation.  
 
 In the following example, an appropriate key is selected, some filters are set, the calculation is performed and then a message is displayed.
 

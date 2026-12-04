@@ -2,10 +2,11 @@
 title: "Working With Media on Records"
 ms.author: solsen
 description: Learn how to upload media, such as an image, to the database for displaying with records in the client. 
-ms.date: 09/14/2026
+ms.date: 12/04/2026
 ms.topic: how-to
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 
 # Working With Media on Records
@@ -128,7 +129,11 @@ MediaTargetTable.Modify(true);
 This example will create a new media set that contains the shared media object references. When you delete the media set (by deleting the MediaTargetTable record), the runtime will detect that the media object is used in multiple media sets, so it won't delete the media objects. The media objects might eventually be deleted when the runtime can't find other references. 
 
 > [!IMPORTANT]  
-> The simple field copy statement `mediaTargetTable.MediaSetField := mediaSourceTable.MediaSetField;` can only be used if `mediaTargetTable`is declared as the same record subtype as `mediaSourceTable`, and the target and source field IDs are the same.  
+> The simple field copy statement `mediaTargetTable.MediaSetField := mediaSourceTable.MediaSetField;` works across record types and field IDs. The target retains the same media set ID after `Modify` and `Get`; the assignment doesn't create a separate media set.
+>
+> When cleaning up a media set, the runtime checks for references to that set ID only in the same field of the same table. For per-company tables, this check is limited to the relevant company. A reference in another table or field doesn't protect the set from deletion. Before deleting the contained media objects, the runtime also checks whether they belong to other media sets.
+>
+> Use direct assignment only for the same table and field in that scope. In other cases, use `Insert` to add each media ID to a separate target set, as shown in the example. Learn more in [Automatic deletion of unused Media objects](#automatic-deletion-of-unused-media-objects).
 
 ## Changing an RDLC report to use Media fields instead of BLOB fields
 
