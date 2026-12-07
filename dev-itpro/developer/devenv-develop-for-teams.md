@@ -60,7 +60,7 @@ In most cases, displaying a card in Teams requires no extra development effort. 
 
 In most cases, we recommend you set the `Brick` field group instead of using events to define card content. Using the `Brick` field group ensures a consistent experience across the Business Central Web client, mobile devices, and Teams. If a table doesn't include a `Brick` field group, you should add one, then use the events to change the fields as needed.
 
-For more information about these two development options, see [Extending Teams Cards](devenv-develop-for-teams-cards.md).
+For more information about these two development options, see [Extending Teams cards](devenv-develop-for-teams-cards.md).
 
 ### About card details
 

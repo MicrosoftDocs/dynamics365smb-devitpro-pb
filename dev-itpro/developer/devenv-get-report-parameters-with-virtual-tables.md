@@ -1,104 +1,116 @@
 ---
-title: Get Report Parameters using Virtual Tables
-description: A virtual table allows you to generate report parameters, XML string without invoking the report request page. 
-ms.date: 04/01/2021
-ms.topic: article
+title: Report Parameters Using Virtual Tables in AL
+description: Inspect fields on report request pages and definitions of data items with AL virtual tables. Build an XML skeleton without opening the request page.
+ms.date: 12/04/2026
+ms.topic: concept-article
 ms.assetid: ddb133b9-e940-4db8-bf3a-e5f906600188
 caps.latest.revision: 24
 author: SusanneWindfeldPedersen
+ai-usage: ai-assisted
 ---
 
-# Get Report Parameters using Virtual Tables
+# Inspect report parameters using virtual tables
 
-A few virtual tables are added which can be used to generate the report parameters and XML string without actually invoking the report request page in UI. For more information, see [ReportRequest Page](./methods-auto/report/report-runrequestpage-method.md).  
+Use virtual tables to inspect the fields on a report's request page and the definitions of its data items without opening the request page. The example in this article builds an XML skeleton from this metadata. It doesn't retrieve evaluated option values, report-specific defaults, saved user settings, or filters selected at runtime.
 
-The following two virtual tables can display more information about request pages and reports:
+To open the request page and collect the settings that a user selects, use `Report.RunRequestPage`. This method returns parameter XML without running the report dataset. The request page's initialization logic can still run. Learn more about this alternative in [Report.RunRequestPage method](methods-auto/report/report-runrequestpage-method.md).
 
-- All Control Fields (ID 2000000202)
-- Report Data Items (ID 2000000203)
+The following virtual tables expose metadata about request pages and reports:
 
-## All Control Fields 
-This table contains information about page controls on regular pages, as well as on request pages in reports and XMLports. The primary key is **Object Type**, **Object ID**, and **Control ID**, where **Object Type** can be a Report, an XMLport, or a Page.
+- `All Control Fields`, ID `2000000202`
+- `Report Data Items`, ID `2000000203`
 
-## Report Data Items 
-This table reflects information about individual data items in a report, for example, **Indentation Level**, **Related Table ID**, **Request Filter Fields**, and more.
+## All Control Fields virtual table
 
-### Example
-The following example shows how to get Report XML parameters which reflects information about report and report request page. 
+This table contains control metadata for regular pages and for report and XMLport request pages. Its primary key consists of `Object Type`, `Object ID`, and `Control ID`. The supported object types are `Report`, `XMLport`, and `Page`.
 
-```AL
-codeunit 50103 "Report Xml Parameters Builder"
+For a report, filter `Object Type` to `Report` and `Object ID` to the report's ID. The example uses each control's `Source Expression` as the name of an XML option field.
+
+## Report Data Items virtual table
+
+This table contains metadata about individual report data items, including `Indentation Level`, `Related Table ID`, and `Request Filter Fields`. The example uses `Name` and `Data Item Table View`. The table view comes from the report definition, not the current filters on a running report.
+
+## Build an XML skeleton from report metadata
+
+Add the following codeunit to an AL extension. Call `GetReportPageStructureAsXml` with the ID of an installed report. The code raises an error if it can't find the report's metadata. If no controls or data items match, their XML containers are empty.
+
+The code preserves the report's caption and ID, the source expressions for options, the names of data items, and the declared table views. Supply and validate the intended option values and filters before using the XML to run a report. Empty option elements can resolve to the default values for their data types; they aren't a snapshot of the report's evaluated defaults or the user's choices.
+
+```al
+using System.Reflection;
+
+codeunit 50103 ReportXmlParametersBuilder
 {
-    procedure "Get Report Page Structure As Xml"("Report ID": Integer): XmlDocument
+    procedure GetReportPageStructureAsXml(ReportId: Integer): XmlDocument
     var
-        "Report Metadata": Record "Report Metadata";
-        "Xml Parameters": XmlElement;
-        "Result": XmlDocument;
+        ReportMetadata: Record "Report Metadata";
+        XmlParameters: XmlElement;
+        Result: XmlDocument;
+        ReportNotFoundErr: Label 'Report %1 was not found.', Comment = '%1 = report ID';
     begin
-        "Report Metadata".SetRange(ID, "Report ID");
-        "Report Metadata".Find('-');
+        if not ReportMetadata.Get(ReportId) then
+            Error(ReportNotFoundErr, ReportId);
 
-        "Xml Parameters" := XmlElement.Create('ReportParameters');
-        "Xml Parameters".SetAttribute('name', "Report Metadata".Caption);
-        "Xml Parameters".SetAttribute('id', Format("Report ID"));
+        XmlParameters := XmlElement.Create('ReportParameters');
+        XmlParameters.SetAttribute('name', ReportMetadata.Caption);
+        XmlParameters.SetAttribute('id', Format(ReportId));
 
-        "Xml Parameters".Add("Create Xml Options"("Report ID"));
-        "Xml Parameters".Add("Create Xml Data Items"("Report ID"));
+        XmlParameters.Add(CreateXmlOptions(ReportId));
+        XmlParameters.Add(CreateXmlDataItems(ReportId));
 
         Result := XmlDocument.Create();
-        Result.Add("Xml Parameters");
+        Result.Add(XmlParameters);
 
         exit(Result);
     end;
 
-    local procedure "Create Xml Options"("Report ID": Integer): XmlElement
+    local procedure CreateXmlOptions(ReportId: Integer): XmlElement
     var
-        "All Control Fields": Record "All Control Fields";
-        "Xml Options": XmlElement;
-        "Xml Field": XmlElement;
+        AllControlFields: Record "All Control Fields";
+        XmlOptions: XmlElement;
+        XmlField: XmlElement;
     begin
-        "All Control Fields".SetRange("Object Type", "All Control Fields"."Object Type"::Report);
-        "All Control Fields".SetRange("Object ID", "Report ID");
-        "All Control Fields".Find('-');
+        AllControlFields.SetRange("Object Type", AllControlFields."Object Type"::Report);
+        AllControlFields.SetRange("Object ID", ReportId);
+        XmlOptions := XmlElement.Create('Options');
 
-        "Xml Options" := XmlElement.Create('Options');
+        if AllControlFields.FindSet() then
+            repeat
+                XmlField := XmlElement.Create('Field');
+                XmlField.SetAttribute('name', AllControlFields."Source Expression");
 
-        repeat
-            "Xml Field" := XmlElement.Create('Field');
-            "Xml Field".SetAttribute('name', "All Control Fields"."Source Expression");
+                XmlOptions.Add(XmlField);
+            until AllControlFields.Next() = 0;
 
-            "Xml Options".Add("Xml Field");
-        until "All Control Fields".Next() = 0;
-
-        exit("Xml Options");
+        exit(XmlOptions);
     end;
 
-    local procedure "Create Xml Data Items"("Report ID": Integer): XmlElement
+    local procedure CreateXmlDataItems(ReportId: Integer): XmlElement
     var
-        "Report Data Items": Record "Report Data Items";
-        "Xml Data Items": XmlElement;
-        "Xml Data Item": XmlElement;
+        ReportDataItems: Record "Report Data Items";
+        XmlDataItems: XmlElement;
+        XmlDataItem: XmlElement;
     begin
-        "Report Data Items".SetRange("Report ID", "Report ID");
-        "Report Data Items".Find('-');
+        ReportDataItems.SetRange("Report ID", ReportId);
+        XmlDataItems := XmlElement.Create('DataItems');
 
-        "Xml Data Items" := XmlElement.Create('DataItems');
+        if ReportDataItems.FindSet() then
+            repeat
+                XmlDataItem := XmlElement.Create('DataItem');
+                XmlDataItem.SetAttribute('name', ReportDataItems.Name);
+                XmlDataItem.Add(XmlText.Create(ReportDataItems."Data Item Table View"));
 
-        repeat
-            "Xml Data Item" := XmlElement.Create('DataItem');
-            "Xml Data Item".SetAttribute('name', "Report Data Items".Name);
-            "Xml Data Item".Add(XmlText.Create("Report Data Items"."Data Item Table View"));
+                XmlDataItems.Add(XmlDataItem);
+            until ReportDataItems.Next() = 0;
 
-            "Xml Data Items".Add("Xml Data Item");
-        until "Report Data Items".Next() = 0;
-
-        exit("Xml Data Items");
+        exit(XmlDataItems);
     end;
 }
 ```
 
 ## Related information
-[SAVEAS Method](./methods-auto/report/report-saveas-method.md)  
+
+[Report.SaveAs method](methods-auto/report/report-saveas-method.md)  
 [Debugging in AL](devenv-debugging.md)  
-[Developing Extensions](devenv-dev-overview.md)  
-[Microsoft .NET Interoperability from AL](devenv-get-started-call-dotnet-from-al.md)
+[Developing extensions](devenv-dev-overview.md)  
+[Microsoft .NET interoperability from AL](devenv-get-started-call-dotnet-from-al.md)  

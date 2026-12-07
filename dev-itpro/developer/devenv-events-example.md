@@ -1,12 +1,13 @@
 ---
-title: "Event example"
-description: This article shows a simple example of how to use events in Business Central.
-ms.date: 04/01/2021
+title: "AL Event Example in Business Central"
+description: Learn how to publish, raise, and subscribe to an AL integration event in Business Central to display a message when a customer address contains a plus sign.
+ms.date: 11/30/2026
 ms.topic: article
 author: jswymer
+ai-usage: ai-assisted
 ---
 
-# Event Example
+# Event example
 
 This article includes a simple code example to explain how to use Business Central events. The example uses an event to verify a customer's address. When a user changes the address of a customer on the page **21 Customer Card**, an event is used to check that the address doesn't include a plus sign (+). If it does, a message is displayed in the client. In this example, you'll add code that:
 
@@ -14,6 +15,10 @@ This article includes a simple code example to explain how to use Business Centr
 - Raises the event from the **Customer Card** page
 - Subscribes to the event to check the address value and return a message to the user if it contains a plus sign.
 
+> [!NOTE]
+> This example informs the user when the address contains a plus sign. `Message` doesn't reject the value or stop validation. To prevent the value from being accepted, the validation logic must raise an error instead.
+
+For a larger extension that uses integration events, see [Building an advanced sample extension](devenv-extension-advanced-example.md).
 
 ```AL
 // The following code creates codeunit that publishes the `OnAddressLineChanged` event.
@@ -64,12 +69,12 @@ codeunit 50101 MySubscribers
 ```
 
 > [!TIP]
-> This example binds the event subscriber automatically to the event. You can also bind the event subscriber manually, by setting the EventSubscriberInstance property. For more information, including an example, see [EventSubscriberInstance property](properties/devenv-eventsubscriberinstance-property.md#example).
+> This example binds the event subscriber automatically to the event. You can also bind the event subscriber manually by setting the `EventSubscriberInstance` property and calling `BindSubscription` for an instance. Learn more in [EventSubscriberInstance property](properties/devenv-eventsubscriberinstance-property.md#example).
 
 
 ## Related information
 
-[Publishing Events](devenv-publishing-events.md)   
-[Raising Events](devenv-raising-events.md)   
-[Subscribing to Events](devenv-subscribing-to-events.md)   
-[Events [!INCLUDE[d365fin_md](includes/d365fin_md.md)]](devenv-events-in-al.md)   
+[Publishing events](devenv-publishing-events.md)  
+[Raising events](devenv-raising-events.md)  
+[Subscribing to events](devenv-subscribing-to-events.md)  
+[Events in AL](devenv-events-in-al.md)  

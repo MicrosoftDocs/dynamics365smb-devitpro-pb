@@ -1,48 +1,59 @@
 ---
-title: "Extending Item Charges Distribution Methods"
-description: "How you extend item charges in Dynamics 365 Business Central."
+title: "Extending Item Charge Distribution in Business Central"
+description: "Add custom item-charge distribution methods in Business Central with AL events. Extend the suggestion menu and allocate charges using a custom weighting rule."
 author: SusanneWindfeldPedersen
-ms.date: 04/01/2021
+ms.date: 12/04/2026
 ms.topic: how-to
 ms.author: solsen
 ms.reviewer: jswymer
+ai-usage: ai-assisted
 ---
 
-# Extending Item Charge Distribution Methods 
+# Extending item charge distribution methods
+
 To ensure correct valuation, your inventory items must carry any added costs, such as freight, physical handling, insurance, and transportation that you incur when purchasing or selling the items.
 
-Users can add these costs by adding a Charge (Item) line to the involved purchase or sales document. For more information, see [Use Item Charges to Account for Additional Trade Costs](/dynamics-nav-app/payables-how-assign-item-charges) in application help. 
+Users add these costs with a **Charge (Item)** line on a purchase or sales document. Learn more about assigning item charges in [Use item charges to account for extra trade costs](/dynamics365/business-central/payables-how-assign-item-charges).
 
-Item charges are distributed over other item lines in the document according to a distribution method. [!INCLUDE[d365fin_long_md](includes/d365fin_long_md.md)] offers four distribution methods out of the box: **Equally**, **By Amount**, **By Weight**, and **By Volume**. This article explains how to remove or add item charge distribution methods. The article describes the method for purchases. The steps are similar for sales, except the events are located in codeunit 5807, **Item Charge Assgnt. (Sales)**.
+Item charges are distributed over eligible item lines according to a distribution method. Assignments can also refer to posted receipts and shipments, not just lines on the same document. [!INCLUDE[d365fin_long_md](includes/d365fin_long_md.md)] includes four built-in methods: **Equally**, **By Amount**, **By Weight**, and **By Volume**. For purchase assignments that include transfer receipts, the suggested menu omits **By Amount**.
 
-To enable extension of item charges distribution methods, two events can be found in codeunit 5805, **Item Charge Assgnt. (Purch.)**. The work consists of the following two tasks:
+This article explains how to add or remove distribution options for purchases. For sales, use the corresponding events in codeunit 5807, `Item Charge Assgnt. (Sales)`.
 
-1. In the **OnBeforeShowSuggestItemChargeAssignStrMenu** event, you manipulate the options that are presented to users. You can remove, add, and change the order of the options.
+## How the extension events work
 
-    - Keep in mind that other extensions may also manipulate the options. 
-    - You should not assume that an option will exist, nor should you write code that may remove an option added by another extension. 
+Codeunit 5805, `Item Charge Assgnt. (Purch.)`, exposes two events for this scenario:
 
-2. In the **OnAssignItemCharges** event, you distribute the item charge amount over the item lines according to your new distribution method.
+- `OnBeforeShowSuggestItemChargeAssignStrMenu` lets you add, remove, or reorder the comma-separated menu options. Other extensions can change the same menu, so don't assume that an option exists or remove another extension's option.
+- `OnAssignItemCharges` handles a custom option that the built-in methods don't recognize. Check the selected option text, and return without changes if it isn't your option or another subscriber has already handled it. Set `ItemChargesAssigned` to `true` after your method handles the assignment. Otherwise, the branch for custom methods raises an error.
 
-    - You must verify that the option selected by the user is your new option. If it is not, then exit without taking action. 
-    - When you have distributed the amount over the lines, you must set the ItemChargesAssigned boolean to true. If you do not set this boolean to true, an error will occur.
+The menu's numeric `Selection` is its position and default selection. The assignment event receives the selected text, so compare that text with your option label instead of relying on a fixed position.
 
-The following procedures show how to extend the item charges distribution methods: 
+The following example adds **By Fairy Dust** to the string menu and handles it through the assignment event. You don't modify the base application's `case` statement.
 
-1. Add a new option to the item charges distribution methods in the **OnBeforeShowSuggestItemChargeAssignStrMenu** event. 
-2. Add a new distribution method for item charges.
-3. Call the new distribution method in the **OnAssignItemCharges** event.
+## Prepare the custom weighting field
 
-The procedures are based on an example where the **By Fairy Dust** option is added to the string menu (STRMENU) and added to the CASE statement.
+Before using the example, add and populate a custom `Fairy Dust` field of type `Decimal` on each table that the allocation helper reads:
 
-> [!NOTE]  
-> To complete this example you will have to add a new field **Fairy Dust** to the **Purchase Line** table and other relevant tables and pages.
+- `Purchase Line`
+- `Purch. Rcpt. Line`
+- `Return Shipment Line`
+- `Transfer Receipt Line`
+- `Sales Shipment Line`
+- `Return Receipt Line`
 
-## To add a new option to the item charges distribution methods
+Extend the relevant entry pages so users can supply the value, and preserve it when documents are posted. Sales and transfer posting paths also need a way to populate and propagate the value from their source lines. Don't assume that adding the field automatically copies it through every posting path. The field, page, and posting extensions aren't included in the following code.
 
-Create a new codeunit and add an event subscriber to the **OnBeforeShowSuggestItemChargeAssignStrMenu** event.
+## Add a distribution menu option
 
-```AL
+Create a codeunit and subscribe to `OnBeforeShowSuggestItemChargeAssignStrMenu`. The example checks for a complete comma-delimited option rather than a substring of another option.
+
+```al
+using Microsoft.Finance.Currency;
+using Microsoft.Inventory.Transfer;
+using Microsoft.Purchases.Document;
+using Microsoft.Purchases.History;
+using Microsoft.Sales.History;
+
 codeunit 50100 "Item Ch. Assign by Fairy Dust"
 {
     var
@@ -50,33 +61,34 @@ codeunit 50100 "Item Ch. Assign by Fairy Dust"
 
     local procedure AssignByFairyDustMenuText(): Text
     begin
-        exit(ByFairyDustTok)
+        exit(ByFairyDustTok);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item Charge Assgnt. (Purch.)", 'OnBeforeShowSuggestItemChargeAssignStrMenu', '', false, false)]
     local procedure AddByFairyDustOnBeforeShowSuggestItemChargeAssignStrMenu(PurchLine: Record "Purchase Line"; var SuggestItemChargeMenuTxt: Text; var SuggestItemChargeMessageTxt: Text; var Selection: Integer)
     begin
-        // if 'By Fairy Dust' is not in the menu options, add it at the end
-        if StrPos(SuggestItemChargeMenuTxt, AssignByFairyDustMenuText) = 0 then begin
-            SuggestItemChargeMenuTxt += ',' + AssignByFairyDustMenuText;
-            // make the last option ('By Fairy Dust') the default selection
+        if StrPos(',' + SuggestItemChargeMenuTxt + ',', ',' + AssignByFairyDustMenuText() + ',') = 0 then begin
+            if SuggestItemChargeMenuTxt <> '' then
+                SuggestItemChargeMenuTxt += ',';
+            SuggestItemChargeMenuTxt += AssignByFairyDustMenuText();
+            // Select the appended option without assuming a fixed menu position.
             Selection := StrLen(DelChr(SuggestItemChargeMenuTxt, '=', DelChr(SuggestItemChargeMenuTxt, '=', ','))) + 1;
         end;
     end;
 }
 ```
 
-## To add a new distribution method for item charges
-In the new codeunit, add functions to distribute the charges over the item lines.
+## Add the custom allocation method
 
-> [!NOTE]
-> The `GetItemValues` procedure in the example below uses a `with` statement, which is deprecated since Business Central 2020 release wave 2. In new code, qualify field access with the record variable name instead. Learn more in [Deprecating explicit and implicit with statements](devenv-deprecating-with-statements-overview.md).
+Add the following procedures inside the same codeunit, before its closing brace. The helper uses quantity multiplied by **Fairy Dust** as each line's allocation basis and skips invoiced purchase lines.
 
-```AL
+The example qualifies record fields explicitly rather than using the deprecated `with` statement. Learn more about this syntax change in [Deprecating explicit and implicit with statements](devenv-deprecating-with-statements-overview.md).
+
+```al
     local procedure AssignByFairyDust(var ItemChargeAssignmentPurch: Record "Item Charge Assignment (Purch)"; Currency: Record Currency; TotalQtyToAssign: Decimal; TotalAmtToAssign: Decimal)
     var
         TempItemChargeAssgntPurch: Record "Item Charge Assignment (Purch)" temporary;
-        LineArray: array[2] OF Decimal;
+        LineArray: array[2] of Decimal;
         TotalFairyDust: Decimal;
         QtyRemaining: Decimal;
         AmountRemaining: Decimal;
@@ -116,13 +128,17 @@ In the new codeunit, add functions to distribute the charges over the item lines
                 QtyRemaining := TempItemChargeAssgntPurch."Qty. to Assign" - ItemChargeAssignmentPurch."Qty. to Assign";
                 ItemChargeAssignmentPurch."Amount to Assign" :=
                   Round(ItemChargeAssignmentPurch."Amount to Assign", Currency."Amount Rounding Precision");
+                ItemChargeAssignmentPurch."Qty. to Handle" :=
+                  ItemChargeAssignmentPurch."Qty. to Assign";
+                ItemChargeAssignmentPurch."Amount to Handle" :=
+                  ItemChargeAssignmentPurch."Amount to Assign";
                 ItemChargeAssignmentPurch.Modify(false);
 
             until TempItemChargeAssgntPurch.Next = 0;
         TempItemChargeAssgntPurch.DeleteAll(false);
     end;
 
-    procedure GetItemValues(TempItemChargeAssgntPurch: Record "Item Charge Assignment (Purch)" temporary; var DecimalArray: Array[2] of Decimal)
+    procedure GetItemValues(TempItemChargeAssgntPurch: Record "Item Charge Assignment (Purch)" temporary; var DecimalArray: array[2] of Decimal)
     var
         PurchaseLine: Record "Purchase Line";
         PurchRcptLine: Record "Purch. Rcpt. Line";
@@ -133,56 +149,63 @@ In the new codeunit, add functions to distribute the charges over the item lines
     begin
         // Get the Fairy Dust for the line
         Clear(DecimalArray);
-        with TempItemChargeAssgntPurch do
-            case "Applies-to Doc. Type" of
-                "Applies-to Doc. Type"::Order,
-                "Applies-to Doc. Type"::Invoice,
-                "Applies-to Doc. Type"::"Return Order",
-                "Applies-to Doc. Type"::"Credit Memo":
-                    begin
-                        PurchaseLine.Get("Applies-to Doc. Type", "Applies-to Doc. No.", "Applies-to Doc. Line No.");
-                        DecimalArray[1] := PurchaseLine.Quantity;
-                        DecimalArray[2] := PurchaseLine."Fairy Dust";
-                    end;
-                "Applies-to Doc. Type"::Receipt:
-                    begin
-                        PurchRcptLine.Get("Applies-to Doc. No.", "Applies-to Doc. Line No.");
-                        DecimalArray[1] := PurchRcptLine.Quantity;
-                        DecimalArray[2] := PurchRcptLine."Fairy Dust";
-                    end;
+        case TempItemChargeAssgntPurch."Applies-to Doc. Type" of
+            TempItemChargeAssgntPurch."Applies-to Doc. Type"::Quote,
+            TempItemChargeAssgntPurch."Applies-to Doc. Type"::Order,
+            TempItemChargeAssgntPurch."Applies-to Doc. Type"::Invoice,
+            TempItemChargeAssgntPurch."Applies-to Doc. Type"::"Return Order",
+            TempItemChargeAssgntPurch."Applies-to Doc. Type"::"Credit Memo":
+                begin
+                    PurchaseLine.Get(
+                        TempItemChargeAssgntPurch."Applies-to Doc. Type",
+                        TempItemChargeAssgntPurch."Applies-to Doc. No.",
+                        TempItemChargeAssgntPurch."Applies-to Doc. Line No.");
+                    DecimalArray[1] := PurchaseLine.Quantity;
+                    DecimalArray[2] := PurchaseLine."Fairy Dust";
+                end;
+            TempItemChargeAssgntPurch."Applies-to Doc. Type"::Receipt:
+                begin
+                    PurchRcptLine.Get(TempItemChargeAssgntPurch."Applies-to Doc. No.", TempItemChargeAssgntPurch."Applies-to Doc. Line No.");
+                    DecimalArray[1] := PurchRcptLine.Quantity;
+                    DecimalArray[2] := PurchRcptLine."Fairy Dust";
+                end;
 
-                "Applies-to Doc. Type"::"Return Receipt":
-                    begin
-                        ReturnRcptLine.Get("Applies-to Doc. No.", "Applies-to Doc. Line No.");
-                        DecimalArray[1] := ReturnRcptLine.Quantity;
-                        DecimalArray[2] := ReturnRcptLine."Fairy Dust";
-                    end;
-                "Applies-to Doc. Type"::"Return Shipment":
-                    begin
-                        ReturnShptLine.Get("Applies-to Doc. No.", "Applies-to Doc. Line No.");
-                        DecimalArray[1] := ReturnShptLine.Quantity;
-                        DecimalArray[2] := ReturnShptLine."Fairy Dust";
-                    end;
-                "Applies-to Doc. Type"::"Transfer Receipt":
-                    begin
-                        TransferRcptLine.Get("Applies-to Doc. No.", "Applies-to Doc. Line No.");
-                        DecimalArray[1] := TransferRcptLine.Quantity;
-                        DecimalArray[2] := TransferRcptLine."Fairy Dust";
-                    end;
-                "Applies-to Doc. Type"::"Sales Shipment":
-                    begin
-                        SalesShptLine.Get("Applies-to Doc. No.", "Applies-to Doc. Line No.");
-                        DecimalArray[1] := SalesShptLine.Quantity;
-                        DecimalArray[2] := SalesShptLine."Fairy Dust";
-                    end;
-            end;
+            TempItemChargeAssgntPurch."Applies-to Doc. Type"::"Return Receipt":
+                begin
+                    ReturnRcptLine.Get(TempItemChargeAssgntPurch."Applies-to Doc. No.", TempItemChargeAssgntPurch."Applies-to Doc. Line No.");
+                    DecimalArray[1] := ReturnRcptLine.Quantity;
+                    DecimalArray[2] := ReturnRcptLine."Fairy Dust";
+                end;
+            TempItemChargeAssgntPurch."Applies-to Doc. Type"::"Return Shipment":
+                begin
+                    ReturnShptLine.Get(TempItemChargeAssgntPurch."Applies-to Doc. No.", TempItemChargeAssgntPurch."Applies-to Doc. Line No.");
+                    DecimalArray[1] := ReturnShptLine.Quantity;
+                    DecimalArray[2] := ReturnShptLine."Fairy Dust";
+                end;
+            TempItemChargeAssgntPurch."Applies-to Doc. Type"::"Transfer Receipt":
+                begin
+                    TransferRcptLine.Get(TempItemChargeAssgntPurch."Applies-to Doc. No.", TempItemChargeAssgntPurch."Applies-to Doc. Line No.");
+                    DecimalArray[1] := TransferRcptLine.Quantity;
+                    DecimalArray[2] := TransferRcptLine."Fairy Dust";
+                end;
+            TempItemChargeAssgntPurch."Applies-to Doc. Type"::"Sales Shipment":
+                begin
+                    SalesShptLine.Get(TempItemChargeAssgntPurch."Applies-to Doc. No.", TempItemChargeAssgntPurch."Applies-to Doc. Line No.");
+                    DecimalArray[1] := SalesShptLine.Quantity;
+                    DecimalArray[2] := SalesShptLine."Fairy Dust";
+                end;
+        end;
     end;
 ```
 
-## To call the new distribution method
-In the new codeunit, add a subscriber to the **OnAssignItemCharges** event.
+> [!NOTE]
+> This example follows the allocation pattern used by the native **By Weight** method. It rounds quantities to `0.00001` and amounts to the currency's rounding precision. Amounts are derived from allocated quantity and unit cost; the helper doesn't use `TotalAmtToAssign` to enforce an independent amount total. If the total allocation basis is zero, or no lines are eligible, nothing is allocated. Decide how your extension should handle these cases before using the example in production.
 
-```AL
+## Call the custom allocation method
+
+Add the following `OnAssignItemCharges` subscriber inside the same codeunit. The `ItemChargesAssigned` flag means that your method handled the option; it doesn't prove that a nonzero allocation occurred.
+
+```al
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item Charge Assgnt. (Purch.)", 'OnAssignItemCharges', '', false, false)]
     local procedure AssignByFairyDustOnAssignItemCharges(SelectionTxt: Text; var ItemChargeAssignmentPurch: Record "Item Charge Assignment (Purch)"; Currency: Record Currency; PurchaseHeader: Record "Purchase Header"; TotalQtyToAssign: Decimal; TotalAmtToAssign: Decimal; var ItemChargesAssigned: Boolean)
     begin
@@ -190,11 +213,11 @@ In the new codeunit, add a subscriber to the **OnAssignItemCharges** event.
         if ItemChargesAssigned then
             exit;
         // if the user did not choose 'By Fairy Dust', exit
-        if not (SelectionTxt = AssignByFairyDustMenuText) then
+        if SelectionTxt <> AssignByFairyDustMenuText() then
             exit;
         // assign item charges by fairy dust
         AssignByFairyDust(ItemChargeAssignmentPurch, Currency, TotalQtyToAssign, TotalAmtToAssign);
-        // charges have been assigned
+        // Mark this custom option as handled.
         ItemChargesAssigned := true;
     end;
 ```
@@ -202,6 +225,6 @@ In the new codeunit, add a subscriber to the **OnAssignItemCharges** event.
 
 ## Related information
 
-[Extending Application Areas](devenv-extending-application-areas.md)    
-[Module System Application](/dynamics365/business-central/application/system-application/module/system-application)    
+[Extending application areas](devenv-extending-application-areas.md)  
+[Module System Application](/dynamics365/business-central/application/system-application/module/system-application)  
 [Module Base Application](/dynamics365/business-central/application/base-application/module/base-application)  

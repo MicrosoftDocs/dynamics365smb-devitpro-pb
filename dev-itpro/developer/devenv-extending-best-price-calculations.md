@@ -1,62 +1,70 @@
 ---
-title: "Extending Price Calculations"
-description: "How you extend the price calculations in Dynamics 365 Business Central."
-ms.date: 04/01/2021
+title: "Extending Price Calculations in Business Central"
+description: "Extend Business Central price calculations with AL interfaces and events. Explore setup, bundled prices, fixed assets, location sources, and source priorities."
+ms.date: 12/04/2026
 ms.topic: concept-article
 author: bholtorf
+ai-usage: ai-assisted
 ---
 
-# Extending Price Calculations
-If you offer special prices and line discounts for sales and purchases, [!INCLUDE[d365fin_long_md](includes/d365fin_long_md.md)] can automatically calculate prices on sales and purchase documents, and on job and item journal lines. The price is the lowest permissible price with the highest permissible line discount on a given date. [!INCLUDE[d365fin_long_md](includes/d365fin_long_md.md)] automatically calculates the price when it inserts the unit price and the line discount percentage for items on new document and journal lines. For more information, see [Price Calculation](/dynamics365/business-central/sales-how-record-sales-price-discount-payment-agreements#best-price-calculation).
+# Extending price calculations
 
-This topic describes how price calculations are implemented in 2020 release wave 1 (referred to as "Business Central Version 16" in the illustrations), and provides comparisons with 2019 release wave 2 (referred to as Business Central Version 15 in the illustrations) to show what we have changed. It also provides some examples of how you can extend price calculations in 2020 release wave 1 and later. 
+Use AL interfaces and events to extend price calculations in [!INCLUDE[d365fin_long_md](includes/d365fin_long_md.md)]. The application calculates applicable prices and line discounts on sales and purchase documents and on project and item journal lines. When selecting the lowest price, the application considers the applicable discounted amount, not just the undiscounted unit price. Learn more about the standard calculation in [Best price calculation](/dynamics365/business-central/sales-how-record-sales-price-discount-payment-agreements#best-price-calculation).
 
-## Price Calculation Setup
-Price calculations are based on the **Price Calculation Setup** table, where you can choose an existing implementation, as shown in the following image.
+This article explains the extensible framework introduced in 2020 release wave 1 and compares it with the legacy calculation. The original diagrams use **Business Central (Version 15.0)** for the legacy-compatible implementation and **Business Central (Version 16.0)** for the extensible implementation. These implementation names don't identify the version of the environment that you're running.
+
+> [!NOTE]
+> The diagrams and screenshots retain the original examples. They illustrate the architecture and sample configuration, not the current appearance or default setup of every environment. The extension scenarios are separate examples, not a single production-ready app. Add the required namespace imports and dependencies for your target version, and test each scenario with your business rules.
+
+## Price calculation setup
+
+Price calculations are based on the `Price Calculation Setup` table, where you can choose an existing implementation, as shown in the following image.
 
 :::image type="content" source="../media/best-pricing-diagram1-setup.png" alt-text="Diagram showing a price calculation implementation.":::
 
-The Price Calculation Setup table has the Code field as its primary key. The value of the field is calculated by combining the values in the Method, Type, Product Type, and Implementation fields. For example, it is **[1-1-0]-7003** for the setup line when the following fields contain the following values: 
+The `Price Calculation Setup` table has the `Code` field as its primary key. Its generated value combines the method, price type, product type, and implementation. For example, the code is `[1-1-0]-7003` when the setup line has these values:
 
 - **Method** contains **Lowest Price**
 - **Type** contains **Sale**
 - **Product Type** contains **All**
 - **Implementation** contains **Business Central (Version 15.0)**
 
-You can have multiple setups with the same combination of method, type, and product type. The implementation should always be different though, because each implementation provides different calculations. The default implementation is defined by the **Default** field. For example, in 2020 release wave 1 the following setups are available:
+You can have multiple setups with the same combination of method, type, and product type if they use different implementations. The **Default** field identifies the default implementation for a combination. The following table illustrates a configuration with the V15-compatible implementation selected as default. It doesn't represent a universal product default.
 
 |Method  |Type  |Product Type  |Implementation  |Default  |
 |---------|---------|---------|---------|---------|
 |Lowest Price|Sale|All|Business Central (Version 15.0)|X|
 |Lowest Price|Sale|All|Business Central (Version 16.0)| |
 
-By default, all sales lines use the Business Central (Version 15.0) implementation to calculate prices, unless the second line has a detailed setup that defines exceptions. 
+In this illustrated configuration, sales lines use **Business Central (Version 15.0)** unless a matching detailed setup selects another implementation. The extensibility examples later in this article require **Business Central (Version 16.0)** for the relevant calculation unless stated otherwise.
 
-The Price Calculation method on the document line searches for a setup that has a matching combination of the method, the price type, and product type on the document line. The method then searches for detailed lines that contain exceptions for the combination of a source group (Customer, Vendor, and Job) and a product (item, resource, and so on) on the document line. If a matching setup is found its implementation is used to calculate a price. If there is no matching setup exception, we use the default implementation. 
+The lookup for price calculation setup matches the document line's method, price type, and product type. It can select a detailed exception for the source group and product. Source groups include Customer, Vendor, and Project. If no detailed exception matches, the lookup uses a product-specific default, then the default for all product types.
 
-For example, let's say we have a line on a sales order for Customer 20000 contains item 1000. The default implementation for the sale of any asset is Business Central (Version 15.0), but the Business Central (Version 16.0) implementation contains a detailed setup line for Item 1000. That means that the Business Central (Version 16.0) implementation will calculate the price. 
+For example, a sales order line for customer 20000 contains item 1000. The default implementation for the sale of any asset is **Business Central (Version 15.0)**, but **Business Central (Version 16.0)** has a matching detailed setup for item 1000. The detailed setup selects **Business Central (Version 16.0)** to calculate the price.
 
 You can enter detailed setup records for non-default setup lines. The following image shows the relation between a setup line and a detailed setup.
 
-:::image type="content" source="../media/best-pricing-diagram2-detailed-setup.png" alt-text="Diagram showing an example of a default setup.":::
+:::image type="content" source="../media/best-pricing-diagram2-detailed-setup.png" alt-text="Diagram linking price calculation setup records to detailed source and product exceptions.":::
 
-For a Business Central (Version 15.0) implementation, you can only edit the Default field. The records are inserted by the codeunits that subscribe to the OnFindSupportedSetup() event in the Price Calculation Mgt. codeunit. The two price calculation implementation codeunits add pairs of such records, one for the sale of products and another for purchases. 
+Codeunits that subscribe to the `OnFindSupportedSetup` event in `Price Calculation Mgt.` register supported setup records. The two calculation implementations register records for sales and purchases.
 
-Because the Price Calculation Setup table is extensible, you can add new fields to the key by subscribing to the OnAfterDefineCode() event.
+The physical primary key remains `Code`. Subscribe to `OnAfterDefineCode` to incorporate additional identifying values into the generated code and grouping logic. This event doesn't add fields to the table's key definition.
 
-Each codeunit that implements the **Price Calculation** interface must subscribe to the OnFindSupportedSetup() event of the Price Calculation Mgt codeunit to fill the price calculation setup table with new options.
+Register each implementation by subscribing to `OnFindSupportedSetup` in `Price Calculation Mgt.` and adding its supported setup records. Setup refresh uses these registrations to maintain the available options.
 
-### Price Type
-The Type field is an extensible Price Type enum that contains the following values:
+### Price type values
+
+The `Type` field uses the extensible `Price Type` enum:
 
 * Any (0)
 * Sale (1)
 * Purchase (2)
 
-The values are part of the composite key in the Price Calculation Setup table. Sales and service lines use the Sale type, purchase lines use the Purchase type, and job or item journal lines use both for calculating price and cost. The Any value is the default value, and is used when a line contains both a price and a cost.
+The type contributes to the generated setup code. Sales and service price calculations use `Sale`, and purchase calculations use `Purchase`. Project journal lines calculate sales prices and purchase costs separately; item journal lines select the type according to the entry type. `Any` is the enum's zero/default value and represents an unspecified or general price type. It doesn't automatically calculate both price and cost.
 
-### Product Type
-The **Product Type** field is an extensible **Price Asset Type** enum that contains the following values:
+### Product type values
+
+The **Product Type** field uses the extensible `Price Asset Type` enum:
 
 * All (0)
 * Item (10)
@@ -66,57 +74,58 @@ The **Product Type** field is an extensible **Price Asset Type** enum that conta
 * Service Cost (50)
 * G/L Account (60)
 
-The value in the Product Type field is part of the composite key in the Price Calculation Setup table. If the only setup record contains **Product Type - All**, special price calculation implementations per product type are not needed. The default implementation will be used regardless of the product type in the document line. If you need different implementations, you must add a setup line with another product type. For example, the following table shows a Resource Pricing implementation with a resource asset type. 
+The product type contributes to the generated setup code. A default setup for **All** can serve product types without a more specific default. To use different implementations by product type, add a setup line for the required type. For example, the following table shows a Resource Pricing implementation for resources.
 
 |Method  |Type  |Product Type  |Implementation  |Default  |
 |---------|---------|---------|---------|---------|
 |Lowest Price |Sale |All|Business Central (Version 15.0)|X|
 |Lowest Price |Sale |Resource|Resource Pricing |X|
 
-Because only one record has the combination of Lowest Price, Sale, and Resource it will be the default. If a sales line sells a resource, its price will be calculated by the Resource Pricing implementation. All other products will use the Business Central (Version 15.0) implementation.
+Set the Resource Pricing record as the default for the **Lowest Price**, **Sale**, and **Resource** combination, as shown in the table. In this example, sales lines for resources use Resource Pricing. Other products use the illustrated **Business Central (Version 15.0)** default.
 
-### Price Calculation Method
-The **Method** field is an extensible **Price Calculation Method** enum that contains the following values: 
+### Price calculation methods
 
-* Not defined (0)
+The **Method** field uses the extensible `Price Calculation Method` enum:
+
+* Blank/unspecified (0; AL member `" "`)
 * Lowest Price (1)
 
-The method value is part of the composite key in the Price Calculation Setup table. A sales document line inherits the method value from the sales header, which in turn inherits it from one of the following, depending on where it's defined:
+The method contributes to the generated setup code. A sales document line inherits the method from the sales header, which gets it from the following sources in order of precedence:
 
 * Customer
 * Customer price group
-* Sales & Receivable Setup table 
+* Sales & Receivables Setup table
 
-The Sales & Receivable Setup table defines the default method, Lowest Price, for all sales prices. If you want to use a different method, you can specify it on a customer price group or a customer. You cannot edit the method on sales document headers or lines.
+The **Sales & Receivables Setup** page defines the default method, **Lowest Price**, for sales prices. To use a different method, specify it on a customer price group or customer. You can't edit the method on sales document headers or lines.
 
-:::image type="content" source="../media/best-pricing-method-sales-setup.png" alt-text="Diagram showing the setup for sale.":::
+:::image type="content" source="../media/best-pricing-method-sales-setup.png" alt-text="Diagram showing sales price method inheritance from setup, customer price group, and customer.":::
 
-The Purchase & Payables Setup table also defines the default method for all purchase prices. You can redefine it for a certain vendor. You cannot edit the method on purchase document headers or lines. 
+The **Purchases & Payables Setup** page defines the default method for purchase prices. You can override it for a vendor. You can't edit the method on purchase document headers or lines.
 
-:::image type="content" source="../media/best-pricing-method-purchase-setup.png" alt-text="Diagram showing the setup for purchase.":::
+:::image type="content" source="../media/best-pricing-method-purchase-setup.png" alt-text="Diagram showing purchase price method inheritance from setup and vendor to document lines.":::
 
-## Data Structure Comparison
-The Business Central (Version 15.0) calculation uses the following tables that store information about prices, costs, and discounts: 
+## Compare pricing data structures
+The Business Central (Version 15.0) calculation uses the following tables that store information about prices, costs, and discounts:
 
-* table 7002 "Sales Price" 
-* table 7004 "Sales Line Discount" 
-* table 7012 "Purchase Price" 
-* table 7014 "Purchase Line Discount" 
-* table 201 "Resource Price" 
-* table 1014 "Job G/L Account Price" 
-* table 1013 "Job Item Price" 
-* table 1012 "Job Resource Price" 
+* table 7002 "Sales Price"
+* table 7004 "Sales Line Discount"
+* table 7012 "Purchase Price"
+* table 7014 "Purchase Line Discount"
+* table 201 "Resource Price"
+* table 1014 "Job G/L Account Price"
+* table 1013 "Job Item Price"
+* table 1012 "Job Resource Price"
 
-The Business Central (Version 16.0) calculation uses the following table: 
+The Business Central (Version 16.0) calculation uses the following table:
 
 <!--* table 7000 "Price List" -->
-* table 7001 "Price List Line" 
+* table 7001 "Price List Line"
 
-Table 7001 "Price List Line" is compatible with all tables used by the Business Central (Version 15.0) calculation. It contains the set of CopyFrom() methods that convert the data from the tables to the Price List Line table. 
+Codeunit `CopyFromToPriceListLine` converts records from the legacy pricing tables into table 7001 `Price List Line` records.
 
-If you extended the Business Central (Version 15.0) tables, you must also extend the Price List Line table and the CopyFrom() methods by subscribing to special events. The following example extends the Sales Price table with a Document No. field.
+If you extended the legacy tables, also extend `Price List Line` and subscribe to the converter's events to transfer your fields. The following example extends `Sales Price` with a `Document No.` field.
 
-```AL
+```al
 tableextension 50010 "Document No in Sales Price" extends "Sales Price"
 {
     fields
@@ -128,7 +137,7 @@ tableextension 50010 "Document No in Sales Price" extends "Sales Price"
 ```
 Now we'll extend the Price List Line table with the same field.
 
-```AL
+```al
 tableextension 50011 "Doc. No in Price List Line" extends "Price List Line"
 {
     fields
@@ -138,9 +147,9 @@ tableextension 50011 "Doc. No in Price List Line" extends "Price List Line"
     }
 }
 ```
-Now we'll subscribe to the 'OnCopyFromSalesPrice' event to copy data from "Sales Price" to "Price List Line" table.
+Subscribe to `OnCopyFromSalesPrice` to copy the field from `Sales Price` to `Price List Line`.
 
-```AL
+```al
 codeunit 50012 "Copy DocumentNo to Price List"
 {
     [EventSubscriber(ObjectType::Codeunit, Codeunit::CopyFromToPriceListLine, 'OnCopyFromSalesPrice', '', false, false)]
@@ -150,23 +159,24 @@ codeunit 50012 "Copy DocumentNo to Price List"
     end;
 }
 ```
-The Price Calculation Method field is added to all tables that need calculated prices and discounts: 
+The Price Calculation Method field is added to all tables that need calculated prices and discounts:
 
-* table 37 "Sales Line" 
-* table 5902 "Service Line" 
-* table 39 "Purchase Line" 
-* table 246 "Requisition Line"  
-* table 83 "Item Journal Line" 
-* table 753 "Standard Item Journal Line" 
-* table 210 "Job Journal Line" 
-* table 1003 "Job Planning Line" 
+* table 37 "Sales Line"
+* table 5902 "Service Line"
+* table 39 "Purchase Line"
+* table 246 "Requisition Line"
+* table 83 "Item Journal Line"
+* table 753 "Standard Item Journal Line"
+* table 210 "Job Journal Line"
+* table 1003 "Job Planning Line"
 
 The following image shows the schema of how the methods called in the Sales Line table get the price and discount amounts from either the Sales Price or Price List Line tables.
 
 :::image type="content" source="../media/best-pricing-diagram3-data-sources.png" alt-text="Diagram showing a price calculation for a sales line.":::
 
-## Interface Objects
-AL interface objects are important for extensibility. They define the capabilities that are available to an object, and allow implementations to differ as long as they comply with the interface requirements. For more information, see [Interfaces in AL](devenv-interfaces-in-al.md).
+## Interfaces for price calculation
+
+AL interfaces define capabilities while allowing different implementations. Learn more about interface objects in [Interfaces in AL](devenv-interfaces-in-al.md).
 
 Price calculation uses the following AL interface objects:
 
@@ -174,20 +184,22 @@ Price calculation uses the following AL interface objects:
 * Line With Price
 * Price Source Group
 * Price Source
+* Price Asset
 
-### Price Calculation
-The Price Calculation interface defines methods that calculate amounts and discount percentages on journal and document lines.
+### Price calculation interface
 
-In Business Central (Version 15.0) and earlier, the Price Calculation – V15 interface implementation calls the Sales Price Calc. Mgt. and Purch. Price Calc. Mgt. codeunits to calculate prices. In Business Central (Version 15.0), the implementation codeunit is Price Calculation – V16. This codeunit works the same as "Price Calculation – V15" but is based on a different price line table and makes it easier to extend price calculations. 
+The `Price Calculation` interface defines methods that calculate amounts and discount percentages on journal and document lines.
 
-The Price Calculation - Undefined implementation is used when the setup line does not contain a match for the document line. This implementation will display a message that states the combination that is missing. 
+The V15-compatible implementation delegates to the legacy `Sales Price Calc. Mgt.` and `Purch. Price Calc. Mgt.` codeunits. The V16 implementation uses the extensible calculation framework for price lists.
 
-:::image type="content" source="../media/best-pricing-diagram4-price-calculation.png" alt-text="Best price setup.":::
+`GetHandler` initializes the implementation selected by the setup's `Implementation` enum value. If setup lookup fails, its return value is `false`. Don't assume that a failed lookup selects `Price Calculation - Undefined`; the fallback depends on the handler enum mapping for the target release. The `Price Calculation - Undefined` codeunit raises an error identifying the missing setup combination when invoked.
 
-You can add a new implementation codeunit or reuse one as a starting point and rewrite it as needed. For the new codeunit, you must extend the Price Calculation Handler enum that implements Price Calculation interface and is used in the Price Calculation Setup table.
+:::image type="content" source="../media/best-pricing-diagram4-price-calculation.png" alt-text="Diagram of the historical price calculation handler enum and its implementation codeunits.":::
 
-```AL
-enumextension 50000 "SpecialPriceHandler" extends "Price Calculation Handler"
+To add an implementation, create a codeunit that implements all methods of `Price Calculation`, or use an existing implementation as a starting point. Extend `Price Calculation Handler` to map an enum value to your codeunit. The following mapping example assumes that you've created codeunit 50000 `Price Calc. - Special Price`. Its enum value uses the codeunit ID expected by setup validation; the implementation codeunit itself isn't included in this example.
+
+```al
+enumextension 50007 "SpecialPriceHandler" extends "Price Calculation Handler"
 {
     value(50000; "Special Price")
     {
@@ -197,11 +209,11 @@ enumextension 50000 "SpecialPriceHandler" extends "Price Calculation Handler"
 ```
 Afterwards you can insert a record in the Price Calculation Setup table and set the new implementation as the default.
 
-The following code in codeunit 7001 "Price Calculation Mgt." returns a Price Calculation interface that initialized with the instance of the Line With Price interface that depends on the setup record:
+The following simplified excerpt from codeunit 7001 `Price Calculation Mgt.` shows initialization of the `Price Calculation` interface with a `Line With Price` instance and the selected setup:
 
-```AL
+```al
 procedure GetHandler(
-    LineWithPrice: Interface "Line With Price"; 
+    LineWithPrice: Interface "Line With Price";
     var PriceCalculation: Interface "Price Calculation") Result: Boolean;
     var
         PriceCalculationSetup: Record "Price Calculation Setup";
@@ -214,7 +226,7 @@ procedure GetHandler(
 ```
 After the price calculation implementation is defined, the document line typically calls the methods in the interface that calculate the price and discount. The following code is used in the Sales Line table:
 
-```AL
+```al
     var
         Line: Variant;
     begin
@@ -225,17 +237,18 @@ After the price calculation implementation is defined, the document line typical
     end;
 ```
 
-### Line With Price
-The Line With Price interface defines methods for lines that require the calculation of a price, cost, and line discount. The following image shows the codeunits that implement this interface.
+### Line with price interface
+
+The `Line With Price` interface defines methods for lines that require the calculation of a price, cost, and line discount. The following image shows the codeunits that implement this interface.
 
 :::image type="content" source="../media/best-pricing-diagram5-line-with-price.png" alt-text="Diagram showing an implementation of the Line With Price interface.":::
 
 The following example shows a typical use of the codeunits in the Sales Line table.
 
-```AL
+```al
      var
         PriceCalculationMgt: codeunit "Price Calculation Mgt.";
-        PriceCalculation: Interface "Price Calculation";                 
+        PriceCalculation: Interface "Price Calculation";
         SalesLinePrice: Codeunit "Sales Line - Price";
         PriceType: Enum "Price Type";
     begin
@@ -243,44 +256,50 @@ The following example shows a typical use of the codeunits in the Sales Line tab
         PriceCalculationMgt.GetHandler(SalesLinePrice, PriceCalculation);
     end;
 ```
-The SalesLinePrice codeunit is declared directly in the context of the sales line. The instance is initialized by the interface's SetLine() method, and then passed to the GetHandler() method for PriceCalculation initialization because all Price Calculation implementation codeunits include an instance of the Line With Price interface, which stores data about document and journal lines. The following example shows how to declare the interface variable.
+The `SalesLinePrice` instance is initialized in the context of the sales line by `SetLine`. It's then passed to `GetHandler` to initialize `PriceCalculation`. Each calculation implementation retains a `Line With Price` instance with the document or journal line data. Declare the interface variable as follows.
 
-```AL
+```al
     var
         CurrLineWithPrice: Interface "Line With Price";
 ```
-### Price Source Group
-The Price Source Group interface defines methods for a generic price source group. The Price Source Group enum defines the list of supported source groups, as follows:
+### Price source group interface
+
+The `Price Source Group` interface defines methods for a generic price source group. The `Price Source Group` enum defines these supported groups:
 
 * All (0)
 * Customer (11)
 * Vendor (21)
-* Job (31)
+* Job (31), displayed as **Project** in the current UI
 
-This enum is the subset of the Price Source Type enum. Both enums implement the Price Source Group interface. The interface helps link the Price Source Type enum with the Sale Price Source Type, Purchase Price Source Type, and Job Price Source Type enums.
+This enum is a subset of `Price Source Type`. Both enums implement `Price Source Group`. The interface links `Price Source Type` with `Sales Price Source Type`, `Purchase Price Source Type`, and `Job Price Source Type`. The AL names retain `Job` even where the UI uses **Project**.
 
-:::image type="content" source="../media/best-pricing-price-sources-group.png" alt-text="Diagram showing a price sources group.":::
+:::image type="content" source="../media/best-pricing-price-sources-group.png" alt-text="Diagram linking price source groups to the customer, vendor, and job implementations.":::
 
-### Price Source
-The Price Source interface defines methods for price sources, such as vendors or customers. The list of supported sources is defined by the Price Source Type enum. The interface is used in the Price Source table to validate the primary key fields and look up respective tables, as shown in the following table.
+### Price source interface
+
+The `Price Source` interface defines methods for price sources, such as vendors and customers. The `Price Source Type` enum defines the supported sources. The temporary `Price Source` table uses the interface to resolve and validate source identifiers and perform lookups. Its primary key is `Entry No.`.
 
 :::image type="content" source="../media/best-pricing-diagram6-price-source-type.png" alt-text="Diagram showing methods for a generic price source.":::
 
-#### Example
-The Price Source enum implements the Price Source interface and defines Price Source -  Customer as the implementation for the value Customer.
+#### Customer source lookup example
 
-```AL
+The `Price Source Type` enum implements `Price Source` and maps `Customer` to `Price Source - Customer`. The following three historical source excerpts omit other members and aren't standalone extension objects.
+
+```al
 enum 7003 "Price Source Type" implements "Price Source", "Price Source Group"
+{
     value(11; Customer)
     {
         Implementation = "Price Source" = "Price Source - Customer",
                    "Price Source Group" = "Price Source Group - Customer";
     }
+}
 ```
-The Price Source table has a public method LookupNo() that opens a different page depending on the Source Type value. The PriceSourceInterface variable gets the implementation value from the Source Type enum value and then calls the interface's IsLookupOK(Rec) method.
+The `Price Source` table has a public `LookupNo` method that opens a lookup based on `Source Type`. It gets the interface implementation from the enum value, then calls `IsLookupOK`.
 
-```AL
+```al
 table 7005 "Price Source"
+{
     var
         PriceSourceInterface: Interface "Price Source";
 
@@ -289,13 +308,16 @@ table 7005 "Price Source"
         PriceSourceInterface := "Source Type";
         Result := PriceSourceInterface.IsLookupOK(Rec);
     end;
+}
 ```
 
-Because the source type Customer implementation is the "Price Source - Customer" codeunit, the interface calls its IsLookupOK() method and then opens the Customer List page.
+For the `Customer` source type, the interface calls `IsLookupOK` in `Price Source - Customer`. The historical excerpt opens **Customer List**; the current implementation opens the customer lookup page.
 
-```AL
+```al
 codeunit 7032 "Price Source - Customer" implements "Price Source"
-
+{
+    var
+        Customer: Record Customer;
     procedure IsLookupOK(var PriceSource: Record "Price Source"): Boolean
     begin
         if Customer.Get(PriceSource."Source No.") then;
@@ -304,11 +326,13 @@ codeunit 7032 "Price Source - Customer" implements "Price Source"
             exit(true);
         end;
     end;
+}
 ```
-## Examples of Extended Price Calculations
-You can extend price calculations, for example, to include other sources or use calculations that allow for combinations and dependencies. The following sections provide examples.
+## Examples of extended price calculations
 
-### Example: Change an Item Price When Combined with Another Item 
+The following examples add sources, product types, combinations, and source priorities. Select the **Business Central (Version 16.0)** implementation for the relevant calculation, and ensure the price list lines used in your tests have **Active** status.
+
+### Example: Change an item price when combined with another item
 Let's say we want to make the price of one item depend on whether it's sold individually or bundled with one or more other items. We'll use software licenses in this example.
 
 > [!NOTE]
@@ -324,15 +348,18 @@ We have the following licenses in our price list. If you buy 70061 or 70062 alon
 |70064|Sales Professional|$65|$15 and $16 when bundled with 70061 or 70062.|
 |70065|Customer Service Pro|$50|$20 and $21 when bundled with 70061 or 70062.|
 
-The following image shows an example of a Sales Line page that is extended with the Attached to Line No. field. Notice that the prices are changed based on the combinations of licenses.
+The following original image shows sales lines extended with the **Attach To Line No.** field.
 
-:::image type="content" source="../media/best-pricing-sales-lines.png" alt-text="Image that shows an example of an extended Price List page.":::
+:::image type="content" source="../media/best-pricing-sales-lines.png" alt-text="Sales lines with an attachment field and the original, reversed example bundle prices.":::
 
-Let's look at some sample extensions that will implement this logic for us. 
+> [!NOTE]
+> The original image reverses the bundle prices for items 70064 and 70065. Use the table above as the scenario definition: 70064 has bundle prices of $15 and $16, and 70065 has bundle prices of $20 and $21. These are fictional example values, not current license prices.
+
+Let's look at some sample extensions that will implement this logic for us.
 
 The first table extension adds a new field named Attach to Line No. to the Sales Line table and recalculates pricing when we make a change. This field will let us create the combinations that determine our discounts. It also copies the GetPriceCalculationHandler() function from the Sales Line table.
 
-```AL
+```al
 tableextension 50001 "Attach Price" extends "Sales Line"
 {
     fields
@@ -345,6 +372,7 @@ tableextension 50001 "Attach Price" extends "Sales Line"
             begin
                 GetPriceCalculationHandler(PriceCalculation);
                 ApplyPrice(FieldNo("Attach To Line No."), PriceCalculation);
+                Rec.Validate("Unit Price");
             end;
         }
     }
@@ -363,25 +391,27 @@ tableextension 50001 "Attach Price" extends "Sales Line"
 }
 ```
 
-The following page extension adds the Attach Line No. field to the Sales order page (subform). 
+The following page extension adds the **Attach To Line No.** field to the sales order subform.
 
-```AL
+```al
 pageextension 50001 "Attach Price" extends "Sales Order Subform"
 {
     layout
     {
         addAfter(Quantity)
         {
-            field("Attach To Line No."; "Attach To Line No.")
+            field("Attach To Line No."; Rec."Attach To Line No.")
             {
-                ApplicationArea = Basic, Suite;
+                ApplicationArea = All;
+                Caption = 'Attach To Line No.';
+                ToolTip = 'Specifies the sales line whose item determines the bundle price.';
             }
         }
     }
 }
 ```
 The following table extension adds the Attach to Item No. field to the "Price List line" table.
-```AL
+```al
 tableextension 50002 "Attach To Price - Line" extends "Price List Line"
 {
     fields
@@ -394,7 +424,7 @@ tableextension 50002 "Attach To Price - Line" extends "Price List Line"
 ```
 The following table extension adds the Attach to Item No. field to the "Price Calculation Buffer" table.
 
-```AL
+```al
 tableextension 50003 "Attach To Price - Buffer" extends "Price Calculation Buffer"
 {
     fields
@@ -406,13 +436,13 @@ tableextension 50003 "Attach To Price - Buffer" extends "Price Calculation Buffe
 }
 
 ```
-The calculation that links these three new fields is based on the following events: 
+The calculation links these fields through two integration events and a local helper:
 
-- OnAfterSetFilters() – Sets the filter on the price list line when searching for the price. 
-- OnAfterFillBuffer() – Copies the value from the sales line to the buffer. 
-- FindItemToAttachToInLine() - Defines the value of the item number stored in the sales line that we attach to.
+- `OnAfterSetFilters` sets the filter on the price list line when searching for a price.
+- `OnAfterFillBuffer` copies the value from the sales line to the buffer.
+- `FindItemToAttachToInLine` is the example's local helper. It gets the item number from the referenced sales line.
 
-```AL
+```al
 codeunit 50004 "Attached Price Mgt."
 {
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Price Calculation Buffer Mgt.", 'OnAfterSetFilters', '', false, false)]
@@ -436,15 +466,23 @@ codeunit 50004 "Attached Price Mgt."
     end;
 }
 ```
-The new price calculation capabilities are not available in the user interface. When a page does become available, either, from Microsoft or one that you develop yourself, you can use the following sample code to extend the page with a new control.
+The initial V16 framework preceded the later user interface for price lists. Price list pages are now available, but you still need a page extension to expose the custom attachment field. Add a control such as the following to the appropriate page for price list lines.
 
-```AL
-   field("Attach To Item No."; "Attach To Item No.")
-   { }
+```al
+field("Attach To Item No."; Rec."Attach To Item No.")
+{
+    ApplicationArea = All;
+    Caption = 'Attach To Item No.';
+    ToolTip = 'Specifies the item that must be on the attached sales line for this price to apply.';
+}
 ```
 
-### Example: Add Fixed Assets as a Product Type
-This example shows how to add a new type of asset so that it can be used in price calculations for sales and purchases. 
+> [!NOTE]
+> This example recalculates a line when its attachment changes. It doesn't maintain dependent lines when the referenced line changes or is deleted. Before using it in production, define valid attachment rules, handle dependency changes, and decide how the filter should behave when showing all prices.
+
+### Example: Add fixed assets as a product type
+
+This example adds **Fixed Asset** as a product type for price lists and integrates its price calculation with sales lines. To integrate purchase lines, add the corresponding extensions for purchases.
 
 The product type that is set for the price list line is implemented by the **Price Asset Type** enum. Extend the enum with a new value, **Fixed Asset**.
 
@@ -459,17 +497,10 @@ enumextension 50000 "Fixed Asset Type" extends "Price Asset Type"
 }
 ```
 
-The **Price Asset Type** enum implements the **Price Asset** interface. Add a **Price Asset - Fixed Asset** codeunit that will implement this interface for the Fixed Asset value. Some of the interface's methods are not relevant for fixed assets, so we will leave them empty but implement the methods from the codeunit. For an example, see the **Price Asset - G/L Account** codeunit. The following example will enable the Fixed Asset product type in price list lines. 
+The `Price Asset Type` enum implements the `Price Asset` interface. Add a `Price Asset - Fixed Asset` codeunit for the new value. The example leaves methods for unsupported behavior empty. Compare it with the existing `Price Asset - G/L Account` implementation.
 
-```
-    - GetNo(), 
-    - GetId(), 
-    - IsLookupOk(), 
-    - IsAssetNoRequired(),
-    - FilterPriceLines(),
-    - FillFromBuffer(),
-    - FillAdditionalFields()
-```
+The example supplies logic to resolve and look up assets in `GetNo`, `GetId`, `IsLookupOK`, `IsAssetNoRequired`, `FilterPriceLines`, and `FillFromBuffer`, supported by the local `FillAdditionalFields` helper.
+
 ```al
 codeunit 50002 "Price Asset - Fixed Asset" implements "Price Asset"
 {
@@ -519,12 +550,12 @@ codeunit 50002 "Price Asset - Fixed Asset" implements "Price Asset"
 
     procedure IsLookupVariantOK(var PriceAsset: Record "Price Asset"): Boolean
     begin
-        exit(false)
+        exit(false);
     end;
 
     procedure IsAssetNoRequired(): Boolean
     begin
-        exit(true)
+        exit(true);
     end;
 
     procedure FillBestLine(PriceCalculationBuffer: Record "Price Calculation Buffer"; AmountType: Enum "Price Amount Type"; var PriceListLine: Record "Price List Line")
@@ -555,10 +586,10 @@ codeunit 50002 "Price Asset - Fixed Asset" implements "Price Asset"
 }
 
 ```
-Now lets include this new product type in price calculations.
+Include the new product type in sales price calculations:
 
-   - The Sales Line table provides the **OnBeforeUpdateUnitPrice** event. This is where we'll add a call that runs the calculation, because it does not happen for fixed assets in the sales line. See the method UpdateUnitPriceByField() below, that is the simplified version of the method UpdateUnitPriceByField() that runs the price calculation in the Sales Line table.
-   - Codeunit "Sales Line - Price" provides the **OnAfterGetAssetType** event that must return a Price Asset Type value to be included in price calculations. If the sales line type is Fixed Asset, we return the Fixed Asset product type.
+- Subscribe to `OnBeforeUpdateUnitPrice` on `Sales Line` to run the calculation for fixed assets. The example's `UpdateUnitPriceByField` helper is a simplified version of the standard calculation flow for sales lines.
+- Subscribe to `OnAfterGetAssetType` in `Sales Line - Price` to return the custom `Price Asset Type` value when a sales line contains a fixed asset.
 
 The following codeunit shows a sample implementation.
 
@@ -600,18 +631,24 @@ codeunit 50001 "Fixed Asset Price Calc."
     end;
 }
 ```
-Now we can test the price calculation. In [!INCLUDE[d365fin_long_md](includes/d365fin_long_md.md)], open the **Sales Price List** and add a price line for the product with a minimum quantity of 0, and one with 5.
+To test the interface-based lookups, turn on **Use Your Custom Lookup** on **Sales & Receivables Setup**. Its AL field name is `Use Customized Lookup`. Close and reopen the price list after changing this setting.
 
-:::image type="content" source="media/price-1.1-fa-sales-price-list.png" alt-text="Sales price list page.":::
+On the **Sales Price List** page, add price lines for fixed assets with minimum quantities of 0 and 5, and activate the lines. The original example uses prices of 100,000 and 90,000.
 
-If we create a sales order with lines for the minimum quantities of the product, the unit prices are calculated correctly.
+:::image type="content" source="media/price-1.1-fa-sales-price-list.png" alt-text="Sales price list showing prices for fixed assets at minimum quantities of zero and five.":::
 
-:::image type="content" source="media/price-1.2-fa-sales-order.png" alt-text="Sales order page.":::
+Create a sales order with lines for fixed assets. Use quantities 1 and 5, and verify the calculated prices. The following image shows the original illustrative result.
 
-### Example: Add Location as an Applies-to Type
-This example shows how to add a new location source type to the price list header. 
+:::image type="content" source="media/price-1.2-fa-sales-order.png" alt-text="Sales order showing the fixed asset with different unit prices for quantities one and five.":::
 
-The **Price Source Type** enum implements the **Applies-to Type** field in the header of the price list. Additionally, the **Sales Price Source Type**, **Purchase Price Source Type**, and **Job Price Source Type** are subsets of the **Price Source Type** enum. If we want to use a new value in sales, purchase, and job price lists, we must also extend those enums. 
+> [!NOTE]
+> This example covers sales. It doesn't implement rename or deletion maintenance for fixed assets, integration with purchase lines, or additional behavior for units of measure and related assets. Test those requirements separately before using it in production.
+
+### Example: Add location as an applies-to type
+
+This example adds a location source type to the price list header. The original illustrations call the field **Applies-to Type**; its current caption is **Assign-to Type**.
+
+The `Price Source Type` enum defines the source types. `Sales Price Source Type`, `Purchase Price Source Type`, and `Job Price Source Type` are subsets. To expose a new value in sales, purchase, and project price lists, extend the corresponding subset enums.
 
 In this example, we will extend the Price Source Type enum to display the value in the sales price lists by also extending the Sales Price Source Type enum. For compatibility, the new value must have the same ID in both enums.
 
@@ -634,7 +671,7 @@ enumextension 50003 "Location Sales Source Type" extends "Sales Price Source Typ
 }
 ```
 
-The Price Source Type enum implements the Price Source and Price Source Group interfaces. We don't need special source group handling here, and can reuse the existing implementation codeunit **Price Source Group - Customer**. For the Price Source interface, we must add a new implementation codeunit **Price Source - Location**. For examples, see the existing implementations of the Price Source interface.
+`Price Source Type` implements `Price Source` and `Price Source Group`. This sales example reuses `Price Source Group - Customer`. Add a `Price Source - Location` codeunit for the `Price Source` interface.
 
 The following example enables the new Applies-to Type on price lists.
 
@@ -703,15 +740,15 @@ codeunit 50003 "Price Source - Location" implements "Price Source"
     end;
 }
 ```
-Now lets ensure that price calculations include the new applies-to type.
+Include the new source type in sales price calculations:
 
-* To recalculate the price, we can subscribe to events that pass the sales line by reference. For example, the **OnValidateLocationCodeOnAfterSetOutboundWhseHandlingTime** event. We'll call the **UpdateUnitPriceByLocationCode()** method, which is a simplified version of the **UpdateUnitPriceByField()** method that runs the price calculation on the Sales Line table.
-* To add the location in the source list for price calculations, we'll subscribe to the **OnAfterAddSources** event of Codeunit "Sales Line - Price," and add the **Location Code** as a source of type **Location**.
+* Subscribe to `OnValidateLocationCodeOnAfterSetOutboundWhseHandlingTime` on `Sales Line` to recalculate the price when the location changes. The example's `UpdateUnitPriceByLocationCode` helper is a simplified calculation flow for sales lines.
+* Subscribe to `OnAfterAddSources` in `Sales Line - Price` to add **Location Code** as a Location source. Restrict this addition to `Sale` calculations so it doesn't add a sales source during calculation of purchase costs.
 
 The following example shows how.
 
 ```al
-codeunit 50004 "Location Source Price Calc."
+codeunit 50006 "Location Source Price Calc."
 {
     [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnValidateLocationCodeOnAfterSetOutboundWhseHandlingTime', '', false, false)]
     local procedure OnValidateLocationCodeOnAfterSetOutboundWhseHandlingTime(var SalesLine: Record "Sales Line")
@@ -740,23 +777,28 @@ codeunit 50004 "Location Source Price Calc."
         SalesHeader: Record "Sales Header"; SalesLine: Record "Sales Line";
         PriceType: Enum "Price Type"; var PriceSourceList: Codeunit "Price Source List");
     begin
-        PriceSourceList.Add("Price Source Type"::Location, SalesLine."Location Code");
+        if PriceType = "Price Type"::Sale then
+            PriceSourceList.Add("Price Source Type"::Location, SalesLine."Location Code");
     end;
 }
 ```
 
-Now we can test the price calculation. In this example, we have an **East** location where we keep item 1896-S, and the item has prices for all customers.
+> [!NOTE]
+> This example doesn't handle renames of location codes. Before using it in production, implement rename handling for references to Location sources in price list headers, price list lines, and price worksheet lines, including corresponding lookup and filter fields. Storing the location's SystemId doesn't update those references automatically. Also define deletion handling and guards for incomplete sales lines before recalculating prices.
 
-:::image type="content" source="media/price-2.1-location-prices.png" alt-text="Location added as a source.":::
+For the custom source lookup, turn on **Use Your Custom Lookup** on **Sales & Receivables Setup**, then close and reopen the price list. This example uses location **EAST** and item 1896-S, with active price lines for all customers and for that location.
 
-We'll create a sales order and add four lines for our item. When we choose a location code, the value in the **Unit Price Excl. VAT** changes. 
+:::image type="content" source="media/price-2.1-location-prices.png" alt-text="Price list lines for all customers and the EAST location with quantity-dependent prices.":::
 
-:::image type="content" source="media/price-2.2-location-sales-order.png" alt-text="Location sales order.":::
+Create a sales order with four lines for the item and vary the quantity and location. Verify the **Unit Price Excl. VAT** values against the price list. The following image shows the original illustrative result.
 
-### Example: Add Hierarchical Price Calculations
-This example adds a new price calculation method that changes the existing implementation to prioritize a customer price over all other customer price, even if the price is higher. This requires a small adjustment to how the price source list is generated, because the source list includes levels to implement hierarchical calculations.
+:::image type="content" source="media/price-2.2-location-sales-order.png" alt-text="Sales order with four item lines showing quantity and location effects on unit price.":::
 
-The **Price Calculation Method** implements the price calculation methods. The following examples show how to extend the enum with the new value.
+### Example: Add hierarchical price calculations
+
+This example adds a calculation method that prioritizes a customer-specific price over lower-priority sources, even when the customer-specific price is higher. It changes the price source list to use hierarchical levels.
+
+Extend the `Price Calculation Method` enum with a new value.
 
 ```al
 enumextension 50005 "Hierarchical Price Method" extends "Price Calculation Method"
@@ -770,8 +812,8 @@ enumextension 50005 "Hierarchical Price Method" extends "Price Calculation Metho
 
 We'll add a new codeunit that does the following:
 
-* Adds setup for the new method. Codeunit **Price Calculation Mgt.** provides the **OnFindSupportedSetup** event that allows us to add **Price Calculation Setup** records. Subscribe to it, and add the default setup record for the new method, for the sale type, all product types, and Business Central (Version 16.0) implementation.
-* Modify the price source list that is generated by the Business Central (Version 16.0) implementation. Codeunit **Sales Line - Price** provides the **OnAfterAddSources** event and passes the price source list that can be overridden. Replace the incoming list with a new list that includes price sources at different levels, where a higher level means a higher priority.
+* Adds setup for the new method. Subscribe to `OnFindSupportedSetup` in `Price Calculation Mgt.` and add the default setup for the new method, the Sale type, all product types, and **Business Central (Version 16.0)**.
+* Replaces the sales price source list. Subscribe to `OnAfterAddSources` in `Sales Line - Price` and build source levels with increasing priority.
 
 The following example shows how.
 
@@ -805,32 +847,37 @@ codeunit 50005 "Hierarchical Price Calc."
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales Line - Price", 'OnAfterAddSources', '', false, false)]
     local procedure OnAfterAddSources(SalesHeader: Record "Sales Header"; SalesLine: Record "Sales Line"; PriceType: Enum "Price Type"; var PriceSourceList: Codeunit "Price Source List")
     begin
-        if SalesLine."Price Calculation Method" = "Price Calculation Method"::Hierarchical then
+        if (PriceType = "Price Type"::Sale) and
+           (SalesLine."Price Calculation Method" = "Price Calculation Method"::Hierarchical)
+        then
             SetHierarchicalSourceList(SalesHeader, SalesLine, PriceSourceList);
     end;
 }
 ```
 
-Now we can set up a price calculation method and see how it works in a sales order. Let's create a new price calculation method named **Hierarchical**  with one implementation for the sales type, as shown in the following images.
+> [!NOTE]
+> This example replaces the incoming source list. If you combine it with the Location example or other subscribers that modify the source list, coordinate the list construction and priority levels in one implementation. Don't depend on the order in which event subscribers run.
 
-:::image type="content" source="media/price-3.0-price-calc-methods.png" alt-text="Price calculation methods.":::
+Set up the **Hierarchical** method with one implementation for the Sale type, as shown in the original example images.
 
-:::image type="content" source="media/price-3.1-hierarchical-method-setup.png" alt-text="Hierarchical method setup.":::
+:::image type="content" source="media/price-3.0-price-calc-methods.png" alt-text="Price Calculation Methods page listing the custom Hierarchical method.":::
 
-On the **Customer Card** page for customer 10000, in the **Price Calculation Method** field we'll choose **Hierarchical**, and in the **Customer Price Group** field we'll choose **PRICEGROUP**.
+:::image type="content" source="media/price-3.1-hierarchical-method-setup.png" alt-text="Hierarchical method setup using the Business Central Version 16.0 implementation for sales.":::
 
-:::image type="content" source="media/price-3.2-customer-card.png" alt-text="Customer card with lowest price.":::
+On the **Customer Card** page for customer 10000, set **Price Calculation Method** to **Hierarchical** and **Customer Price Group** to **PRICEGROUP**.
 
-In the price list, we'll create price lines for item 1900-S so that the lowest price is for **All Customers** and the highest is for customer 10000, as shown in the following image.
+:::image type="content" source="media/price-3.2-customer-card.png" alt-text="Customer card with Hierarchical selected as the price calculation method.":::
 
-:::image type="content" source="media/price-3.3-hierarchical-sales-prices.png" alt-text="Hierarchical sales price.":::
+Create and activate price lines for item 1900-S with the lowest price for **All Customers** and the highest for customer 10000.
 
-Now we'll create a sales order for customer 10000, and add a line for item 1900-S. The highest price is suggested for the line because it is specified for the customer. If we clear the **Price Calculation Method** field on the customer card, the lowest price will be suggested for the line if we create another order.
+:::image type="content" source="media/price-3.3-hierarchical-sales-prices.png" alt-text="Price list with increasing prices for all customers, a price group, and a specific customer.":::
 
-:::image type="content" source="media/price-3.4-hierarchical-sales-order.png" alt-text="Hierarchical price on sales order.":::
+Create a sales order for customer 10000 and add item 1900-S. Verify that the customer-specific price takes priority, as illustrated below. Clearing the customer's **Price Calculation Method** restores the inherited method. For a comparison with **Lowest Price**, ensure the customer price group and sales setup resolve to that method, then create another order.
+
+:::image type="content" source="media/price-3.4-hierarchical-sales-order.png" alt-text="Sales order showing the higher customer-specific price selected by the Hierarchical method.":::
 
 ## Related information
 
-[Module System Application](/dynamics365/business-central/application/system-application/module/system-application)    
-[Module Base Application](/dynamics365/business-central/application/base-application/module/base-application)    
-[Extending Application Areas](devenv-extending-application-areas.md)
+[Module System Application](/dynamics365/business-central/application/system-application/module/system-application)  
+[Module Base Application](/dynamics365/business-central/application/base-application/module/base-application)  
+[Extending application areas](devenv-extending-application-areas.md)  

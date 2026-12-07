@@ -70,6 +70,6 @@ end;
 ## Related information
 
 [Developing for Microsoft Teams Integration Overview](devenv-develop-for-teams.md)  
-[Extend Teams Cards](devenv-develop-for-teams-cards.md)  
+[Extend Teams cards](devenv-develop-for-teams-cards.md)  
 [Add Business Central Tabs](devenv-develop-for-teams-tabs.md)  
 [Add and Remove Recommended Content](devenv-develop-for-teams-tab-content.md)  
