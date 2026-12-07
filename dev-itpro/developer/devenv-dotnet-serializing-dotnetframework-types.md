@@ -1,136 +1,147 @@
 ---
-title: Serializing .NET framework types
-description: How to serialize .NET framework types
+title: Serialize .NET Framework Types for Legacy Clients
+description: Review historical .NET Framework serialization for the Windows client, including serializable types, custom serialization, and server-side assignment.
 author: SusanneWindfeldPedersen
-ms.date: 04/01/2021
+ms.date: 11/30/2026
 ms.topic: how-to
 ms.author: solsen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 
-# Serializing .NET framework types
+# Serializing .NET Framework types
 
-In Microsoft .NET Framework, serialization is the process of converting an object into a format that can be transmitted across a network connection. Microsoft .NET Framework interoperability uses serialization for communication between client-side .NET Framework objects and server-side .NET Framework objects. When you configure DotNet variables in a [!INCLUDE[prod_long](includes/prod_long.md)] object, you can specify .NET Framework objects to target either the Business Central Windows client or [!INCLUDE[server](includes/server.md)]. In some cases, a client-side object and a server-side object must communicate and share data, such as return values and parameters. The serialization occurs when the following conditions are true:  
+> [!IMPORTANT]
+> This article preserves historical .NET Framework serialization guidance for the legacy Dynamics NAV and Business Central Windows client. That client was removed in Business Central version 15.0, 2019 release wave 2. The deployment and transfer procedures for the Windows client don't apply to current Business Central versions. Learn more in [Deprecated features in the platform](../upgrade/deprecated-features-platform.md#the-windows-client).
+>
+> Current AL .NET interoperability is server-side and available only for on-premises deployments with `"target": "OnPrem"`. Use assemblies that are compatible with your Business Central server's .NET runtime. Learn more about current .NET interoperability development in [Getting started with Microsoft .NET interoperability from AL](devenv-get-started-call-dotnet-from-al.md).
 
-- When a server-side object is assigned to a client-side object, and vice-versa.  
+## Historical Windows client serialization
 
-- When a server-side object is passed as a parameter in a method call from the server to a client-side object, and vice-versa.  
+In Microsoft .NET Framework, serialization converts an object into a format that can be transmitted across a network connection. Historical .NET Framework interoperability used serialization to share data between client-side and server-side .NET Framework objects. A `DotNet` variable could target the Windows client or the server. These objects sometimes needed to share data, such as return values and parameters. In that historical model, serialization was required in these cases:
 
-Serialization requires that the .NET Framework types that are used by the DotNet variables are serializable. Many types in the Microsoft .NET Framework class library are already serializable. If you are using a .NET Framework type that cannot be serialized, then you must modify the type to make it serializable.  
+- When a server-side object was assigned to a client-side object, or the reverse.
 
-> [!IMPORTANT]  
-> For the [!INCLUDE[webclient](includes/webclient.md)], you cannot implement Microsoft .NET Framework interoperability objects that target the client.  
+- When a server-side object was passed as a parameter in a method call to a client-side object, or the reverse.
 
-## Making a type serializable
+This mechanism required the .NET Framework types used by the `DotNet` variables to be serializable. Many types in the .NET Framework class library already meet that requirement. If a type isn't serializable, modifying it requires access to its source code.
 
-There are two ways that you can make a .NET Framework type serializable. You can implement basic serialization by applying the [System.SerializableAttribute](/dotnet/api/system.serializableattribute) attribute to the type or you can implement custom serialization by using [System.Runtime.Serialization.ISerializable](/dotnet/api/system.runtime.serialization.iserializable) interface.  
+> [!IMPORTANT]
+> Even in that historical model, Microsoft .NET Framework interoperability objects couldn't target the [!INCLUDE[webclient](includes/webclient.md)].
+
+## Make a type serializable
+
+The following sections describe two approaches used by historical .NET Framework formatter-based serialization: applying [SerializableAttribute](/dotnet/api/system.serializableattribute?view=netframework-4.8&preserve-view=true) for default field serialization, or also implementing [ISerializable](/dotnet/api/system.runtime.serialization.iserializable?view=netframework-4.8&preserve-view=true) to control the serialized data. These contracts don't control `System.Text.Json` serialization. Starting with .NET 9, the in-box `BinaryFormatter` implementation always throws `PlatformNotSupportedException`. For current development, choose a supported serializer that's compatible with your server's .NET runtime. Learn more in the [BinaryFormatter migration guide](/dotnet/standard/serialization/binaryformatter-migration-guide/).
 
 ### Basic serialization using SerializableAttribute
 
-Basic serialization uses the .NET Framework to automatically serialize an object. To implement basic serialization on a type, you decorate the type with the [SerializableAttribute](/dotnet/api/system.serializableattribute) class as shown in the following example.  
+For historical formatter-based serialization, apply [SerializableAttribute](/dotnet/api/system.serializableattribute?view=netframework-4.8&preserve-view=true) to the type, as shown in the following C# illustration.
 
 
-```al
-[Serializable]  
-public class MyObject  
-{  
-    code   
-}  
+```csharp
+[System.Serializable]
+public class MyObject
+{
+    // Class implementation.
+}
 ```
 
-This method requires that you have access to the source code of the .NET Framework assembly.  
+This method requires that you have access to the source code of the .NET Framework assembly.
 
-#### Basic serialization of date fields
+#### Basic serialization of data fields
 
-You can use basic serialization only if all data fields in the type are serializable. Fields that are calculated at runtime cannot be serialized. If a field cannot be serialized, then at runtime, the serialization process will throw an exception and the AL code execution will fail. 
+For the historical formatter-based serialization described here, all included fields and the objects they reference must be serializable. A field value calculated at runtime can be serialized if its type supports serialization. Exclude fields that can't or shouldn't be serialized by using `NonSerializedAttribute`. Otherwise, attempting to serialize a nonserializable object can cause a `SerializationException`.
 
-You can exclude fields from the serialization process by decorating the field with the [System.NonSerializedAttribute](/dotnet/api/system.nonserializedattribute) class.  
+You can exclude fields by applying [NonSerializedAttribute](/dotnet/api/system.nonserializedattribute?view=netframework-4.8&preserve-view=true).
 
 ### Custom serialization using ISerializable interface
 
-With custom serialization, you can create an object that controls the serialization of types in another object. This method is useful when you do not have access to the source code of the assembly that contains the .NET Framework types that you are implementing with .NET Framework interoperability. The custom object specifies which types will be serialized and how serialization will be done.  
+With historical formatter-based custom serialization, a class that implements `ISerializable` controls the data written for its own instances. A wrapper can store selected serializable data from another object when you don't have that object's source code. Wrapping an object doesn't automatically make the wrapped type serializable.
 
-To implement custom serialization, you create a class that implements the [ISerializable](/dotnet/api/system.runtime.serialization.iserializable) interface, and decorate the class with [SerializableAttribute](/dotnet/api/system.serializableattribute). In most cases, you must also implement the [System.Runtime.Serialization.ISerializable.GetObjectData](/dotnet/api/system.runtime.serialization.iserializable.getobjectdata) method and a special constructor that is used when the source object is deserialized. You use the **GetObjectData** method to populate the [SerializationInfo](/dotnet/api/system.runtime.serialization.serializationinfo) the data that is required to serialize the source object at runtime.  
+To implement this custom serialization, create a class that implements [ISerializable](/dotnet/api/system.runtime.serialization.iserializable?view=netframework-4.8&preserve-view=true) and apply [SerializableAttribute](/dotnet/api/system.serializableattribute?view=netframework-4.8&preserve-view=true). Implement [GetObjectData](/dotnet/api/system.runtime.serialization.iserializable.getobjectdata?view=netframework-4.8&preserve-view=true) and a constructor used when the source object is deserialized. Use `GetObjectData` to populate [SerializationInfo](/dotnet/api/system.runtime.serialization.serializationinfo?view=netframework-4.8&preserve-view=true) with the data needed to serialize the source object.
 
-The common language runtime calls the constructor during deserialization to construct a replica of the source object. The constructor takes two parameters, a **SerializationInfo** type and a [System.Runtime.Serialization.StreamingContext](/dotnet/api/system.runtime.serialization.streamingcontext) type. The **StreamingContext** parameter describes the source and destination of a given serialized stream.  
+During deserialization, the formatter invokes the constructor to reconstruct the object. The constructor takes a `SerializationInfo` parameter and a [StreamingContext](/dotnet/api/system.runtime.serialization.streamingcontext?view=netframework-4.8&preserve-view=true) parameter. `StreamingContext` describes the source and destination of a serialized stream.
 
 ### Custom serialization example
 
-The following code example demonstrates a custom serialization object that implements the basic functionality that is required for compliance with the **ISerializable** interface. In the first procedure of this example, you create a .NET Framework assembly that includes a serializable type. In the second procedure, in the [!INCLUDE[prod_short](includes/prod_short.md)] development environment, you create a codeunit that includes two DotNet variables for the serializable type. You set one variable to target the Business Central Windows client and the other to target the [!INCLUDE[server](includes/server.md)]. In AL code, you add code that transfers the value for the DotNet variable on the [!INCLUDE[server](includes/server.md)] to the Business Central Windows client. You will also add code that verifies that the data transfer is successful.  
+The following C# example implements the historical `ISerializable` contract. The first section builds the assembly. The second presents the retained AL example and explains its limitations. The historical transfer scenario required objects on different tiers. The supplied AL code creates both objects on the server and doesn't test cross-tier serialization.
 
-##### To create the custom serialization object
+#### Create the historical serialization assembly
 
-1.  In Microsoft Visual Studio, create a C\# Class Library project called *SerializationSample*.  
+1. In Visual Studio, create a C# **Class Library (.NET Framework)** project named `SerializationSample` for the historical environment.
 
-2.  Add the following code.  
+2. Add the following code.
 
-```c#  
- using System;  
- using System.Runtime.Serialization;  
+    ```csharp
+    using System;
+    using System.Runtime.Serialization;
 
- [Serializable]  
- public class SerializeWithInterface : ISerializable  
- {  
-      // Defines a field that will not be serialized.  
-      [NonSerialized]  
-      private string notSerializedField;  
-      // Defines two fields that will be serialized.  
-      private int serializedIntField;  
-      private string serializedStringField;  
-      // Specifies literal field names.  
-      private const string serializedIntFieldName = “serializedIntField”;  
-      private const string serializedStringFieldName = “serializeStringField”;  
+    namespace SerializationSample
+    {
+        [Serializable]
+        public class SerializeWithInterface : ISerializable
+        {
+            // Defines a field that will not be serialized.
+            [NonSerialized]
+            private string notSerializedField;
+            // Defines two fields that will be serialized.
+            private int serializedIntField;
+            private string serializedStringField;
+            // Specifies literal field names.
+            private const string serializedIntFieldName = "serializedIntField";
+            private const string serializedStringFieldName = "serializeStringField";
 
-      // Defines a default constructor that initializes the object with default values.  
-      public SerializeWithInterface()  
-      {  
-           this.serializedIntField = 1;  
-           this.notSerializedField = string.Empty;  
-           this.serializedStringField = string.Empty;  
-      }  
+            // Defines a default constructor that initializes the object with default values.
+            public SerializeWithInterface()
+            {
+                this.serializedIntField = 1;
+                this.notSerializedField = string.Empty;
+                this.serializedStringField = string.Empty;
+            }
 
-      // Defines the protected constructor that is required by the ISerializable interface.  
-      // Data is stored in the SerializationInfo argument and is extracted using the GetValue method.  
-      protected SerializeWithInterface(SerializationInfo si, StreamingContext context)  
-      {  
-           this.serializedStringField = (string)si.GetValue(serializedStringFieldName, typeof(string));  
-           this.serializedIntField = (int)si.GetValue(serializedIntFieldName, typeof(int));  
-      }  
+            // Defines the protected constructor that is required by the ISerializable interface.
+            // Data is stored in the SerializationInfo argument and is extracted using the GetValue method.
+            protected SerializeWithInterface(SerializationInfo si, StreamingContext context)
+            {
+                this.serializedStringField = (string)si.GetValue(serializedStringFieldName, typeof(string));
+                this.serializedIntField = (int)si.GetValue(serializedIntFieldName, typeof(int));
+            }
 
-      // Fills the SerializationInfo object with data that must to be sent to the replicated object.  
-      // Data is stored in the dictionary using the AddValue method.   
-      // The SerializationInfo object is a key/value dictionary.  
-      // The name you use to store the value must match the name used in the constructor.  
-      // For this reason, a string constant is used.  
-      public void GetObjectData(SerializationInfo info, StreamingContext context)  
-      {  
-           info.AddValue(serializedStringFieldName, this.serializedStringField);  
-           info.AddValue(serializedIntFieldName, this.serializedIntField);  
-      }  
+            // Fills SerializationInfo with data to be sent to the replicated object.
+            // Data is stored in the dictionary using the AddValue method.
+            // The SerializationInfo object is a key/value dictionary.
+            // The name you use to store the value must match the name used in the constructor.
+            // For this reason, a string constant is used.
+            public void GetObjectData(SerializationInfo info, StreamingContext context)
+            {
+                info.AddValue(serializedStringFieldName, this.serializedStringField);
+                info.AddValue(serializedIntFieldName, this.serializedIntField);
+            }
 
-      // Remaining class implementation is irrelevant for the serialization process.  
-      // The SerializedStringField property is used by AL code to verify that the contained data is transferred between the server and client.  
-      // SerializedStringField gets or sets the internal serialized string field.  
-      public string SerializedStringField  
-      {  
-           get { return this.serializedStringField; }  
-           set { this.serializedStringField = value; }  
-      }  
- }
-```  
+            // Remaining class implementation is irrelevant for the serialization process.
+            // The AL example uses SerializedStringField to compare the server-side object values.
+            // SerializedStringField gets or sets the internal serialized string field.
+            public string SerializedStringField
+            {
+                get { return this.serializedStringField; }
+                set { this.serializedStringField = value; }
+            }
+        }
+    }
+    ```
 
-3. Build the project.  
+3. Build the project.
 
-4. Copy the SerializationSample.dll to the **Add-ins** folder of the Business Central Windows client and [!INCLUDE[server](includes/server.md)] installation folders.  
+4. For deployment to the historical Windows client only, copy `SerializationSample.dll` to the **Add-ins** folders of the matching legacy client and server installations.
 
-By default, the path of the Business Central Windows client installation folder is [!INCLUDE[navnow_x86install](includes/navnow_x86install_md.md)]\\RoleTailored Client\\Add-ins.    
+The historical client folder structure is `C:\Program Files (x86)\Microsoft Dynamics 365 Business Central\<LegacyVersion>\RoleTailored Client\Add-ins`.
 
-By default, the path of the [!INCLUDE[server](includes/server.md)] installation folder is [!INCLUDE[navnow_install](includes/navnow_install_md.md)]\\Service\\Add-ins.  
+The historical server folder structure is `C:\Program Files\Microsoft Dynamics 365 Business Central\<LegacyVersion>\Service\Add-ins`. Replace `<LegacyVersion>` with the installed legacy version, not a current Business Central version.
 
 
-##### To test the serialization object
+#### Inspect the server-side AL assignment
 
-1.  In the AL Development Environment, add the following code.
+The retained AL example declares a `Testing` procedure. Running the codeunit doesn't automatically call that procedure because the codeunit has no `OnRun` trigger.
 
 ```al
 dotnet
@@ -149,31 +160,30 @@ codeunit 50101 SerializationSample
         ClientObject: DotNet SerializeWithInterface;
 
     begin
-        // Constructor that instantiates the ServerObject object on the server.  
-        ServerObject := ServerObject.SerializeWithInterface();  
-        // Constructor that instantiates the ClientObject object on the server.  
-        ClientObject := ClientObject.SerializeWithInterface();  
-        // Assign unique values to the data members in the two objects.  
-        ServerObject.SerializedStringField := ‘ServerSide’;  
-        ClientObject.SerializedStringField := ‘ClientSide’;  
-        // Transfer the server object to the client object using serialization.  
-        ClientObject := ServerObject;  
-        // Test if the objects contain the same data.  
-        If ClientObject.SerializedStringField <> ServerObject.SerializedStringField then  
-            Error(‘Client object does not match the server object.’);  
-            Message(‘Server data has been serialized to the client object.’);
+        // Constructor that instantiates the ServerObject object on the server.
+        ServerObject := ServerObject.SerializeWithInterface();
+        // Constructor that instantiates the ClientObject object on the server.
+        ClientObject := ClientObject.SerializeWithInterface();
+        // Assign unique values to the data members in the two objects.
+        ServerObject.SerializedStringField := 'ServerSide';
+        ClientObject.SerializedStringField := 'ClientSide';
+        // Assign the server-side object reference; this does not serialize the object.
+        ClientObject := ServerObject;
+        if ClientObject.SerializedStringField <> ServerObject.SerializedStringField then
+            Error('The object values do not match.');
+        Message('The server-side object reference was assigned. This does not test serialization.');
     end;
 }
-``` 
+```
 
-The line that contains assignment of the **ServerObject** to the **ClientObject** causes the serialization process to run. When completed, the message **Server data has been serialized to the client object** appears, which verifies that the server object has been transferred to the client object.  
+As written, both variables in this AL example are server-side. Assigning `ServerObject` to `ClientObject` copies the object reference. It doesn't serialize the object or transfer it to a client. The message and property comparison therefore don't verify serialization. Client/server transfer belongs to the historical scenario with the Windows client described above.
 
 ## Related information
 
-[Get started with AL](devenv-get-started.md)    
-[Getting started with Microsoft .NET interoperability from AL](devenv-get-started-call-dotnet-from-al.md)
-[Migrating from .NET framework to .NET standard](devenv-migrate-from-dotnet-framework-to-dotnet-standard.md)    
-[.NET control add-ins](devenv-dotnet-controladdins.md)    
-[Subscribing to events in a .NET framework type](devenv-dotnet-subscribe-to-events.md)  
+[Get started with AL](devenv-get-started.md)  
+[Getting started with Microsoft .NET interoperability from AL](devenv-get-started-call-dotnet-from-al.md)  
+[Migrating from .NET Framework to .NET Standard](devenv-migrate-from-dotnet-framework-to-dotnet-standard.md)  
+[.NET control add-ins](devenv-dotnet-controladdins.md)  
+[Subscribing to events in a .NET type](devenv-dotnet-subscribe-to-events.md)  
 [Use Designer](devenv-inclient-designer.md)  
-[AL Language extension configuration](devenv-al-extension-configuration.md)
+[AL Language extension configuration](devenv-al-extension-configuration.md)  

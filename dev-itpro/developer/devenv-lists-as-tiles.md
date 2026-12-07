@@ -12,7 +12,7 @@ In the client, on `List` type pages, users can view the page in the tile view. T
 By default, the tile view displays the first five fields that are defined in page's `repeater` control. This article describes how you can customize the tile view for list type pages.
 
 > [!NOTE]
-> The `Brick` field group is also used to define the fields that appear when a record is shown in a Microsoft Teams conversation. For more information, see [Extending Teams Cards](devenv-develop-for-teams-cards.md).
+> The `Brick` field group is also used to define the fields that appear when a record is shown in a Microsoft Teams conversation. For more information, see [Extending Teams cards](devenv-develop-for-teams-cards.md).
 
 ## Tile view in the client
 

@@ -1161,7 +1161,7 @@
 #### [Get started with Microsoft .NET Interoperability from AL](developer/devenv-get-started-call-dotnet-from-al.md)
 #### [Migrating from .NET Framework to .NET Standard](developer/devenv-migrate-from-dotnet-framework-to-dotnet-standard.md)
 #### [.NET control add-ins](developer/devenv-dotnet-controladdins.md)
-#### [Subscribing to events in a .NET Framework type](developer/devenv-dotnet-subscribe-to-events.md)
+#### [Subscribing to events in a .NET type](developer/devenv-dotnet-subscribe-to-events.md)
 #### [Serializing .NET Framework types](developer/devenv-dotnet-serializing-dotnetframework-types.md)
 
 <!-- The AL programming language -->
