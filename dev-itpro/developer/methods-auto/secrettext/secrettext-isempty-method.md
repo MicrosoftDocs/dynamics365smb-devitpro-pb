@@ -49,7 +49,9 @@ begin
 end;
 ```
 
-In this example, `IsEmpty()` returns `true` when the API key contains no content. The error is raised in that case. Otherwise, execution continues.
+In this example, `IsEmpty()` returns `true` when the API key contains no content and `false` when it contains content. The error is raised when the API key is empty. Otherwise, execution continues.
+
+This method only checks whether the SecretText variable contains content. It does not validate whether the API key is correct or accepted by the external API.
 
 ## Related information
 [SecretText Data Type](secrettext-data-type.md)  
