@@ -30,7 +30,7 @@ At design time, the compiler shows warnings on casing violations and errors on n
 
 ## Create, read, update, and delete operations
 
-API pages support create, read, update, and delete operations. If you want to disallow create, update, and delete operations, you can use the [InsertAllowed](properties/devenv-insertallowed-property.md), [ModifyAllowed](properties/devenv-modifyallowed-property.md), and [DeleteAllowed](properties/devenv-deleteallowed-property.md) properties respectively.
+API pages support create, read, update, and delete operations. If you want to disallow create, update, and delete operations, you can use the [InsertAllowed](properties/devenv-insertallowed-property.md), [ModifyAllowed](properties/devenv-modifyallowed-property.md), and [DeleteAllowed](properties/devenv-deleteallowed-property.md) properties, respectively.
 
 If you only want your API to expose committed data, you can add an OnOpenPageTrigger like this:
 
