@@ -1,56 +1,59 @@
 ---
-title: Adding data for Extensions
-description: How you can add data such as permisisons, web services, and table data for an extension.
+title: Adding Data for Business Central Extensions
+description: Add installation data to Business Central extensions. Define permission sets and package web services, data for shared tables, and legacy custom report layouts.
 author: SusanneWindfeldPedersen
-ms.date: 04/01/2021
+ms.date: 12/04/2026
 ms.topic: how-to
 ms.author: solsen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 
 # Adding data for extensions
 
-For your extension to run properly, configuration and starting data such as permission sets and table data may be needed. An extension can include the following types of data that can be imported for the tenant during the installation of the extension.
+Your extension might need configuration and starting data to run properly. You can include the following definitions and data with an extension for use during installation:
 
 - Permission sets
 - Web services
 - Starting table data
 - Custom report layouts
 
-The data must be exported into files to be included in the extension. To use the export functions, you must use a container sandbox environment for [!INCLUDE [prod_short](includes/prod_short.md)]. Learn more in [Get started with the container sandbox development environment](devenv-get-started-container-sandbox.md).
+For current development, define app permission sets as AL objects. The procedure below for exporting permission sets as XML describes legacy packaged permission data. The other procedures describe exporting supported data into files that you add to your extension project.
 
-## To add permission sets
+Run the export commands against a [!INCLUDE [prod_short](includes/prod_short.md)] Server instance that you administer, such as an on-premises development installation or a container sandbox. These commands don't export directly from a Business Central online sandbox. Replace `BC` in the examples with the name of your server instance.
+
+Learn more about container-based development in [Running a container-based development environment](devenv-running-container-development.md).
+
+## Add permission sets
+
+For Business Central version 18 and later, we recommend defining app permissions with `PermissionSet` and `PermissionSetExtension` objects. User-defined permission sets continue to be stored as tenant data. Learn more about these approaches in [Entitlements and permission sets overview](devenv-entitlements-and-permissionsets-overview.md).
+
+For an extension that uses legacy XML for permission sets, use the following procedure.
 
 1. Open the [!INCLUDE[bc_dev_shell](includes/bc_dev_shell.md)].
 2. Export the relevant permission set using the `Export-NAVAppPermissionSet` cmdlet to export the permission set to a file. For example, the following command exports the BASIC permission set.
 
-    `Export-NAVAppPermissionSet -ServerInstance DynamicsNAV160 -Path '.\PermissionSet.xml' -PermissionSetId BASIC`
-
-    > [!NOTE]  
-    > Export each permission set to a separate XML file.
+    `Export-NAVAppPermissionSet -ServerInstance BC -Path '.\PermissionSet.xml' -PermissionSetId BASIC`
 
 3. Add the exported permission set files to the Visual Studio Code project that contains your extension.
 
-    > [!WARNING]  
-    > If you don't include a permission set with your extension, only users with the SUPER permission set will be able to use the extension.
+> [!NOTE]
+> Export each permission set to a separate XML file.
 
-    > [!IMPORTANT]  
-    > With the latest version of [!INCLUDE [prod_short](includes/prod_short.md)] permissions are no longer defined as data in the application database. Permissions that can be created by using AL objects are called *system* permissions. Learn more in [Entitlements and permission sets overview](devenv-entitlements-and-permissionsets-overview.md).
+> [!IMPORTANT]
+> Users need permissions to the extension's objects and data. Include appropriate permission sets with your extension, and ensure administrators assign the required permissions to users. Permissions can also come from other permission sets, including user-defined sets.
 
 
-## To add web services
+## Add web services
 
 1. Open the [!INCLUDE[bc_dev_shell](includes/bc_dev_shell.md)].
 2. Export the relevant web service using the `Export-NAVAppTenantWebService` cmdlet to export the web service to a file. The following command exports the Customer Card page.
 
-    `Export-NAVAppTenantWebService -ServerInstance DynamicsNAV160 -Path TenantWebService.xml -ServiceName Customer -ObjectType Page -ObjectId 21`
-
-    > [!NOTE]  
-    > Export each web service to a separate XML file.
+    `Export-NAVAppTenantWebService -ServerInstance BC -Path TenantWebService.xml -ServiceName Customer -ObjectType Page -ObjectId 21`
 
 3. Add the exported web services files to the Visual Studio Code project that contains your extension. An exported web service XML file looks like the following:
 
-    ```XML
+    ```xml
     <?xml version="1.0" encoding="utf-8"?>
     <ExportedData>
         <TenantWebServiceCollection>
@@ -63,9 +66,10 @@ The data must be exported into files to be included in the extension. To use the
         </TenantWebServiceCollection>
     </ExportedData>
     ```
-    
-    You may also merge multiple XML files into one:
-    ```XML
+
+    You can export web services to separate files or merge multiple definitions into one XML file:
+
+    ```xml
     <?xml version="1.0" encoding="utf-8"?>
     <ExportedData>
         <TenantWebServiceCollection>
@@ -85,20 +89,19 @@ The data must be exported into files to be included in the extension. To use the
     </ExportedData>
     ```
 
-## To add table data 
+## Add starting table data
+
+This workflow supports new, non-company tables defined by the extension. The table must have `DataPerCompany = false` and contain data before you export it. The example uses extension table `50100`; replace this ID with your table ID in both the export command and the load call.
 
 1. Open the [!INCLUDE[bc_dev_shell](includes/bc_dev_shell.md)].
-2. Export the relevant data using the `Export-NAVAppTableData` cmdlet to export the data to a file. This includes setting the path to a folder where you want the .navxdata file created. A data file in the format of `TAB<TABLEID>.navxdata` will be created. (Example: TAB10000.navxdata). 
+2. Export the data with the `Export-NAVAppTableData` cmdlet. Set the path to the folder where you want the `.navxdata` file created. The filename has the format `TAB<TABLEID>.navxdata`, such as `TAB50100.navxdata`.
 
-    `Export-NAVAppTableData -ServerInstance DynamicsNAV160 -Path 'C:\NAVAppTableData' -TableId 10000`
-
-    > [!NOTE]  
-    > Export the data for each table to a separate XML file.
+    `Export-NAVAppTableData -ServerInstance BC -Path 'C:\NAVAppTableData' -TableId 50100`
 
 3. Add the exported table data files to the Visual Studio Code project that contains your extension.
-4. Call the procedure in a Codeunit with the Subtype property `Install` or `Upgrade` and specify the table ID  in the `NavApp.LoadPackageData` procedure as shown in the following example.
+4. Call `NavApp.LoadPackageData` from a codeunit with `Subtype = Install` or `Subtype = Upgrade`. Specify the ID of the table whose data you exported. The following example loads table `50100` during upgrade.
 
-    ```AL
+    ```al
     codeunit 50100 MyExtensionUpgrade
     {
         Subtype = Upgrade;
@@ -109,20 +112,22 @@ The data must be exported into files to be included in the extension. To use the
     }
     ```
 
-    > [!WARNING]
-    > An extension can only include table data for new tables that are added as part of the extension.
+> [!WARNING]
+> An extension can only include table data for new tables that are added as part of the extension. Export each table to its own `.navxdata` file.
 
-## To add custom report layouts
+## Add legacy custom report layouts
+
+This procedure packages layouts from the legacy **Custom Report Layouts** feature. It isn't a general export procedure for every type of report layout. Replace `LAYOUT001` with the code of an existing custom report layout.
 
 1. Open the [!INCLUDE[bc_dev_shell](includes/bc_dev_shell.md)].
 2. Export the relevant report layouts using the `Export-NAVAppReportLayout` cmdlet to export to a file:
 
-    `Export-NAVAppReportLayout -ServerInstance DynamicsNAV160 -Path .\ReportLayout.xml -LayoutId 1`
-
-    > [!NOTE]  
-    > Export each custom report layout to a separate XML file.
+    `Export-NAVAppReportLayout -ServerInstance BC -Path '.\ReportLayout.layoutdata' -LayoutCode 'LAYOUT001'`
 
 3. Add the exported custom report files to the Visual Studio Code project that contains your extension.
+
+> [!NOTE]
+> Use the `.layoutdata` file extension for the exported layout data.
 
 ## Related information
 

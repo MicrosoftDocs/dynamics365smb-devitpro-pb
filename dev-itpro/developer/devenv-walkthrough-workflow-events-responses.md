@@ -462,7 +462,7 @@ You have now enabled a new workflow scenario by implementing the required workfl
 
 [Workflows in Dynamics 365 Business Central](/dynamics365/business-central/across-workflow)  
 [Set Up Workflows](/dynamics365/business-central/across-set-up-workflows)  
-[Event Example](devenv-events-example.md)  
+[Event example](devenv-events-example.md)  
 [Events in AL](devenv-events-in-al.md)  
 [Page Extension Object](devenv-page-ext-object.md)  
 [Table Extension Object](devenv-table-ext-object.md)  

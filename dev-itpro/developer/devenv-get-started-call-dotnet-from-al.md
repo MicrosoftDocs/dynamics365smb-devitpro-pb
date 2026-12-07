@@ -108,7 +108,7 @@ The server searches the global assembly cache (GAC), the **Add-ins** folder, and
 
 [Get started with AL](devenv-get-started.md)  
 [.NET control add-ins](devenv-dotnet-controladdins.md)        
-[Subscribing to events in a .NET framework type](devenv-dotnet-subscribe-to-events.md)     
-[Serializing .NET framework types](devenv-dotnet-serializing-dotnetframework-types.md)  
+[Subscribing to events in a .NET type](devenv-dotnet-subscribe-to-events.md)  
+[Serializing .NET Framework types](devenv-dotnet-serializing-dotnetframework-types.md)  
 [AL Language Extension configuration](devenv-al-extension-configuration.md)  
 
