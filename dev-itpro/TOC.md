@@ -175,6 +175,95 @@
 #### [Learning catalog](/dynamics365/business-central/readiness/readiness-learning-functional-consultants?toc=/dynamics365/business-central/dev-itpro/toc.json)
 #### [Documentation](administration/tenant-administration.md)-->
 
+<!--Implement-->
+# Implement Business Central online
+## [Find implementation guidance](implement/apply-guidance.md)
+## [Plan your implementation](implement/overview.md)
+## [Plan business processes](implement/business-processes.md)
+<!--migrate to BC online-->
+## Migrate to Business Central online
+### [Introduction](administration/migrate-data.md)
+<!--### [Understand Data Migration](administration/migrate-data-overview.md)-->
+### Migrate from Business Central on-premises
+#### Overview
+##### [End-to-end process](administration/migrate-business-central-on-premises.md)
+##### [Managing cloud migration](administration/migration-manage.md)
+##### [Business Central 14 reimplementation (preview)](administration/migrate-bc14-reimplementation.md)
+#### Prepare
+##### [Upgrade to Business Central v14](upgrade/Upgrade-Considerations.md#online)
+##### [Plan cloud migration](administration/cloud-migration-plan-prepare.md)
+##### [Estimate data size in online tenant](administration/cloud-migration-estimate-compressed-data-size.md)
+##### [Align SQL table definitions](administration/migration-align-table-definitions.md)
+##### [Clean data for cloud migration](administration/migration-clean-data.md)
+##### [Optimize cloud migration performance](administration/migration-optimize-replication.md)
+##### [Migrating on-premises companies to live tenants](administration/migrate-companies-live-tenant.md)
+#### Set up cloud migration
+##### [Cloud migration setup overview](administration/migration-setup-overview.md)
+##### [Define migration table mappings](administration/migration-table-mapping.md)
+##### [Retain permissions (optional)](administration/migration-retain-permissions.md)
+##### [Run cloud migration setup](administration/migration-setup.md)
+##### [Change how data is replicated](administration/cloud-migration-change-replication.md)
+#### Replicate data
+##### [Data replication overview](administration/migration-data-replication.md)
+##### [Run data replication](administration/migrate-data-replication-run.md)
+#### Upgrade data
+##### [Run data upgrade](administration/migration-data-upgrade.md)
+##### [Skip API data upgrade](administration/migration-skip-api-data-upgrade.md)
+#### Finish cloud migration
+##### [Complete cloud migration](administration/migration-finish.md)
+### Migrate from Dynamics NAV
+#### [Migrate from Dynamics NAV to Business Central online](administration/migrate-nav.md)
+#### [Customization migration guide](administration/migrate-nav-customization-playbook.md)
+### Migrate from Dynamics GP
+#### Overview
+##### [End-to-end process](administration/migrate-gp-overview.md)
+##### [Dynamics GP data migrated to Business Central](administration/migrate-dynamics-gp.md)
+##### [Compare work in Dynamics GP to Business Central](administration/migrate-dynamics-gp-videos.md)
+##### [Managing cloud migration](administration/migration-manage-gp.md)
+#### Prepare
+##### [Plan cloud migration](administration/cloud-migration-plan-prepare-gp.md)
+##### [Move database to Azure Data Lake (optional)](administration\cloud-migration-azure-data-lake-gp.md)
+##### [Prerequisites](administration/cloud-migration-prerequisites-gp.md)
+#### Set up cloud migration
+##### [Cloud migration setup overview](administration/migration-setup-overview.md)
+##### [Retain permissions (optional)](administration/migration-retain-permissions.md)
+##### [Run cloud migration setup](administration/migration-setup-gp.md)
+##### [Configure Dynamics GP company migration](administration/migrate-gp-configure-companies.md)
+#### Replicate data
+##### [Data replication overview](administration/migration-data-replication.md)
+##### [Run data replication](administration/migrate-data-replication-run.md)
+##### [Validate Dynamics GP data migration](administration/migrate-gp-validation.md)
+#### Upgrade data
+##### [Run data upgrade](administration/migration-data-upgrade-gp.md)
+#### Finish cloud migration
+##### [Complete cloud migration](administration/migration-finish-gp.md)
+### Migrate from Dynamics SL
+#### Overview
+##### [End-to-end process](administration/migrate-sl-overview.md)
+##### [Dynamics SL data migrated to Business Central](administration/migrate-dynamics-sl.md)
+##### [Compare work in Dynamics SL to Business Central](administration/migrate-dynamics-sl-videos.md)
+##### [Managing cloud migration](administration/migration-manage-sl.md)
+#### Prepare
+##### [Plan cloud migration](administration/cloud-migration-plan-prepare-sl.md)
+##### [Prerequisites](administration/cloud-migration-prerequisites-sl.md)
+#### Set up cloud migration
+##### [Cloud migration setup overview](administration/migration-setup-overview.md)
+##### [Retain permissions (optional)](administration/migration-retain-permissions-sl.md)
+##### [Run cloud migration setup](administration/migration-setup-sl.md)
+##### [Configure Dynamics SL company migration](administration/migrate-sl-configure-companies.md)
+#### Replicate data
+##### [Data replication overview](administration/migration-data-replication.md)
+##### [Run data replication](administration/migrate-data-replication-run.md)
+#### Upgrade data
+##### [Run data upgrade](administration/migration-data-upgrade-sl.md)
+#### Finish cloud migration
+##### [Complete cloud migration](administration/migration-finish-sl.md)
+### [Custom migration from any SQL source](administration/cloud-migration-custom-migration.md)
+### [FAQ](administration/faq-migrate-data.md)
+### [Troubleshoot](administration/migration-troubleshooting.md)
+<!-- end migrate -->
+<!-- end implementation -->
+
 <!-- administration-->
 # Administration
 ## [Administration overview](administration/tenant-administration.md)
@@ -435,89 +524,6 @@
 #### [Create table mapping](administration/cloudmigrationapi/api/dynamics_tablemapping_create.md)
 #### [Update table mapping](administration/cloudmigrationapi/api/dynamics_tablemapping_update.md)
 <!-- IMPORTANT: END>DO_NOT_EDIT -->
-
-<!--migrate to BC online-->
-## Migrate to Business Central online
-### [Introduction](administration/migrate-data.md)
-<!--### [Understand Data Migration](administration/migrate-data-overview.md)-->
-### Migrate from Business Central on-premises
-#### Overview
-##### [End-to-end process](administration/migrate-business-central-on-premises.md)
-##### [Managing cloud migration](administration/migration-manage.md)
-##### [Business Central 14 reimplementation (preview)](administration/migrate-bc14-reimplementation.md)
-#### Prepare
-##### [Upgrade to Business Central v14](upgrade/Upgrade-Considerations.md#online)
-##### [Plan cloud migration](administration/cloud-migration-plan-prepare.md)
-##### [Estimate data size in online tenant](administration/cloud-migration-estimate-compressed-data-size.md)
-##### [Align SQL table definitions](administration/migration-align-table-definitions.md)
-##### [Clean data for cloud migration](administration/migration-clean-data.md)
-##### [Optimize cloud migration performance](administration/migration-optimize-replication.md)
-##### [Migrating on-premises companies to live tenants](administration/migrate-companies-live-tenant.md)
-#### Set up cloud migration
-##### [Cloud migration setup overview](administration/migration-setup-overview.md)
-##### [Define migration table mappings](administration/migration-table-mapping.md)
-##### [Retain permissions (optional)](administration/migration-retain-permissions.md)
-##### [Run cloud migration setup](administration/migration-setup.md)
-##### [Change how data is replicated](administration/cloud-migration-change-replication.md)
-#### Replicate data
-##### [Data replication overview](administration/migration-data-replication.md)
-##### [Run data replication](administration/migrate-data-replication-run.md)
-#### Upgrade data
-##### [Run data upgrade](administration/migration-data-upgrade.md)
-##### [Skip API data upgrade](administration/migration-skip-api-data-upgrade.md)
-#### Finish cloud migration
-##### [Complete cloud migration](administration/migration-finish.md)
-### Migrate from Dynamics NAV
-#### [Migrate from Dynamics NAV to Business Central online](administration/migrate-nav.md)
-#### [Customization migration guide](administration/migrate-nav-customization-playbook.md)
-### Migrate from Dynamics GP
-#### Overview
-##### [End-to-end process](administration/migrate-gp-overview.md)
-##### [Dynamics GP data migrated to Business Central](administration/migrate-dynamics-gp.md)
-##### [Compare work in Dynamics GP to Business Central](administration/migrate-dynamics-gp-videos.md)
-##### [Managing cloud migration](administration/migration-manage-gp.md)
-#### Prepare
-##### [Plan cloud migration](administration/cloud-migration-plan-prepare-gp.md)
-##### [Move database to Azure Data Lake (optional)](administration\cloud-migration-azure-data-lake-gp.md)
-##### [Prerequisites](administration/cloud-migration-prerequisites-gp.md)
-#### Set up cloud migration
-##### [Cloud migration setup overview](administration/migration-setup-overview.md)
-##### [Retain permissions (optional)](administration/migration-retain-permissions.md)
-##### [Run cloud migration setup](administration/migration-setup-gp.md)
-##### [Configure Dynamics GP company migration](administration/migrate-gp-configure-companies.md)
-#### Replicate data
-##### [Data replication overview](administration/migration-data-replication.md)
-##### [Run data replication](administration/migrate-data-replication-run.md)
-##### [Validate Dynamics GP data migration](administration/migrate-gp-validation.md)
-#### Upgrade data
-##### [Run data upgrade](administration/migration-data-upgrade-gp.md)
-#### Finish cloud migration
-##### [Complete cloud migration](administration/migration-finish-gp.md)
-### Migrate from Dynamics SL
-#### Overview
-##### [End-to-end process](administration/migrate-sl-overview.md)
-##### [Dynamics SL data migrated to Business Central](administration/migrate-dynamics-sl.md)
-##### [Compare work in Dynamics SL to Business Central](administration/migrate-dynamics-sl-videos.md)
-##### [Managing cloud migration](administration/migration-manage-sl.md)
-#### Prepare
-##### [Plan cloud migration](administration/cloud-migration-plan-prepare-sl.md)
-##### [Prerequisites](administration/cloud-migration-prerequisites-sl.md)
-#### Set up cloud migration
-##### [Cloud migration setup overview](administration/migration-setup-overview.md)
-##### [Retain permissions (optional)](administration/migration-retain-permissions-sl.md)
-##### [Run cloud migration setup](administration/migration-setup-sl.md)
-##### [Configure Dynamics SL company migration](administration/migrate-sl-configure-companies.md)
-#### Replicate data
-##### [Data replication overview](administration/migration-data-replication.md)
-##### [Run data replication](administration/migrate-data-replication-run.md)
-#### Upgrade data
-##### [Run data upgrade](administration/migration-data-upgrade-sl.md)
-#### Finish cloud migration
-##### [Complete cloud migration](administration/migration-finish-sl.md)
-### [Custom migration from any SQL source](administration/cloud-migration-custom-migration.md)
-### [FAQ](administration/faq-migrate-data.md)
-### [Troubleshoot](administration/migration-troubleshooting.md)
-<!-- end migrate -->
 <!-- end admin -->
 
 <!-- DEVELOPMENT-->
