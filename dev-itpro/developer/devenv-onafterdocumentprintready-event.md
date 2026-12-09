@@ -1,73 +1,76 @@
 ---
-title: "OnAfterDocumentPrintReady Event"
-description: Describe the OnAfterDocumentPrintReady Event in Business Central.  
-ms.date: 04/01/2021
-ms.topic: article
+title: "OnAfterDocumentPrintReady Event Reference"
+description: Handle the OnAfterDocumentPrintReady event in Business Central to send a PDF report to a printer and work with the report payload.
+ms.date: 12/07/2026
+ms.topic: reference
 author: jswymer
+ai-usage: ai-assisted
 ---
-# OnAfterDocumentPrintReady Event
+# OnAfterDocumentPrintReady event
 
-This article describes the syntax of the OnAfterDocumentPrintReady event and the attributes of the report payload.
+Use the `OnAfterDocumentPrintReady` event to handle a PDF report that is ready to print. This reference describes the event's parameters and the report payload supplied to your printer extension.
 
-## Usage
+## How to use the event
 
-Use the OnAfterDocumentSetupPrinters event to specify what happens when the user selects the **Print** action on a report request page. The `OnAfterDocumentPrintReady` event is used to send a report to a target extension printer. For more information about subscribing to this event, see [Developing Printer Extensions Overview](devenv-reports-printing.md). 
+Subscribe to `OnAfterDocumentPrintReady` to send a report to a target extension printer. Learn more about subscribing to printing events in [Developing printer extensions overview](devenv-reports-printing.md).
 
-## Publisher
+## Codeunit that publishes the event
 
-Codeunit **44 ReportManagement**.
+Codeunit `44 ReportManagement`.
 
-## Raised
+## When the event is raised
 
-When a user selects the print action on a report request page
+The report printing pipeline raises the event when a PDF document is ready for a named printer. Selecting **Print** on a report's request page is one way to enter this pipeline. **Preview** alone doesn't raise this event.
 
-## Syntax
+## Syntax of the event
 
 ```AL
-IntegrationEvent(false, false)]
+[IntegrationEvent(false, false)]
 local procedure OnAfterDocumentPrintReady(ObjectType: Option "Report","Page"; ObjectId: Integer; ObjectPayload: JsonObject; DocumentStream: InStream; var Success: Boolean)
 ```
 
-## Parameters
+## Parameters of the event
 
-*ObjectType*
+`ObjectType`
 
-Type: [Enum](methods-auto/enum/enum-data-type.md)
+Type: [Option](methods-auto/option/option-data-type.md)
 
-The object to run. Currently only `report` is supported. 
+Specifies the object type. The parameter declares `Report` and `Page`, but this event currently supports only `Report`.
 
-*ObjectID*
+`ObjectId`
 
 Type: [Integer](methods-auto/integer/integer-data-type.md)
 
 The ID of the report object to be run.
 
-*ObjectPayload*
+`ObjectPayload`
 
 Type: [JsonObject](methods-auto/jsonobject/jsonobject-data-type.md)
 
-Instance of the report payload. For more information, see [Report payload structure](#reportpayload).
+Contains the report payload. Learn more about its attributes in [Report payload](#reportpayload).
 
-*DocumentStream*
+`DocumentStream`
 
 Type: [InStream](methods-auto/instream/instream-data-type.md)
 
-A stream object that contains a .pdf file of the report to be printed.
+A stream that contains the PDF report to print.
 
-*Success*
+`Success`
 
 Type: [Boolean](methods-auto/boolean/boolean-data-type.md)
 
-Specifies whether the extension handled the print action successfully.
+Specifies whether an extension successfully handled the print job. This parameter is passed by reference and is initially `false`. Set it to `true` only after your extension handles the job successfully. If it is already `true`, don't print the document again.
+
+If `Success` remains `false`, the pipeline can use fallback handling. Depending on the environment and printer, this can include eligible on-premises Windows printing or returning the PDF to the client.
 
 [!INCLUDE[report_payload_md](includes/report_payload.md)]
-  
+
 ## Related information
 
-[Working With and Troubleshooting Payloads](devenv-reports-troubleshoot-printing.md)  
-[Developing Printer Extensions Overview](devenv-reports-printing.md)  
-[Creating a Printer Extension](devenv-reports-create-printer-extension.md)  
-[Events in AL](devenv-events-in-al.md)   
-[Publishing Events](devenv-publishing-events.md)   
-[Raising Events](devenv-raising-events.md)   
-[Subscribing to Events](devenv-subscribing-to-events.md)  
+[Working with and troubleshooting payloads](devenv-reports-troubleshoot-printing.md)  
+[Developing printer extensions overview](devenv-reports-printing.md)  
+[Creating a printer extension](devenv-reports-create-printer-extension.md)  
+[Events in AL](devenv-events-in-al.md)  
+[Publishing events](devenv-publishing-events.md)  
+[Raising events](devenv-raising-events.md)  
+[Subscribing to events](devenv-subscribing-to-events.md)  

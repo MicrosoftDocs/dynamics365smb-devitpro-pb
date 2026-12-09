@@ -1,6 +1,6 @@
 ---
-title: "Gesture property"
-description: "Specifies a gesture that runs the action on a device with a touch interface, such as the phone client."
+title: "Gesture Property for Touch Actions in AL"
+description: "Learn about the Gesture property in AL, which specifies a gesture that runs a page action on a device with a touch interface, such as a phone."
 ms.author: solsen
 ms.date: 10/01/2026
 ms.topic: reference
@@ -114,4 +114,4 @@ In this example:
 ## Related information
 
 [Implementation Tips for Gestures](../devenv-implementation-tips-gestures-property.md)  
-[Introducing the Dynamics 365 Business Central Mobile App](../devenv-introducing-business-central-mobile-app.md)
+[Introducing the Dynamics 365 Business Central mobile app](../devenv-introducing-business-central-mobile-app.md)

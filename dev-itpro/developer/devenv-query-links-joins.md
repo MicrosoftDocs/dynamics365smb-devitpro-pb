@@ -1,46 +1,51 @@
 ---
-title: Data Item Links
-description: Using queries, retrieve records from one or more tables and combine the records into rows in a single dataset.
-ms.date: 04/01/2021
+title: Query Data Item Links and Joins in Business Central
+description: Link and join data items in Business Central AL queries, compare five join types, and understand their datasets with SQL examples.
+ms.date: 12/07/2026
 ms.topic: how-to
 author: jswymer
+ai-usage: ai-assisted
 ---
-# Linking and Joining Data Items to Define the Query Dataset
+# Linking and joining data items to define the query dataset
 
 [!INCLUDE[prod_short](includes/prod_short.md)] queries enable you to retrieve records from one or more tables and combine the specific records into rows in a single dataset. In AL, each table is specified as a data item. The data included in the dataset is a result of how the data items are linked and joined together.
 
 > [!TIP]
 > The concept of linking and joining data items in AL is similar to Join clauses in SQL Select statements on tables in SQL Server. For those familiar with SQL Joins, when describing links and joins in AL, this article provides the equivalent SQL SELECT statement in most cases.
 
-## Sample Tables and Query
+## Sample tables and query
 
-To demonstrate data item links and joins, this article uses the following sample tables and query.  
-  
-### Salesperson/Purchaser Table
+To demonstrate data item links and joins, this article uses the following sample tables and query.
 
-The **Salesperson/Purchaser** table contains a list of salespersons. Each salesperson is identified by a unique code. The following is a simplified version of the **Salesperson/Purchaser** table for demonstration purposes. 
-  
-|Code|Name|  
-|----------|----------|  
-|AA|Annette|  
-|BB|Bart|  
-|DD|Debra|  
-|JJ|John|  
-  
-### Sales Header Table
+The result tables illustrate SQL join results. In these tables, `null` means that no row matches on that side of the join. AL query columns expose the default value for their data type instead, such as an empty string for `Code` or `Text` and `0` for numeric fields.
 
-The **Sales Header** table contains a list of sales orders. Each sales order has a unique number, includes the name of the customer to sell to, and is assigned to a salesperson by the **Salesperson\_Code** column. The following is a simplified version of the **Sales Header** table for demonstration purposes. 
-  
-|No.|Sell-to Customer Name|Salesperson Code|  
-|--------|------------------------------|-----------------------|  
-|1000|Autohaus|AA|  
-|2000|Blanemark|DD|  
-|3000|Candoxy|JJ|  
-|4000|New Concepts||  
-  
-### Sample Query
+### Salesperson/Purchaser table
 
-The following query object links the **Sale Header** table with the **Salesperson/Purchaser** table on the **Salesperson\_Code** and **Code** fields, as specified by the [DataItemLink Property](properties/devenv-dataitemlink-query-property.md). In the example, the [SQLJoinType Property](properties/devenv-sqljointype-property.md) is set to **InnerJoin**.
+The `Salesperson/Purchaser` table contains a list of salespersons. Each salesperson is identified by a unique code. The following table is a simplified version of the table for demonstration purposes.
+
+|Code|Name|
+|----------|----------|
+|AA|Annette|
+|BB|Bart|
+|DD|Debra|
+|JJ|John|
+
+### Sales Header table
+
+The `Sales Header` table stores sales documents, including orders. You identify documents by `Document Type` and `No.`, not by number alone. Each document includes a customer name and you can assign a salesperson through `Salesperson Code`.
+
+The following four rows represent simplified sales orders used throughout this article. The query object in the following example doesn't filter `Document Type`, so running it against actual company data can also return other sales document types.
+
+|No.|Sell-to Customer Name|Salesperson Code|
+|--------|------------------------------|-----------------------|
+|1000|Autohaus|AA|
+|2000|Blanemark|DD|
+|3000|Candoxy|JJ|
+|4000|New Concepts||
+
+### Sample query
+
+The following query object links `Sales Header` with `Salesperson/Purchaser` on the `Salesperson Code` and `Code` fields, as specified by the [DataItemLink property](properties/devenv-dataitemlink-query-property.md). In this example, the [SqlJoinType property](properties/devenv-sqljointype-property.md) is `InnerJoin`.
 
 ```AL
 query 50100 "Sample Query"
@@ -59,7 +64,8 @@ query 50100 "Sample Query"
             dataitem(Sales_Header; "Sales Header")
             {
                 DataItemLink = "Salesperson Code" = Salesperson_Purchaser.Code;
-                // Change the SqlJoinType value to suit the desired results: LeftOuterJoin, InnerJoin, RighOuterJoin, FullJoin, CrossJoin.
+                // Change SqlJoinType to LeftOuterJoin, InnerJoin, RightOuterJoin, FullOuterJoin, or CrossJoin.
+                // For CrossJoin, also remove DataItemLink.
                 SqlJoinType = InnerJoin;
 
                 column(Order_Number; "No.")
@@ -74,15 +80,15 @@ query 50100 "Sample Query"
         }
     }
 }
-```  
+```
 
 ## How to link and join data items
 
-When you add data items to a query object in AL, you define them in a specific hierarchy, one after another. Each lower data item is embedded within the definition of the upper data item. The order of the data items determines the sequence in which data items are linked and joined to produce the results in the dataset.  
-  
-In short, to join two data items, you set the [DataItemLink](properties/devenv-DataItemLink-query-property.md) and [SqlJoinType](properties/devenv-SqlJoinType-property.md) properties on the lower data item in the query object.
+When you add data items to a query object in AL, you define them in a specific hierarchy, one after another. Each lower data item is embedded within the definition of the upper data item. The order of the data items determines the sequence in which data items are linked and joined to produce the results in the dataset.
 
- 
+For a linked join, set [DataItemLink](properties/devenv-dataitemlink-query-property.md) on the lower data item and choose [SqlJoinType](properties/devenv-sqljointype-property.md) there. If you omit `SqlJoinType`, the default is `LeftOuterJoin`. For `CrossJoin`, don't set `DataItemLink`.
+
+
 <!--
 
 -   The DataItemLink property links one or more columns of the lower data item to the upper data item by associating a field in the lower table with a common field in the upper table.
@@ -93,17 +99,17 @@ In short, to join two data items, you set the [DataItemLink](properties/devenv-D
 -->
 
 > [!NOTE]
-> In the sections that follow, some examples illustrate the use of either the `WHERE` clause and `FROM` clause to get the same results. However, for better performance, we recommend using a `FROM` clause wherever possible.
+> Some examples use explicit `JOIN ... ON` syntax, while others use a `WHERE` condition to express the same inner join. We recommend explicit joins because they separate join conditions from filters. Don't assume that syntax alone makes an equivalent query faster. Learn more about join syntax and optimization in [Joins in SQL Server](/sql/relational-databases/performance/joins).
 
-### Set the DataItemLink Property
+### Set the DataItemLink property
 
-The [DataItemLink Property](properties/devenv-DataItemLink-query-property.md) sets up a reference or association between one or more fields in the source table of a lower data item tables with a field in the source table of the upper data item. In a query, two data item tables typically will have columns that have values that are common to both tables. For example, the **Salesperson** table and **Sales Header** table have the **Code** column and **Salesperson\_Code** column in common.  To create a link between these two tables, you could set the DataItemLink property of the **Sales Header** data item as follows:
+The [DataItemLink property](properties/devenv-dataitemlink-query-property.md) associates fields in the lower data item's source table with fields in an upper data item's source table. For example, `Code` in `Salesperson/Purchaser` and `Salesperson Code` in `Sales Header` identify the salesperson. Set `DataItemLink` on the `Sales_Header` data item as follows:
 
 ```AL
 DataItemLink = "Salesperson Code" = Salesperson_Purchaser.Code;
-```  
-  
-The [DataItemLink Property](properties/devenv-DataItemLink-query-property.md) sets up an "equal to" \(=\) comparison condition between two columns of the data items. When the query is run, the query compares each row of the two data items to find records that having matching values for the columns. Records that have matching column values are combined into a row in the resulting dataset. In some cases, there will be records that don't have matching values. You use the [SqlJoinType Property](properties/devenv-SqlJoinType-property.md) to include records that don't have matching column values. 
+```
+
+`DataItemLink` defines an equality comparison between the linked fields. Each pair of matching records can produce a row in the dataset. Use [SqlJoinType](properties/devenv-sqljointype-property.md) to control whether records without a match are also included.
 <!--
 The basic steps for linking and joining two data items are as follows:
 
@@ -113,16 +119,16 @@ The basic steps for linking and joining two data items are as follows:
 > [!TIP]
 > The concept of linking and joining data items in AL is similar to Join clauses in SQL Select statements on tables in SQL Server. If you are familiar with SQL Joins, when describing links and joins in AL, this article provides the equivalent SQL SELECT statement in most cases.-->
 
-### Set the SqlJoinType Property
+### Set the SqlJoinType property
 
-The [SqlJoinType Property](properties/devenv-SqlJoinType-property.md) determines which records to combine into the results, based on the values of the fields linked by the DataItemLink property. You use this property to limit the records that are included in the resulting dataset based on the specified conditions. By default, the SqlJoinType property is `LeftOuterJoin`, so if you omit this property, a `LeftOuterJoin` is performed.
+The [SqlJoinType property](properties/devenv-sqljointype-property.md) determines which matching and unmatched records to include in the dataset, based on the fields linked by `DataItemLink`. If you omit `SqlJoinType`, the default is `LeftOuterJoin`.
 
 > [!TIP]
-> In SQL join statements, tables are designated as either left or right. In AL query objects, because data items are arranged vertically, when joining data items, the *left* corresponds to the upper data item (table) and *right* corresponds to the lower data item (table).
+> SQL joins designate tables as left or right. In AL query objects, data items are arranged vertically. The *left* table corresponds to the upper data item, and the *right* table corresponds to the lower data item.
 
-### Linking More Than Two Data Items  
+### Linking more than two data items
 
-A query links data items in the order that they appear in AL, starting from the top and then working downward. When you have more than two data items, lower data items are linked to the resulting dataset of the linked data items above it. For example, when you link the first two data items, the query generates a dataset. When you add another data item, it's linked to the dataset of the first linked pair of data items, where it applies the conditions that are specified by its [DataItemLink Property](properties/devenv-DataItemLink-query-property.md) and [SqlJoinType Property](properties/devenv-SqlJoinType-property.md). The following code adds another data item to the sample query:  
+A query links data items in the order that they appear in AL, starting from the top and then working downward. When you have more than two data items, lower data items link to the resulting dataset of the linked data items above them. For example, when you link the first two data items, the query generates a dataset. When you add another data item, you link it to the dataset of the first linked pair of data items, where it applies the conditions that you specify by using the [DataItemLink Property](properties/devenv-dataitemlink-query-property.md) and [SqlJoinType Property](properties/devenv-sqljointype-property.md). The following code adds another data item to the sample query:
 
 
 ```AL
@@ -154,15 +160,20 @@ query 50100 "Sample Query"
                 }
                 dataitem(Sales_Line; "Sales Line")
                 {
-                    DataItemLink = "Sell-to Customer No." = Sales_Header."Sell-to Customer No.";
+                    DataItemLink = "Document Type" = Sales_Header."Document Type",
+                                   "Document No." = Sales_Header."No.";
                 }
             }
         }
     }
 }
 ```
-  
-This pattern continues for each extra data item.  
+
+This example links each sales line to its own header by both document type and document number. Linking only `Sell-to Customer No.` would also match lines from other documents for the same customer. The `Sales_Line` data item adds no output columns in this example. It illustrates another nesting level and uses the default `LeftOuterJoin`.
+
+Continue nesting additional data items in a single chain. A query data item can contain at most one nested data item. The query doesn't support sibling branches, such as two data items directly under the same parent.
+
+A lower data item's `DataItemLink` can refer to an earlier ancestor, not only its immediate parent. A single chain isn't equivalent to independent parallel sections: check its relationships and the number of rows it produces.
 
 
 <!--   
@@ -244,212 +255,212 @@ A query links data items in the order that they appear in Query Designer, starti
  The record for **Bart** in the Salesperson table does not have a matching record in the Sales Header table, so a row is included but the columns from the Sale Header table are given a null value. The record in the Sale Header table for **New Concepts** is not included in the resulting dataset because it does not have a matching column in the Salesperson table.  
  -->
 
-## <a name="InnerJoin"></a> InnerJoin
+## <a name="InnerJoin"></a>Match records with an inner join
 
- `InnerJoin` creates a dataset by combining records from data item tables where a match is found between the columns that are linked by the [DataItemLink Property](properties/devenv-DataItemLink-query-property.md) of the lower data item. `Inner Join` uses an "equal to" comparison operator to match rows from the lower data item table with rows from the upper data item table that is based on the values of the linked columns.  
-  
--   Each pair of matching records is combined into a row in the dataset.  
-  
--   Records from the upper and lower data item tables that don't have a matching column in the lower data item table are excluded from the resulting dataset.  
-  
- The following illustration shows an `InnerJoin` type between tables A and B. The shaded area indicates the records that are included in the resulting dataset.  
-  
- ![Visualization of SQL inner join between two tables.](media/NAV_Query_SQL_Inner_Join.png "NAV\_Query\_SQL\_Inner\_Join")  
-  
-### Dataset Example
+`InnerJoin` combines records whose linked fields match. It uses equality comparisons defined by [DataItemLink](properties/devenv-dataitemlink-query-property.md) on the lower data item.
 
-The following table shows the resulting dataset for an `InnerJoin` between the **Sales Header** table and **Salesperson/Purchaser** table in sample query.  
-  
-|Salesperson|Order_Number|Sell\_to\_Customer|  
-|----------|----------------------------|------------------------------|  
-|Annette|1000|Autohaus|  
-|Debra|2000|Blanemark|  
-|John|3000|Candoxy|  
-  
-The records for **Bart** in the Salesperson table and **New Concepts** in the **Sales Header** table don't have matching records in the opposing table, so they are excluded from the resulting dataset.  
-  
-### SQL SELECT Statement for Inner Join
+-   Each pair of matching records is combined into a row in the dataset.
 
-To specify an inner join with an SQL statement, you can do either of the following:  
-  
-- Use a WHERE clause.  
-- Use the INNER JOIN condition with an ON clause.  
-  
-The following two examples show how to create an inner join on the **Salesperson/Purchaser** and **Sales Header** tables with SQL statements. These two statements result in the same dataset.  
-  
-```sql
-SELECT "Salesperson/Purchaser".Name, "Sales Header"."No.", "Sales Header"."Sell-to Customer Name"  
-FROM "Salesperson/Purchaser" INNER JOIN "Sales Header"  
-  ON "Salesperson/Purchaser".Code = "Sales Header"."Salesperson Code"  
-```  
-  
-```sql
-SELECT "Salesperson/Purchaser".Name, "Sales Header"."No.", "Sales Header"."Sell-to Customer Name"  
-FROM "Salesperson/Purchaser", "Sales Header"  
-WHERE "Salesperson/Purchaser".Code = "Sales Header"."Salesperson Code"  
-```  
-  
-##  <a name="LeftOuterJoin"></a> LeftOuterJoin
+- Records from either table without a matching record in the other table are excluded.
 
-A `LeftOuterJoin` resembles the `InnerJoin` except that the resulting dataset set contains every record from the upper data item table, even if a record does not have a matching value in the lower data item for columns that are linked by the [DataItemLink Property](properties/devenv-DataItemLink-query-property.md).  
-  
--   For each record in the upper data item, a row is added in the dataset that combines columns from the upper and lower data item.  
-  
--   When a record in the upper data item table has no matching record in the lower data item table, columns coming from the lower data item table have null values.  
-  
- The following illustration shows a `LeftOuterJoin` type between tables A and B. The shaded area indicates the records that are included in the resulting dataset. In the sample query, the **Salesperson/Purchaser** table is considered the left table.  
-  
- ![Visualization of SQL left outer join.](media/NAV_Query_SQL_Left_Outer_Join.png "NAV\_Query\_SQL\_Left\_Outer\_Join")  
-  
-### Dataset Example
- 
-The following table shows the resulting dataset for a `LeftOuterJoin` between the **Sales Header** table and **Salesperson/Purchaser** table in sample query.
-  
-|Salesperson|Order_Number|Sell\_to\_Customer|  
-|----------|--------|------------------------------|  
-|Annette|1000|Autohaus|  
-|Bart|null|null|  
-|Debra|2000|Blanemark|  
-|John|3000|Candoxy|  
-  
-The record for **Bart** in the Salesperson/Purchaser table does not have a matching record in the **Sales Header** table, so a row is included but the columns from the **Sale Header** table are given null values. The record for **New Concepts** in the **Sale Header** table is not included in the resulting dataset because it does not have a matching column in the **Salesperson/Purchaser** table.  
-  
-### SQL SELECT Statement for Left Outer Join
- 
- To specify a left outer join with an SQL statement, you use the LEFT OUTER JOIN condition.  
-  
- The following example shows how to create a left outer join on the **Salesperson/Purchaser** and **Sales Header** tables by using a SQL statement.  
-  
-```sql
-SELECT "Salesperson/Purchaser".Name, "Sales Header"."No.", "Sales Header"."Sell-to Customer Name"  
-FROM "Salesperson/Purchaser" LEFT OUTER JOIN "Sales Header"  
-  ON "Salesperson/Purchaser".Code = "Sales Header"."Salesperson Code"  
-```  
-  
-##  <a name="RightOuterJoin"></a> RightOuterJoin
+ The following illustration shows an `InnerJoin` type between tables A and B. The shaded area indicates the records that are included in the resulting dataset.
 
- A `RightOuterJoin` resembles the inner join except that the resulting dataset set contains every record from the lower data item table, even if a record does not have a matching value in the upper data item for columns that are linked by the [DataItemLink Property](properties/devenv-DataItemLink-query-property.md).  
-  
--   For each record in the lower data item, a row is added in the dataset that combines columns from the lower and upper data item tables.  
-  
--   When a record in the lower data item table has no matching record in the upper data item table, columns coming from the upper data item table have null values.  
-  
- The following illustration shows a `RightOuterJoin` type between tables A and B. The shaded area indicates the records that are included in the resulting dataset.  
-  
- ![Visualization of SQL right outer join.](media/NAV_Query_SQL_Right_Outer_Join.png "NAV\_Query\_SQL\_Right\_Outer\_Join")  
-  
-### Dataset Example
+:::image type="content" source="media/NAV_Query_SQL_Inner_Join.png" alt-text="Diagram of two overlapping sets with only their intersection shaded to represent rows matched by an inner join.":::
 
-The following table shows the resulting dataset for a `RightOuterJoin` between the **Salesperson/Purchaser** table and **Sales Header** table in the sample query. The **Sales Header** table is considered the right table.  
-  
+### Dataset example
+
+The following table shows the resulting dataset for an `InnerJoin` between the `Sales Header` and `Salesperson/Purchaser` tables in the sample query.
+
 |Salesperson|Order_Number|Sell\_to\_Customer|
-|----------|--------|------------------------------|  
-|Annette|1000|Autohaus|  
-|Debra|2000|Blanemark|  
-|John|3000|Candoxy|  
-|null|4000|New Concept|  
-  
-The record for **New Concepts** in the Sales Header table does not have a matching record in the **Salesperson/Purchaser** table, so a row is included but the columns from the **Salesperson/Purchaser** table are given null values. The record for **Bart** in the **Salesperson/Purchaser** table is not included in the resulting dataset because it does not have a matching column in the **Sales Header** table.  
-  
-### SQL SELECT Statement for Right Outer Join
+|----------|----------------------------|------------------------------|
+|Annette|1000|Autohaus|
+|Debra|2000|Blanemark|
+|John|3000|Candoxy|
 
-To specify a right outer join with an SQL statement, you use the RIGHT OUTER JOIN condition.  
-  
-The following example shows how to create a right outer join on the **Salesperson/Purchaser** and **Sales Header** tables by using a SQL statement.  
-  
+`Bart` in `Salesperson/Purchaser` and `New Concepts` in `Sales Header` have no matching records in the other table, so they're excluded.
+
+### SQL SELECT statement for inner join
+
+To specify an inner join with an SQL statement, use either of the following approaches:
+
+- Use a `WHERE` clause.
+- Use the `INNER JOIN` condition with an `ON` clause.
+
+The following two examples show how to create an inner join on the `Salesperson/Purchaser` and `Sales Header` tables with SQL statements. These two statements result in the same dataset.
+
 ```sql
-SELECT "Salesperson/Purchaser".Name, "Sales Header"."No.", "Sales Header"."Sell-to Customer Name"  
-FROM "Salesperson/Purchaser" RIGHT OUTER JOIN "Sales Header"  
-  ON "Salesperson/Purchaser".Code = "Sales Header"."Salesperson Code"  
-```  
-  
-##  <a name="FullOuterJoin"></a>FullOuterJoin
+SELECT "Salesperson/Purchaser".Name, "Sales Header"."No.", "Sales Header"."Sell-to Customer Name"
+FROM "Salesperson/Purchaser" INNER JOIN "Sales Header"
+  ON "Salesperson/Purchaser".Code = "Sales Header"."Salesperson Code"
+```
 
- A `FullOuterJoin` contains all the records from the upper data item table, and all records from the lower data item, including records that don't have a matching value for columns that are linked by the [DataItemLink Property](properties/devenv-DataItemLink-query-property.md).  
-  
--   Each pair of records from the data items that have matching column values are combined into a row in the dataset.  
-  
--   Records from the upper data item table that do have a matching column are included in a row, where the columns from lower data item table have null values.  
-  
--   Records from the lower data item table that do have a matching column are included in a row, where the columns from upper data item table have null values.  
-  
- The following illustration shows a `FullOuterJoin` type between tables A and B. The shaded area indicates the records that are included in the resulting dataset.  
-  
- ![Visualization of an SQL full outer join.](media/NAV_Query_SQL_Full_Outer_Join.png "NAV\_Query\_SQL\_Full\_Outer\_Join")  
-  
-### Dataset Example
+```sql
+SELECT "Salesperson/Purchaser".Name, "Sales Header"."No.", "Sales Header"."Sell-to Customer Name"
+FROM "Salesperson/Purchaser", "Sales Header"
+WHERE "Salesperson/Purchaser".Code = "Sales Header"."Salesperson Code"
+```
 
-The following table shows the resulting dataset for a full outer join between the **Sales Header** table and **Salesperson/Purchaser** table in sample query.  
-  
+## <a name="LeftOuterJoin"></a>Preserve the left side with a left outer join
+
+A `LeftOuterJoin` includes every record from the upper data item's table, even if it has no matching record in the lower table for the fields specified by [DataItemLink](properties/devenv-dataitemlink-query-property.md).
+
+- For each record in the upper data item, a row is added in the dataset that combines columns from the upper and lower data item.
+
+- When a record in the upper data item has no match, the SQL columns from the lower data item are `NULL`. AL returns the corresponding data-type defaults.
+
+ The following illustration shows a `LeftOuterJoin` type between tables A and B. The shaded area indicates the records that are included in the resulting dataset. In the sample query, the `Salesperson/Purchaser` table is considered the left table.
+
+:::image type="content" source="media/NAV_Query_SQL_Left_Outer_Join.png" alt-text="Diagram of two overlapping sets with the entire left set shaded to represent rows preserved by a left outer join.":::
+
+### Dataset example
+
+The following table shows the resulting dataset for a `LeftOuterJoin` between the `Sales Header` and `Salesperson/Purchaser` tables in the sample query.
+
 |Salesperson|Order_Number|Sell\_to\_Customer|
-|----------|--------|------------------------------|  
-|Annette|1000|Autohaus|  
-|Bart|null|null|  
-|Debra|2000|Blanemark|  
-|John|3000|Candoxy|  
-|null|4000|New Concept|  
-  
- The records for **Bart** in the Salesperson/Purchaser table and **New Concepts** in the Sales Header table are included in a row, even though they not have matching values for columns.  
-  
-### SQL SELECT Statement for Full Outer Join  
- To specify a full outer join with an SQL statement, you use the FULL OUTER JOIN condition.  
-  
- The following example shows how to create a full outer join on the **Salesperson/Purchaser** and **Sales Header** tables by using a SQL statement.  
-  
+|----------|--------|------------------------------|
+|Annette|1000|Autohaus|
+|Bart|null|null|
+|Debra|2000|Blanemark|
+|John|3000|Candoxy|
+
+`Bart` has no matching record in `Sales Header`, so the SQL result includes a row with `null` for the header columns. `New Concepts` isn't included because its salesperson code doesn't match a record in `Salesperson/Purchaser`.
+
+### SQL SELECT statement for left outer join
+
+ To specify a left outer join with an SQL statement, use the `LEFT OUTER JOIN` condition.
+
+ The following example shows how to create a left outer join on the `Salesperson/Purchaser` and `Sales Header` tables by using a SQL statement.
+
 ```sql
-SELECT "Salesperson/Purchaser".Name, "Sales Header"."No.", "Sales Header"."Sell-to Customer Name"  
-FROM "Salesperson/Purchaser" FULL OUTER JOIN "Sales Header"  
-  ON "Salesperson/Purchaser".Code = "Sales Header"."Salesperson Code"  
-```  
-  
-##  <a name="CrossJoin"></a> CrossJoin
+SELECT "Salesperson/Purchaser".Name, "Sales Header"."No.", "Sales Header"."Sell-to Customer Name"
+FROM "Salesperson/Purchaser" LEFT OUTER JOIN "Sales Header"
+  ON "Salesperson/Purchaser".Code = "Sales Header"."Salesperson Code"
+```
 
- A `CrossJoin` contains rows that combine each row from the upper data item table with each row from a lower data item table. Cross joins are also called Cartesian products. A cross join does not apply any comparisons between columns of data items, so the [DataItemLink Property](properties/devenv-DataItemLink-query-property.md) is left blank.  
-  
-### Dataset Example
+## <a name="RightOuterJoin"></a>Preserve the right side with a right outer join
 
-The following table shows the resulting dataset for a `CrossJoin` between the **Sales Header** table and **Salesperson/Purchaser** table in sample query.  
-  
+A `RightOuterJoin` includes every record from the lower data item's table, even if it has no matching record in the upper table for the fields specified by [DataItemLink](properties/devenv-dataitemlink-query-property.md).
+
+-   For each record in the lower data item, a row is added in the dataset that combines columns from the lower and upper data item tables.
+
+- When a record in the lower data item has no match, the SQL columns from the upper data item are `NULL`. AL returns the corresponding data-type defaults.
+
+ The following illustration shows a `RightOuterJoin` type between tables A and B. The shaded area indicates the records that are included in the resulting dataset.
+
+:::image type="content" source="media/NAV_Query_SQL_Right_Outer_Join.png" alt-text="Diagram of two overlapping sets with the entire right set shaded to represent rows preserved by a right outer join.":::
+
+### Dataset example
+
+The following table shows the resulting dataset for a `RightOuterJoin` between the `Salesperson/Purchaser` table and `Sales Header` table in the sample query. The `Sales Header` table is considered the right table.
+
 |Salesperson|Order_Number|Sell\_to\_Customer|
-|----------|--------|------------------------------|  
-|Annette|1000|Autohaus|  
-|Annette|2000|Blanemark|  
-|Annette|3000|Candoxy|  
-|Annette|4000|New Concept|  
-|Bart|1000|Autohaus|  
-|Bart|2000|Blanemark|  
-|Bart|3000|Candoxy|  
-|Bart|4000|New Concept|  
-|Debra|1000|Autohaus|  
-|Debra|2000|Blanemark|  
-|Debra|3000|Candoxy|  
-|Debra|4000|New Concept|  
-|John|1000|Autohaus|  
-|John|2000|Blanemark|  
-|John|3000|Candoxy|  
-|John|4000|New Concept|  
-  
-### SQL SELECT Statement for Cross Join  
- To specify a cross join with a SQL statement, you can do either of the following:  
-  
--   Use the CROSS JOIN condition  
-  
--   Create an implicit join, which has no join condition, without using a WHERE clause  
-  
- The following examples shows how to create a cross join of the **Salesperson/Purchaser** and **Sales Header** tables by using a SQL statement.  
-  
+|----------|--------|------------------------------|
+|Annette|1000|Autohaus|
+|Debra|2000|Blanemark|
+|John|3000|Candoxy|
+|null|4000|New Concepts|
+
+`New Concepts` has no matching salesperson, so the SQL result includes its document with `null` for the salesperson column. `Bart` isn't included because no `Sales Header` record has salesperson code `BB`.
+
+### SQL SELECT statement for right outer join
+
+To specify a right outer join with an SQL statement, use the `RIGHT OUTER JOIN` condition.
+
+The following example shows how to create a right outer join on the `Salesperson/Purchaser` and `Sales Header` tables by using a SQL statement.
+
 ```sql
-SELECT "Salesperson/Purchaser".Name, "Sales Header"."No.", "Sales Header"."Sell-to Customer Name"  
-FROM "Salesperson/Purchaser" CROSS JOIN "Sales Header"  
-```  
-  
+SELECT "Salesperson/Purchaser".Name, "Sales Header"."No.", "Sales Header"."Sell-to Customer Name"
+FROM "Salesperson/Purchaser" RIGHT OUTER JOIN "Sales Header"
+  ON "Salesperson/Purchaser".Code = "Sales Header"."Salesperson Code"
+```
+
+## <a name="FullOuterJoin"></a>Preserve both sides with a full outer join
+
+ A `FullOuterJoin` contains all the records from the upper data item table, and all records from the lower data item, including records that don't have a matching value for columns that are linked by the [DataItemLink Property](properties/devenv-dataitemlink-query-property.md).
+
+- Each pair of records with matching linked values forms one row in the dataset.
+
+- An unmatched record from the upper data item is included with `NULL` for columns from the lower data item in the SQL result. AL returns the corresponding data-type defaults.
+
+- An unmatched record from the lower data item is included with `NULL` for columns from the upper data item in the SQL result. AL returns the corresponding data-type defaults.
+
+ The following illustration shows a `FullOuterJoin` type between tables A and B. The shaded area indicates the records that are included in the resulting dataset.
+
+:::image type="content" source="media/NAV_Query_SQL_Full_Outer_Join.png" alt-text="Diagram of two overlapping sets with both complete sets shaded to represent rows preserved by a full outer join.":::
+
+### Dataset example
+
+The following table shows the resulting dataset for a full outer join between the `Sales Header` and `Salesperson/Purchaser` tables in the sample query.
+
+|Salesperson|Order_Number|Sell\_to\_Customer|
+|----------|--------|------------------------------|
+|Annette|1000|Autohaus|
+|Bart|null|null|
+|Debra|2000|Blanemark|
+|John|3000|Candoxy|
+|null|4000|New Concepts|
+
+`Bart` and `New Concepts` each have a separate row because they have no match on the other side. The SQL result uses `null` for each missing side.
+
+### SQL SELECT statement for full outer join
+ To specify a full outer join with an SQL statement, use the `FULL OUTER JOIN` condition.
+
+ The following example shows how to create a full outer join on the `Salesperson/Purchaser` and `Sales Header` tables by using a SQL statement.
+
 ```sql
-SELECT "Salesperson/Purchaser".Name, "Sales Header"."No.", "Sales Header"."Sell-to Customer Name"  
-FROM "Salesperson/Purchaser", "Sales Header"  
+SELECT "Salesperson/Purchaser".Name, "Sales Header"."No.", "Sales Header"."Sell-to Customer Name"
+FROM "Salesperson/Purchaser" FULL OUTER JOIN "Sales Header"
+  ON "Salesperson/Purchaser".Code = "Sales Header"."Salesperson Code"
+```
+
+## <a name="CrossJoin"></a>Combine every pair with a cross join
+
+A `CrossJoin` combines every row from the upper data item's table with every row from the lower table. This combination is also called a Cartesian product. A cross join doesn't compare fields, so omit [DataItemLink](properties/devenv-dataitemlink-query-property.md).
+
+### Dataset example
+
+The following table shows the resulting dataset for a `CrossJoin` between the `Sales Header` and `Salesperson/Purchaser` tables in the sample query.
+
+|Salesperson|Order_Number|Sell\_to\_Customer|
+|----------|--------|------------------------------|
+|Annette|1000|Autohaus|
+|Annette|2000|Blanemark|
+|Annette|3000|Candoxy|
+|Annette|4000|New Concepts|
+|Bart|1000|Autohaus|
+|Bart|2000|Blanemark|
+|Bart|3000|Candoxy|
+|Bart|4000|New Concepts|
+|Debra|1000|Autohaus|
+|Debra|2000|Blanemark|
+|Debra|3000|Candoxy|
+|Debra|4000|New Concepts|
+|John|1000|Autohaus|
+|John|2000|Blanemark|
+|John|3000|Candoxy|
+|John|4000|New Concepts|
+
+### SQL SELECT statement for cross join
+ To specify a cross join with a SQL statement, you can do either of the following:
+
+-   Use the `CROSS JOIN` condition
+
+-   Create an implicit join, which has no join condition, without using a WHERE clause
+
+ The following examples show how to create a cross join of the `Salesperson/Purchaser` and `Sales Header` tables by using SQL statements.
+
+```sql
+SELECT "Salesperson/Purchaser".Name, "Sales Header"."No.", "Sales Header"."Sell-to Customer Name"
+FROM "Salesperson/Purchaser" CROSS JOIN "Sales Header"
+```
+
+```sql
+SELECT "Salesperson/Purchaser".Name, "Sales Header"."No.", "Sales Header"."Sell-to Customer Name"
+FROM "Salesperson/Purchaser", "Sales Header"
 ```
 
 ## Related information
 
- [Query Object](devenv-query-object.md)  
- [Filtering Queries](devenv-query-filters.md)  
- [Aggregating Data](devenv-query-totals-grouping.md)  
+[Query object](devenv-query-object.md)  
+[Filtering queries](devenv-query-filters.md)  
+[Aggregating data](devenv-query-totals-grouping.md)  
