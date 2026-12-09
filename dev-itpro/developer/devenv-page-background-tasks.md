@@ -1,14 +1,15 @@
 ---
-title: "Page Background Tasks"
-description: Explains how to create page background tasks in Business Central.
+title: "Page Background Tasks in Business Central"
+description: Create page background tasks in Business Central to run read-only calculations, handle results and errors, and keep pages responsive.
 author: jswymer
 ms.author: jswymer
-ms.date: 04/01/2021
+ms.date: 12/07/2026
 ms.topic: how-to
 ms.reviewer: jswymer
+ai-usage: ai-assisted
 ---
 
-# Page Background Tasks
+# Page background tasks
 
 [!INCLUDE[2019_releasewave2](../includes/2019_releasewave2.md)]
 
@@ -18,33 +19,33 @@ To improve the performance of a page, you can develop the page to run read-only 
 
 ## About background tasks
 
-When a page opens in the client, a session is established between the page and the [!INCLUDE[server](includes/server.md)] instance. Consider this session as the *parent session*. As a user works on the page, the user can sometimes be blocked from continuing until a process has completed. This situation is where background tasks can be beneficial.
+The existing client session in which the user opens a page is the *parent session*. Work that runs synchronously on the page can block the user until it finishes. A background task can move suitable read-only work to a child session instead.
 
-A page background task is a *child session* that runs processes from a codeunit in the background. The user can continue to work on the page while the task runs. It's similar to other background sessions. The difference is that when the process completes, the child session is ended. The parent session is notified with results of the task. Then, the client will handle the results on the [!INCLUDE[server](includes/server.md)] instance.
+A page background task runs a codeunit in a read-only *child session* associated with the calling page. The user can continue to work while the task runs. When the task finishes, the child session ends. The client receives a completion notification and requests that the parent session handle the results on the [!INCLUDE[server](includes/server.md)] instance. AL callbacks don't run in the browser.
 
 <!--multithreading/asynchronous -->
 
 ### Background task flow
 
-A background task is a multithread operation between the parent and child sessions. The following diagram illustrates the flow of a background task. In the illustration, the threads start in the order: THREAD A, THREAD B, THREAD C.  
+A background task is a multithread operation between the parent and child sessions. The following diagram illustrates the flow of a background task. In the illustration, the threads start in the order: THREAD A, THREAD B, THREAD C.
 
-[ ![Background task flow](media/page-background-task-flow-v4.png) ](media/page-background-task-flow-v4.png#lightbox)
+:::image type="content" source="media/page-background-task-flow-v4.png" alt-text="Diagram showing a page enqueuing a child task, running its codeunit, and handling results or errors in the parent session." lightbox="media/page-background-task-flow-v4.png":::
 
 ### Background task characteristics and behavior
 
 A page background task has the following characteristics:
-- Does read-only operations; it can't write to or lock the database​.
+- Runs in a read-only child session. It can't persist database changes or perform work that requires database write locks. Read-only access doesn't imply that the database performs no read locking.
 - Runs on the same [!INCLUDE[server](includes/server.md)] instance as the parent session.
-- The parameters that are passed to and returned from page background task are in the form of a `dictionary<string, string>`.
-- Calls `OpenCompany` and executes in its own transaction.
+- Passes input parameters and results as `Dictionary of [Text, Text]` values.
+- Calls `OpenCompany` and executes in its own transaction. It can't access page globals or the parent transaction's uncommitted changes.
 - The callback triggers can't execute UI operations, except notifications and control updates.
-- If the calling page or session closes or the current record is changed, the background task is canceled.
-- It has a default and maximum timeout, which cancels the task automatically.
+- Closing the calling page or parent session requests cancellation. Inserting or deleting the current record, or navigating to a different record, can also cancel the task. This condition doesn't mean that every field edit cancels it. Renaming a record doesn't automatically cancel the task; cancel it explicitly if your calculation requires that behavior.
+- Has configurable default and maximum timeouts. A timeout invokes the error callback. Ordinary cancellation can end a task without invoking either callback.
 - Doesn't insert session event records; it relies on the parent session event records.
 - Runs isolated from the parent session. Apart from the completion and error triggers, it can't call back to the parent session.
-- There's a limit on the number of background tasks per session. If there are more tasks than the threshold specified per session, then the requests are queued.
-- Executed synchronously from web services.
-- Not counted as part of the license calculation.
+- Queues tasks when the concurrency limit for the parent session is reached, subject to the separate limit on registered unfinished tasks.
+- Makes a web service caller wait synchronously for completion, while the work still runs in an isolated, read-only child session.
+- Doesn't consume an additional interactive concurrent-session license count. The parent user's license and permissions still apply.
 
 ### Background tasks API
 
@@ -52,10 +53,10 @@ The API for background tasks includes the following methods and triggers:
 
 |Type|Name|Description|
 |----|----|-----------|
-|Methods|[EnqueueBackgroundTask](methods-auto/page/page-enqueuebackgroundtask-method.md)|Creates and queues a background task that runs the specified codeunit (without a UI) in a child session of the page session. If the task completes successfully, the **OnPageBackgroundTaskCompleted** trigger is invoked. If an error occurs, the **OnPageBackgroundTaskError** trigger is invoked. If the page is closed before the task completes, the task is canceled.|
+|Methods|[EnqueueBackgroundTask](methods-auto/page/page-enqueuebackgroundtask-method.md)|Queues the codeunit in a child session without a UI. Successful completion invokes `OnPageBackgroundTaskCompleted`; a task error invokes `OnPageBackgroundTaskError`. Closing the page requests cancellation.|
 ||[GetBackgroundParameters](methods-auto/page/page-getbackgroundparameters-method.md)|Gets the page background task input parameters.|
-||[SetBackgroundTaskResult](methods-auto/page/page-setbackgroundtaskresult-method.md)|Sets the page background task result as a dictionary. When the task is completed, the OnPageBackgroundCompleted trigger will be invoked on the page with this result dictionary|
-||[RunPageBackgroundTask](methods-auto/testpage/testpage-runpagebackgroundtask-method.md)|Runs the page background task codeunit in the current session.|
+||[SetBackgroundTaskResult](methods-auto/page/page-setbackgroundtaskresult-method.md)|Sets the result dictionary passed to `OnPageBackgroundTaskCompleted` after successful completion.|
+||[RunPageBackgroundTask](methods-auto/testpage/testpage-runpagebackgroundtask-method.md)|Runs the task codeunit in a child session and waits for completion. Completion and error triggers aren't invoked by default; set `RunCompletionTriggers` to `true` to invoke them.|
 ||[CancelBackgroundTask](methods-auto/page/page-cancelbackgroundtask-method.md)|Attempt to cancel a page background task.|
 |Triggers|[OnPageBackgroundTaskCompleted](triggers-auto/page/devenv-onpagebackgroundtaskcompleted-page-trigger.md)|Runs after a page background task has successfully completed.|
 ||[OnPageBackgroundTaskError](triggers-auto/page/devenv-onpagebackgroundtaskerror-page-trigger.md)|Runs when an error occurs in a page background task. |
@@ -64,19 +65,20 @@ The API for background tasks includes the following methods and triggers:
 
 The following figure illustrates the application objects and code involved in creating a background task. The code has been simplified for demonstration purposes.
 
-![Create page background task.](media/page-background-task-code.png "Hot to create a page background task")
+:::image type="content" source="media/page-background-task-code.png" alt-text="Diagram showing input parameters, returned results, and errors exchanged between a page and its background task codeunit." lightbox="media/page-background-task-code.png":::
 
 The general steps are as follows:
 
 1. Create a background task codeunit that includes the logic that you want to run in the background.
-2. On the page, complete the following steps:
-    1. Add code that creates (or *enqueues*) the page background task at runtime.
-    2. Add code to the [OnPageBackgroundTaskCompleted trigger](triggers-auto/page/devenv-onpagebackgroundtaskcompleted-page-trigger.md) to handle the results of the background task and update the UI.
-    3. Add code to the [OnPageBackgroundTaskError trigger](triggers-auto/page/devenv-onpagebackgroundtaskerror-page-trigger.md) to handle errors that occur in the background task.
+2. Add code to the page that creates, or *enqueues*, the task at runtime.
+3. Add an [OnPageBackgroundTaskCompleted trigger](triggers-auto/page/devenv-onpagebackgroundtaskcompleted-page-trigger.md) to handle the results and update the UI.
+4. Add an [OnPageBackgroundTaskError trigger](triggers-auto/page/devenv-onpagebackgroundtaskerror-page-trigger.md) to handle task errors.
 
-These steps are described in more details in the following sections. To help explain page background tasks, the sections use a simple example. The example extends the **Customer** card page to include a page background task. The task gets the current system time, waits a specified number of milliseconds, and gets the system time again. The page is extended with three new fields: **Start Time**, **Duration**, and **End Time**. In the page UI, these fields are updated with results of the background task, along with a notification when the task completes.
+The following sections use a simple example that extends the **Customer Card** page. The task gets the current system time, waits a specified number of milliseconds, and gets the system time again. The page has three new fields: **Start Time**, **Duration**, and **End Time**. After the task completes, the page displays the results and a notification.
 
-![Page background task flow.](media/page-background-cutomer-card.png "Page background task flow")
+:::image type="content" source="media/page-background-cutomer-card.png" alt-text="Illustrative Customer Card showing custom Start Time, Duration, and End Time fields and a task completion notification.":::
+
+The screenshot illustrates the custom fields, not the current client layout. **Duration** displays the requested wait interval in milliseconds, not a measured elapsed duration.
 
 ## Creating a background task codeunit
 
@@ -84,42 +86,42 @@ You create a codeunit that does the computations that you want to run in the bac
 
 The background task codeunit is a standard codeunit, which you create like any other codeunit, except it has the following characteristics:
 
-- The OnRun() trigger is invoked without a record.
+- The `OnRun()` trigger runs without a record.
 - It can't display any UI.
-- It can only read from the database; not write to the database. If there's code that attempts to write to the database at runtime, an error occurs. The error informs the user that they don't have permission to do the operation on the table. For example, if the code tried to insert a record, an error similar to the following message would occur: `You don't have the following permissions on TableData 50125: Insert`.
-- Casting must be manually written in code by using Format() and Evaluate() methods.
+- It can read persistent data but can't change it. A write attempt fails with a read-only restriction or a denied write operation. For example, an insert can produce a message such as `You don't have the following permissions on TableData 50125: Insert`. Granting more write permissions doesn't make the child session writable.
+- Convert typed values to and from text by using `Format()` and `Evaluate()`.
 
-For general information about creating a codeunit, see [Codeunit Object](devenv-codeunit-object.md).
+Learn more about creating the object in [Codeunit object](devenv-codeunit-object.md).
 
 ### Getting the input parameters from the page background task
 
-When a page background task is enqueued, it can include a set of parameters that can be used in the computations that are done in the background task codeunit. The parameters are a collection of key and value pairs. The parameters are passed as a dictionary of text to the codeunit's OnRun trigger when the page background task session starts.
+An enqueued task can include input parameters for the worker codeunit. The parameters are key-value pairs in a `Dictionary of [Text, Text]`, available in the codeunit's `OnRun` trigger.
 
-To get the parameters, call the [GETBACKGROUNDPARAMETERS method](methods-auto/page/page-getbackgroundparameters-method.md):
+To get the parameters, call [GetBackgroundParameters](methods-auto/page/page-getbackgroundparameters-method.md):
 
 ```AL
-Parameters :=  Page.GetBackgroundParameters()
+Parameters := Page.GetBackgroundParameters();
 ```
-​
-Use the [EVALUATE method](methods-auto/system/system-evaluate-method.md) to convert the parameters to the required data type calculations.
 
-### Defining and setting the results​
+Use [Evaluate](methods-auto/system/system-evaluate-method.md) to convert parameter values to the types needed for your calculations.
 
-The results that are computed by the codeunit must be in the form of a dictionary of text. When the codeunit completes successfully, the results are passed to the parent session in a call to the `OnPageBackgroundCompleted` trigger, which will be explained later in this article.
+### Defining and setting the results
+
+The results must be a `Dictionary of [Text, Text]`. When the codeunit completes successfully, the parent session receives them in `OnPageBackgroundTaskCompleted`, as explained later in this article.
 
 The basic steps for defining the results are as follows:
 
 1. Define a variable of the data type `Dictionary of [Text, Text]` for holding the results.
 2. Use the [Add](methods-auto/dictionary/dictionary-add-method.md) to add key-value pairs for the results to the dictionary.
-3. Call the SETBACKGROUNDTASKRESULT method to set the results in the background task.
+3. Call `Page.SetBackgroundTaskResult` to set the task's results.
 
     ```AL
-    Page.SetBackgroundTaskResult(Result: Dictionary[Text, Text])​
+    Page.SetBackgroundTaskResult(Result);
     ```
-    
+
 ### Example
 
-In this example, the page background task codeunit is used to get the current system time. Then, after waiting a short period of time, it gets the system time again. The waiting period is defined by an input parameter (called `Wait`) that was passed to the background task from the parent session. 
+In this example, the page background task codeunit gets the current system time. Then, after waiting a short period of time, it gets the system time again. The waiting period is defined by an input parameter (called `Wait`) that you pass to the background task from the parent session.
 <!-- 
 ```
 codeunit 50100 PBTDataSumConcatRow​
@@ -175,11 +177,11 @@ codeunit 50100 PBTWaitCodeunit
 
 ## Enqueuing a background task on the page
 
-To create a page background task, you call the [ENQUEUEBACKGROUNDTASK method](methods-auto/page/page-enqueuebackgroundtask-method.md) from the page code to run the page background task codeunit. The basics steps are as follows:
+Call [EnqueueBackgroundTask](methods-auto/page/page-enqueuebackgroundtask-method.md) from the page to queue the worker codeunit:
 
 1. Define any input parameters for the background task.
 
-    The ENQUEUEBACKGROUNDTASK method can pass parameters to the background task that can be used as input to the task. Input parameters must have the data type  `Dictionary of [Text, Text]`. For example, the following code defines a `Dictionary of [Text, Text]` variable and adds a single key and value pair to dictionary on the variable.
+    Use a `Dictionary of [Text, Text]` for input parameters. The following code declares a dictionary and adds one key-value pair.
 
     ```AL
     var
@@ -191,49 +193,61 @@ To create a page background task, you call the [ENQUEUEBACKGROUNDTASK method](me
     end
     ```
 
-2. Define a global variable of the data type `Integer` that will be used to assign the background task an identification number.
+2. Define an `Integer` variable for the task ID. Keep it as a page global when callbacks need to identify the task, as in this example.
 
     You don't have to assign a value to this variable. The ID is assigned automatically when the background task is enqueued.
 
-3. Call the ENQUEUEBACKGROUNDTASK method.
+3. Call `CurrPage.EnqueueBackgroundTask`.
 
-    First, determine where in the code that you want to call the background task from. Typically, you call the ENQUEUEBACKGROUNDTASK method from a page trigger.
+    Choose a page trigger from which to enqueue the task.
 
     > [!IMPORTANT]
-    > It's important that the ID of the current record of the page remains static after the ENQUEUEBACKGROUNDTASK method call is made and while the background task is running; otherwise the task will be cancelled. For this reason, we recommend that you don't enqueue the background task from the `OnOpenPage` or `OnValidate` triggers. Instead, use the `OnAfterGetCurrRecord` trigger.
+    > For work tied to the current record, enqueue the task when that record is established, typically in `OnAfterGetCurrRecord`. Avoid relying on `OnOpenPage` or `OnValidate` when the record might subsequently be inserted, deleted, or replaced, because this condition can cancel the task.
 
     Once you've determined the location, add the following code to enqueue the background task:
-    
+
     ```AL
-    CurrPage.EnqueueBackgroundTask(TaskID, CodeunitId, Parameters, Timeout, ErrorLevel)
+    CurrPage.EnqueueBackgroundTask(TaskID, CodeunitId, Parameters, Timeout, ErrorLevel);
     ```
 
     |Parameter|Description|Required|
     |---------|-----------|--------|
-    |`TaskId`|The variable that is defined for the task ID. This variable must be a global variable.​|Yes|
+    | `TaskId` | An `Integer` variable passed by reference to receive the task ID. Use a page global if callbacks need to retain and compare the ID. | Yes |
     |`CodeunitId`|The ID of the background task codeunit. |Yes|
     |`Parameters`|The dictionary variable that is defined for the input parameters to the background task|No|
-    |`Timeout`|The number of milliseconds that the page background task can run before it's automatically canceled. You can set it to run for a maximum of 600,000 ms (10 minutes). When the task is canceled, the `OnPageBackgroundTaskError` trigger is called. <br /><br />By default, the task timeout is controlled by the **Page Background Task Default Timeout** and **Page Background Task Max Timeout** settings on the server instance. For more information, see [Timeout](methods-auto/page/page-enqueuebackgroundtask-method.md#timeout).<br /><br />**Note:** You can add code to re-enqueue a task when an error occurs. For more information, see [Re-enqueuing background tasks](#reenqueue). |No|
-    |`ErrorLevel`|The severity level for unhandled errors that occur in the background task. The severity level will determine how the errors are shown in the client UI. Values include: <ul><li>`PageBackgroundTaskErrorLevel::Ignore` specifies that errors are ignored and have no effect in the client.  </li><li>`PageBackgroundTaskErrorLevel::Warning` gives errors a severity level of warning. Warnings appear as a notification in the client.  </li><li>`PageBackgroundTaskErrorLevel::Error` gives errors a severity level of error.  Errors appear as a notification in the client. This value is the default.|No|
+    | `Timeout` | The timeout in milliseconds. If omitted, **Page Background Task Default Timeout** applies, with a default of 120,000 ms. A positive value above **Page Background Task Max Timeout** is reduced to that configured maximum, whose default is 600,000 ms. These values are configuration defaults, not universal hard limits. A timeout invokes `OnPageBackgroundTaskError`. Learn more about the parameter in [Timeout](methods-auto/page/page-enqueuebackgroundtask-method.md#timeout) and about retrying in [Re-enqueuing background tasks](#reenqueue).|No|
+    | `ErrorLevel` | The severity of an unhandled child-task error. `PageBackgroundTaskErrorLevel::Ignore` suppresses its default client indication. `PageBackgroundTaskErrorLevel::Warning` reports it with warning severity. `PageBackgroundTaskErrorLevel::Error` reports it with error severity and is the default. This setting doesn't prevent `OnPageBackgroundTaskError` from running.|No|
 
 ### <a name="reenqueue"></a>Re-enqueuing background tasks
 
 There are some scenarios where you want to enqueue a page background task again, after it's been initially enqueued. For example:
 
 - You want to refresh the data on the page, like a part in a FactBox.
-- You want to re-enqueue a task if it times out. When a page background task exceeds the specified timeout, the background task is canceled and an error with error code **ChildSessionTaskTimeout** occurs.
+- You want to re-enqueue a task if it times out. A timeout returns the error code `ChildSessionTaskTimeout`.
 
-To re-enqueue a page background task, call the ENQUEUEBACKGROUNDTASK method on either the `OnPageBackgroundTaskCompleted` or `OnPageBackgroundTaskError` triggers, depending on your scenario. For detailed examples, see the PageBackgroundTask.AutoRefresh project in the [BCTech GitHub repository](https://github.com/microsoft/BCTech/tree/master/samples/PageBackgroundTask.AutoRefresh).
+To re-enqueue a task, call `CurrPage.EnqueueBackgroundTask` from `OnPageBackgroundTaskCompleted` or `OnPageBackgroundTaskError`, depending on your scenario. Learn more about automatic refresh in the [PageBackgroundTask.AutoRefresh sample](https://github.com/microsoft/BCTech/tree/master/samples/PageBackgroundTask.AutoRefresh).
 
 > [!NOTE]
 > Use this pattern cautiously to avoid endless looping and applying excessive load on the server. Also, consider the **Child Sessions Max Queue Length** limit of the server instance. If this limit is exceeded, enqueuing will fail.
 
 ### Design considerations and limitations
 
-- The enqueued page background task stores the record ID of the current page. If the current record ID on the page changes, or the page is closed, the task is canceled. 
-- On list pages, it's recommended not to enqueue a page background task from `OnAfterGetRecord` trigger, unless you're aware of the consequences. If you enqueue a page background task from the `OnAfterGetRecord`, the task will be immediately canceled after the first row is retrieved. The reason is that the `OnAfterGetRecord` trigger is called on every row. Because the record changes for each row, the page background task is canceled when the trigger runs after the first row.
-- ​By default, only five page background tasks can run simultaneously for a parent session. If there are more than five, they're queued and run when a slot becomes available as other tasks finish.​ If you're using version 15.2 or later, you can increase or decrease this value by changing the **Child Sessions Max Concurrency** setting of the server instance. You can also change the **Child Sessions Max Queue Length** setting to specify the maximum number of child sessions that can be queued per parent session of a page background task. If this value is exceeded, an error occurs. For more information, see [Configuring Business Central Server - Asynchronous Processing](../administration/server-instance-settings.md#run-background-sessions-and-page-tasks).
-  the Page.Rec is different.
+- A task tracks the calling page's current record. Closing the page, deleting or inserting its record, or navigating to another record can cancel the task. A rename doesn't automatically cancel it. This rule isn't a promise that every field edit causes cancellation.
+- Avoid enqueuing a task for each row in `OnAfterGetRecord`. List pages retrieve multiple records, and a task tied to a record can be canceled when the current record changes. Use `OnAfterGetCurrRecord` for work associated with the selected record rather than expecting a result for each fetched row.
+- By default, five child tasks can run simultaneously per parent session. Additional tasks wait for a slot, up to the limit on registered unfinished tasks. In version 15.2 and later, server settings let you configure these limits. Learn more about the settings in [Configuring Business Central Server - asynchronous processing](../administration/server-instance-settings.md#run-background-sessions-and-page-tasks).
+
+The four relevant server settings are:
+
+| Setting | Default | Purpose |
+|---------|---------|---------|
+| **Child Sessions Max Concurrency** | 5 | Limits simultaneous child tasks per parent session. |
+| **Child Sessions Max Queue Length** | 100 | Limits registered unfinished child tasks, including running tasks. Enqueueing fails when this limit is reached. |
+| **Page Background Task Default Timeout** | 2 minutes | Applies when the timeout parameter is omitted. |
+| **Page Background Task Max Timeout** | 10 minutes | Caps positive timeout values. |
+
+These settings are separate from scheduled-task concurrency. Changing `TaskSchedulerMaximumConcurrentRunningTasks` doesn't change page background task concurrency. Configuration access and service-enforced limits depend on your deployment. Prefer omitting the timeout to use the configured default; don't pass `0` to mean "use the default."
+
+Learn more about limits in Business Central online in [Asynchronous processing limits](../administration/operational-limits-online.md#Task).
 
 
 <!--
@@ -242,6 +256,8 @@ To re-enqueue a page background task, call the ENQUEUEBACKGROUNDTASK method on e
 ### Example
 
 The following example extends **Customer Card** page of the base application to include three fields for displaying times that are calculated in a page background task.
+
+Add the completion and error triggers shown in the following sections to this same page extension. The example waits for 1,000 ms and allows a 10,000-ms timeout to leave time for startup and result processing. This sample timeout isn't a scheduling guarantee and is subject to the configured maximum.
 
 ```AL
 pageextension 50100 CustomerCardExt extends "Customer Card"
@@ -255,6 +271,7 @@ pageextension 50100 CustomerCardExt extends "Customer Card"
             {
                 ApplicationArea = All;
                 Caption = 'Start Time';
+                ToolTip = 'Specifies the time when the background task started waiting.';
                 Editable = false;
             }
 
@@ -262,6 +279,7 @@ pageextension 50100 CustomerCardExt extends "Customer Card"
             {
                 ApplicationArea = All;
                 Caption = 'Duration';
+                ToolTip = 'Specifies the requested waiting time, in milliseconds.';
                 Editable = false;
             }
 
@@ -269,6 +287,7 @@ pageextension 50100 CustomerCardExt extends "Customer Card"
             {
                 ApplicationArea = All;
                 Caption = 'End Time';
+                ToolTip = 'Specifies the time when the background task finished waiting.';
                 Editable = false;
             }
         }
@@ -277,8 +296,8 @@ pageextension 50100 CustomerCardExt extends "Customer Card"
     var
         // Global variable used for the TaskID
         WaitTaskId: Integer;
-        
-        // Variables for the three fields on the page 
+
+        // Variables for the three fields on the page
         starttime: Text;
         durationtime: Text;
         endtime: Text;
@@ -290,7 +309,7 @@ pageextension 50100 CustomerCardExt extends "Customer Card"
     begin
          TaskParameters.Add('Wait', '1000');
 
-        CurrPage.EnqueueBackgroundTask(WaitTaskId, Codeunit::PBTWaitCodeunit, TaskParameters, 1000, PageBackgroundTaskErrorLevel::Warning);
+        CurrPage.EnqueueBackgroundTask(WaitTaskId, Codeunit::PBTWaitCodeunit, TaskParameters, 10000, PageBackgroundTaskErrorLevel::Warning);
     end;
 }
 
@@ -314,29 +333,29 @@ end;
 -->
 ## Coding the background task completion trigger to handle the results
 
-When a page background task completes successfully, the `OnPageBackgroundTaskComplete` trigger of the page in the parent session is called, and the results of the task are passed to the trigger. The results are passed as a dictionary of text. You add code to the trigger to handle the results. This operation typically includes updating the record in the page UI with the calculated values and caching the results in the database. The `OnPageBackgroundTaskComplete` trigger has the following signature:
+When a page background task completes successfully, `OnPageBackgroundTaskCompleted` runs in the parent session with the result dictionary. Add code to update page controls or cache results in the database. The parent callback can write data if the user has permission, even though the child task is read-only. The trigger has the following signature:
 
 ```AL
-trigger OnPageBackgroundTaskCompleted(TaskId: Integer; Results: Dictionary of [Text, Text])  
-``` 
+trigger OnPageBackgroundTaskCompleted(TaskId: Integer; Results: Dictionary of [Text, Text])
+```
 
 |Parameter|Description|
 |---------|-----------|
 |`TaskId`|The ID that is assigned to the background task.|
 |`Results`|The results of the background task|
 
-### Design considerations and limitations 
+### Design considerations and limitations
 
-- Use the value of `TaskID` parameter assigned by the ENQUEUEBACKGROUNDTASK method call to identify a specific task.
-- The client user must have the appropriate write permission to cache results in the database​.
-- Calling the UPDATE method has no effect in the trigger.​
-- Except for notifications, the trigger can't render UI in the client. ​
-​
+- Use the task ID assigned by `EnqueueBackgroundTask` to identify a specific task.
+- The client user must have the appropriate write permission to cache results in the database.
+- Don't call `CurrPage.Update` to apply callback results. Its normal update effect is cleared; the client applies changed control values after the callback.
+- Apart from notifications and control updates, the callback can't display UI.
+
 ### Example
 
 The following example modifies the `OnPageBackgroundTaskCompleted` trigger to update the page with the started and finished times that were calculated in the page background task, and displays a notification that the times have been updated.
 
-```AL 
+```AL
     trigger OnPageBackgroundTaskCompleted(TaskId: Integer; Results: Dictionary of [Text, Text])
     var
         started: Text;
@@ -375,15 +394,15 @@ end;
 Within the page background task flow, errors can occur in three different locations:
 
 - The page background task codeunit.
-   
+
     > [!NOTE]
-    > A background task timeout will also result in an error.
+    > A background task timeout also results in an error.
 - The `OnPageBackgroundTaskError` trigger of the page.
 - The `OnPageBackgroundTaskCompleted` trigger of the page.
 
-With errors that occur in the page background codeunit, you can control how the errors affect the client UI and the resultant data. For example, some errors are more severe than others. Users should be notified when an error occurs in some cases. Other times, the error can be ignored. 
+When errors occur in the page background codeunit, you can control how the errors affect the client UI and the resultant data. For example, some errors are more severe than others. In some cases, you should notify users when an error occurs. In other cases, you can ignore the error.
 
-Errors that occur while executing the `OnPageBackgroundTaskError` or `OnPageBackgroundTaskCompleted` always display in the client with the severity level of error (`PageBackgroundTaskErrorLevel:Error`).
+Errors in `OnPageBackgroundTaskError` or `OnPageBackgroundTaskCompleted` are reported in the client with error severity, regardless of the child task's `ErrorLevel`.
 
 ### Handling errors that occur in the background task
 
@@ -392,7 +411,7 @@ When an error occurs in the page background task codeunit, the `OnPageBackground
 The `OnPageBackgroundTaskError` trigger has the following signature:
 
 ```AL
-trigger OnPageBackgroundTaskError(TaskId: Integer; ErrorCode: Text; ErrorText: Text; ErrorCallStack: Text; var IsHandled: Boolean)​
+trigger OnPageBackgroundTaskError(TaskId: Integer; ErrorCode: Text; ErrorText: Text; ErrorCallStack: Text; var IsHandled: Boolean)
 ```
 
 The following table describes the parameters of the trigger:
@@ -405,15 +424,17 @@ The following table describes the parameters of the trigger:
 |`ErrorCallStack`|Specifies the error's call stack on the [!INCLUDE[server](includes/server.md)] instance.|
 |`IsHandled`|Specifies whether the error is handled. The default is `false`. |
 
-####  Using the `OnPageBackgroundTaskError` trigger as-is
+#### Using the error trigger as-is
 
 <!--
 If you don't add any code to the `OnPageBackgroundTaskError`, then all errors that occurs in the page background task will appear in the client UI with the severity level that was specified for the background task when it was enqueued by the ENQUEUEBACKGROUNDTASK method.
 -->
-If you want all errors that occur in the background task to be handled according to the severity level that was specified for the background task when it was enqueued, then don't add any code to the `OnPageBackgroundTaskError` trigger. In this case, the `ErrorLevel` parameter of the `ENQUEUEBACKGROUNDTASK` method call determines how the error is handled in the client.
+To use the configured severity for all task errors, leave `OnPageBackgroundTaskError` empty or omit it. The `ErrorLevel` parameter that you pass to `EnqueueBackgroundTask` controls default handling in the client.
 
-- If the `ErrorLevel` is `PageBackgroundTaskErrorLevel:Ignore`, then error doesn't affect the client, and there's no indication on the page that the error occurred.
-- If the `ErrorLevel` is `PageBackgroundTaskErrorLevel:Warning` or `PageBackgroundTaskErrorLevel:Error`, the error message displays as a notification on the page. There's currently no distinction in the notification as to whether the error is a warning or error.  
+- If `ErrorLevel` is `PageBackgroundTaskErrorLevel::Ignore`, the unhandled error has no default client indication.
+- If `ErrorLevel` is `PageBackgroundTaskErrorLevel::Warning` or `PageBackgroundTaskErrorLevel::Error`, the failure is reported in the client with the configured severity.
+
+In the current web client, these two severity levels use the same default notification presentation. They remain distinct runtime error levels.
 
 For this implementation, you can either add the empty `OnPageBackgroundTaskError` trigger or omit the trigger entirely.
 <!--
@@ -426,10 +447,10 @@ For this implementation, you can either add the empty `OnPageBackgroundTaskError
 -->
 #### Customizing the OnPageBackgroundTaskError trigger
 
-When `OnPageBackgroundTaskError` is called, it includes information about the error, such as the error code, error text, and call stack. You can add code to the trigger that handles errors based on this information. You do this by using the `ÌsHandled` boolean variable in your code:
+When `OnPageBackgroundTaskError` runs, it receives the error code, text, and call stack. Use this information and the `IsHandled` Boolean parameter to handle selected failures:
 
-- If `IsHandled` is set to `true`, the error thrown in the background task is ignored and handled by code that you add in the trigger. Here, you can add code to update the UI and associated record, similar to what can be done by `OnPageBackgroundTaskCompleted` trigger.  
-- If `IsHandled` is set to `false`, which is the default, the error in the background task is displayed in the client with the severity level that was specified by `ErrorLevel` parameter when the background task when was enqueued.​
+- If `IsHandled` is `true`, your code replaces default error handling. You can update controls and the associated record within the callback restrictions. Handling an error doesn't invoke the success callback or restore discarded task results.
+- If `IsHandled` remains `false`, its default, the client uses the `ErrorLevel` specified when the task was enqueued.
 
 ### Example
 
@@ -460,23 +481,30 @@ trigger OnPageBackgroundTaskError(TaskId: Integer; ErrorCode: Text; ErrorText: T
 var
     PBTErrorNotification: Notification;
 begin
+    if TaskId <> WaitTaskId then
+        exit;
+
     if (ErrorCode = 'ChildSessionTaskTimeout') then begin
-        IsHandled := true;
-    PBTErrorNotification.Message('Something went wrong. The start and finish times haven''t been updated.');
-    PBTErrorNotification.Send();
-    end
-    
-    else if (ErrorText = 'Child Session task was terminated because of a timeout.') then begin
-        IsHandled := true;
         PBTErrorNotification.Message('It took too long to get results. Try again.');
-        PBTErrorNotification.Send();
     end
+    else if (ErrorText = 'Could not parse parameter WaitParam') then begin
+        PBTErrorNotification.Message('Something went wrong. The start and finish times haven''t been updated.');
+    end
+    else
+        exit;
+
+    IsHandled := true;
+    PBTErrorNotification.Send();
 end;
 ```
- 
+
+The task ID check leaves errors from unrelated tasks untouched. This demonstration matches the worker's exact parse-error text; that comparison is sensitive to localization. Use a stable application error identifier when your error design provides one. The timeout case uses `ChildSessionTaskTimeout`, not a localized timeout message. Unknown errors remain subject to `ErrorLevel`.
+
 ## Testing page background tasks
 
-The TestPage data type includes the RUNBACKGROUNDTASK method that allows you to run unit tests for page background task codeunit. The following code is an example of a text codeunit that uses the RUNBACKGROUNDTASK method to test the page background task codeunit used in this article:
+The `TestPage` data type includes `RunPageBackgroundTask`, which runs the worker in a child session and waits for completion. The following test codeunit is a smoke-test example that displays the returned dictionary. It isn't an assertion-based test suite.
+
+By default, this helper doesn't invoke completion or error triggers. Set `RunCompletionTriggers` to `true` to test their handling. The helper doesn't reproduce production scheduling, timeouts, or page-close and navigation cancellation.
 
 ```AL
 codeunit 50122 MyPBTCodeunit
@@ -491,7 +519,7 @@ codeunit 50122 MyPBTCodeunit
 
         // Runs the background task codeunit
         Results := CustomerCard.RunPageBackgroundTask(50100, TaskParameters);
-        
+
         // Returns the results in the client
         Message('Start time: ' + '%1' + ', Duration :' + '%2' + ', Finished time: ' + '%3', Results.Get('started'), Results.Get('waited'), Results.Get('finished'));
     end;
@@ -506,30 +534,34 @@ codeunit 50122 MyPBTCodeunit
 
 ## Debugging page background tasks
 
-Like with other code in the application, you debug page background tasks by using the integrated debugger (see [Debugging](devenv-debugging.md)). However, there are a couple limitations to be aware of:
+Use the interactive debugger for page background tasks. Learn more about configuring a debugging session in [Debugging](devenv-debugging.md). The following limitations apply within one debugger connection, not across all developers' sessions:
 
 - Only one session can be debugged at a time.
-- If a breakpoint in a child session is hit, the child session will become the debugged session.​
-- Other sessions will continue to run normally.​
+- If you hit a breakpoint in a child session, the child session becomes the debugged session.
+- Other sessions continue to run normally.
 - In other sessions, the breakpoints and error sessions will be ignored until the child session is completed.
+
+Snapshot debugging doesn't capture page background tasks in the current implementation.
 
 ## Monitoring page background tasks
 
-To monitor page background tasks, you can use the **# Active child session** performance counter and the event log.
+If you have access to server monitoring, use the **# Active Child sessions** performance counter and the event log.  
 
-The **# Active child session** performance counter monitors the number of active child sessions (page background tasks) on the [!INCLUDE[server](../developer/includes/server.md)] instance.
+The **# Active Child sessions** performance counter monitors active child sessions on the [!INCLUDE[server](../developer/includes/server.md)] instance.
 
-In the event log, events that occur in the child session are recorded in the **Server > Admin** channel log and tagged with **Session type: ChildSession**. Events that occur in the parent session, such as in the `OnPageBackgroundTaskError` or `OnPageBackgroundTaskCompleted` triggers, are tagged with **Session type: Background**.
+In server event-log entries, **Session type** identifies the child as `ChildSession`. Errors and warnings can appear in the server's **Admin** channel; other diagnostics use their configured channels. Entries from `OnPageBackgroundTaskError` or `OnPageBackgroundTaskCompleted` use the parent session's connection type, such as `WebClient`, not a fixed `Background` label.
 
 ## <a name="partpages"></a>Designing part pages for page background tasks
 
-Parts are a special category of page designed to be embedded within another page. Part type pages include ListPart, CardPart, and HeadlinePart. Like other page types, you can design a part page to use one or more page background tasks. However, unlike other page types, a part page won't display any data until all page background tasks have completed. This condition applies to synchronous data that's not reliant on the background tasks. In the user-interface, dashes (-) appear for field values while the page background tasks run. To work around this behavior, separate the synchronous data into a separate page part.
+Parts are pages embedded within other pages. Part types include `ListPart`, `CardPart`, and `HeadlinePart`; a `HeadlinePart` is hosted on a `RoleCenter`. A part can use one or more page background tasks.
+
+In contexts that mask pending data, such as cues and FactBoxes, values can appear as dashes while the part's initial tasks are pending. This masking can hide synchronous values in the same part. Refresh presentation can differ, and tasks re-enqueued by completion or error callbacks don't add the initial pending-data state. To show independent synchronous values immediately, place them in a separate part.
 
 
 ## Related information
-[Async processing overview](devenv-async-overview.md)   
-[Performance Articles for Developers](../performance/performance-developer.md)   
-[Configuring Business Central Server - Asynchronous Processing](../administration/server-instance-settings.md#run-background-sessions-and-page-tasks)  
-[Business Central Performance Counters](../administration/performance-counters.md)  
-[Monitoring Business Central Server Events](../administration/monitor-server-events.md)  
-[Page Parts Overview](devenv-designing-parts.md)  
+[Async processing overview](devenv-async-overview.md)  
+[Performance articles for developers](../performance/performance-developer.md)  
+[Configuring Business Central Server - asynchronous processing](../administration/server-instance-settings.md#run-background-sessions-and-page-tasks)  
+[Business Central performance counters](../administration/performance-counters.md)  
+[Monitoring Business Central Server events](../administration/monitor-server-events.md)  
+[Page parts overview](devenv-designing-parts.md)  

@@ -1,30 +1,35 @@
 ---
-title: MethodType Property (Upgrade Codeunits)
-description: Sets the type of method in an upgrade codeunit.
-ms.date: 04/01/2021
+title: MethodType Property for Legacy Upgrade Codeunits
+description: Understand the five legacy upgrade function types, their historical C/AL scope, and which guidance to use for upgrading AL extensions.
+ms.date: 12/07/2026
 ms.topic: upgrade-and-migration-article
 ms.reviewer: solsen
 ms.author: solsen
 author: SusanneWindfeldPedersen
+ai-usage: ai-assisted
 ---
 
-# MethodType property (Upgrade Codeunits)
-Sets the type of method in an upgrade codeunit.  
+# MethodType property (upgrade codeunits)
 
-## Applies to  
+This article describes legacy upgrade function types. These classifications were documented as the `FunctionType` property for C/AL upgrade codeunits. They aren't a `MethodType` property that you can set on AL procedures in Extensions 2.0.
 
-AL methods on upgrade codeunits. An upgrade codeunit is codeunit that has the [SubType Property \(Codeunit\)](properties/devenv-subtype-codeunit-property.md) set to **Upgrade**.  
+## Applicability and current AL guidance
 
-## Property value  
+An upgrade codeunit has its [SubType property](properties/devenv-subtype-codeunit-property.md) set to `Upgrade`. AL extensions use this subtype with upgrade triggers, rather than the legacy function types. Learn more about the supported AL upgrade process in [Upgrading extensions](devenv-upgrading-extensions.md).
 
-|Value|Description|  
-|-----------|-----------------|  
-|**Normal**|Acts as normal method.|  
-|**UpgradePerCompany**|Provides instructions for upgrading data in a business data table.<br /><br /> When you perform a data upgrade, these methods are run for all companies in the database, where each method is executed within its own system session on [!INCLUDE[d365fin_server_md](includes/d365fin_server_md.md)] that connects to the specific company. You typically use this type of method when the data in the table that you upgrading is company-specific, as specified by the table's [DataPerCompany Property](properties/devenv-datapercompany-property.md).|  
-|**UpgradePerDatabase**|Provides instructions for upgrading data in a business data table.<br /><br /> These methods are executed once during an upgrade process, in a single system session on [!INCLUDE[d365fin_server_md](includes/d365fin_server_md.md)] that does not open any company. You typically use an **UpgradePerDatabase** method when the data in the table that you are upgrading is not company-specific. This can prevent locking issues when upgrade methods are run in parallel mode.|  
-|**TableSyncSetup**|Provides instructions about how to synchronize the table schemas in the business database with the table definitions.|  
-|**CheckPrecondition**|Provides logic that checks conditions that must be met in order for the data upgrade process to continue and start running the **Upgrade** methods.|  
+## Legacy property values
+
+| Value | Historical meaning |
+|-------|--------------------|
+| `Normal` | Acts as an ordinary function. It isn't automatically run as an upgrade phase. |
+| `UpgradePerCompany` | Upgrades data for each company included in the data upgrade, with that company open. Use this scope for company-specific table data, as specified by the table's [DataPerCompany property](properties/devenv-datapercompany-property.md). |
+| `UpgradePerDatabase` | Runs once during the data upgrade without opening a company. Use this scope for table data that isn't company-specific. |
+| `TableSyncSetup` | Provides instructions for synchronizing the table schemas in the business database with the table definitions. This is a legacy classification, not an AL upgrade trigger. |
+| `CheckPrecondition` | Checks conditions that must be met before the data upgrade proceeds to the upgrade functions. |
+
+In the legacy workflow, functions ran in system sessions on [!INCLUDE[d365fin_server_md](includes/d365fin_server_md.md)]. Historical parallel execution could use separate sessions for upgrade activities. Serial execution could reuse a session. Running upgrade work for shared data once per database, rather than once per company, could reduce contention in parallel upgrades. These session and parallel execution details aren't guarantees for current AL extension upgrades.
 
 ## Related information
 
-[SubType property \(Codeunit\)](properties/devenv-subtype-codeunit-property.md)
+[SubType property (codeunit)](properties/devenv-subtype-codeunit-property.md)  
+[Upgrading extensions](devenv-upgrading-extensions.md)  

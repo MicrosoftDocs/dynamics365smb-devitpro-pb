@@ -64,8 +64,8 @@ For an explanation about the different types, see [Event Types](devenv-event-typ
 
 This example creates the codeunit **50101 MySubscribers** to subscribe to an event that has been published by the event publisher method called `OnAddressLineChanged` in the codeunit **50100 MyPublishers**. The event is raised by a change to the **Address** field on page **21 Customer Card**. This example assumes:
 
-- The codeunit **50100 MyPublishers** with the event publisher method `OnAddressLineChanged` already exists. For an example, see [Publishing event example](devenv-publishing-events.md#example).
-- The code for raising the `OnAddressLineChanged` event has been added to the **Customer Card** page. For an example, see [Raising event example](devenv-raising-events.md#example).
+- The codeunit **50100 MyPublishers** with the event publisher method `OnAddressLineChanged` already exists. For an example, see [Publishing event example](devenv-publishing-events.md#example-of-an-integration-event-publisher).
+- The code for raising the `OnAddressLineChanged` event is added to the **Customer Card** page. For an example, see [Raising event example](devenv-raising-events.md#example-raise-an-event-from-a-page).
 
 The following code creates a codeunit called **50101 MySubscribers** that includes an event subscriber method, called `CheckAddressLineOnAddressLineChanged`. The method includes code for handling the published event.
 
