@@ -48,8 +48,10 @@ Choose the detailed guidance for your source. Supported versions and the data th
 | --- | --- |
 | A new company or selected data from another application. | Learn more about initial data transfer in [Import business data from other finance systems](/dynamics365/business-central/across-import-data-configuration-packages). |
 | Business Central on-premises. | Learn more about preparation, replication, validation, and completion in [Migrate Business Central on-premises to online](../administration/migrate-business-central-on-premises.md). |
-| Dynamics NAV, Dynamics GP, Dynamics SL, or another SQL source. | Learn more about supported versions and migration prerequisites in [Business Central online data migration overview](../administration/migrate-data.md). |
-| QuickBooks. | Learn more about the available options in [Change from a QuickBooks app to Business Central](/dynamics365/business-central/across-quickbooks-to-business-edition). |
+| One of the following Microsoft Dynamics apps:<br><br>Dynamics NAV<br>Dynamics GP<br>Dynamics SL<br>Dynamics C5 | Learn more about supported versions and migration prerequisites in:<br><br>- [Migrate Dynamics NAV to Business Central online](migrate-nav.md)<br>- [Migrate Dynamics GP to Business Central online](migrate-gp-overview.md)<br>- [Migrate Dynamics SL to Business Central online](migrate-sl-overview.md)<br>- [Migrate Dynamics C5 to Business Central online](/dynamics365/business-central/ui-extensions-c5-data-migration)|
+| A system that stores data in SQL Server | Learn more about migration from any SQL-based source to a Business Central environment in [Custom migration from any SQL source](cloud-migration-custom-migration.md). |
+| QuickBooks online or on-premises. | Learn more about the available options in [Change from a QuickBooks app to Business Central](/dynamics365/business-central/across-quickbooks-to-business-edition). |
+| Shopify, where you synchronize data between your Shopify front-end and Business Central, which you use to manage your books and supply chain. | Learn more about the benefits of synchronizing data in [Shopify Connector overview](/dynamics365/business-central/shopify/shopify-connector-overview). |
 
 For a migration, include source versions, customizations, apps, integrations, and data quality in your assessment. Plan trial migrations and reconciliation before cutover. Use the source-specific guidance to determine whether you need an upgrade or a different migration approach.
 

@@ -52,6 +52,7 @@ Choose the guidance for your source application and the data you need to transfe
 | Move an existing Business Central on-premises solution to online. | [Migrate Business Central on-premises to online](../administration/migrate-business-central-on-premises.md) |
 | Import business data with configuration packages. | [Import business data from other finance systems](/dynamics365/business-central/across-import-data-configuration-packages) |
 | Explore migration options from QuickBooks. | [Change from a QuickBooks app to Business Central](/dynamics365/business-central/across-quickbooks-to-business-edition) |
+| Import business data from Dynamics C5 | - [Migrate Dynamics C5 data to Business Central online](/dynamics365/business-central/ui-extensions-c5-data-migration) |
 
 ## Test and prepare for go-live
 

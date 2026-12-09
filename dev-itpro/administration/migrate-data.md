@@ -6,7 +6,7 @@ ms.topic: overview
 ms.reviewer: solsen
 ms.search.keywords: cloud, edge
 ms.search.form: 2502, 4003
-ms.date: 11/17/2026
+ms.date: 12/09/2026
 ms.author: jswymer
 ms.custom: bap-template
 ai-usage: ai-assisted
@@ -39,6 +39,7 @@ Use these paths for a full migration of supported business data to Business Cent
 - [Dynamics GP migration to Business Central online](migrate-gp-overview.md)
 - [Dynamics SL migration to Business Central online](migrate-sl-overview.md)
 - [Migrate Dynamics NAV to Business Central online](migrate-nav.md)
+- [Migrate Dynamics C5 data to Business Central online](/dynamics365/business-central/ui-extensions-c5-data-migration)
 
 ### Reimplementation from Business Central 14
 
