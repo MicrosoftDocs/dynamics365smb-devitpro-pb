@@ -1,71 +1,106 @@
 ---
-title: "Query Overview"
-description: "Description of the query object."
-ms.date: 04/01/2021
+title: "Query Objects in Business Central"
+description: Choose normal or API query objects in Business Central. Learn how to filter results, read rows in AL, publish endpoints, and export data.
+ms.date: 12/07/2026
 ms.topic: overview
 author: jswymer
+ai-usage: ai-assisted
 ---
 
 # Queries in Business Central
 
-Queries enable you to retrieve records from one or more tables or data sources and then combine the data into rows and columns in a single dataset. Queries can also perform calculations on data, such as finding the sum or average of all values in a column of the dataset.
+Queries retrieve data from one or more tables in [!INCLUDE[d365fin_long_md](includes/d365fin_long_md.md)] and combine it into rows and columns in a single dataset. The tables must use the same supported data source. Queries can also calculate sums and averages, optionally grouped by other columns.
 
-## Query Types
+## Choose a query type
 
 There are two types of query objects: normal and API.
 
-- A normal query retrieves records from business data tables in the [!INCLUDE[d365fin_long_md](includes/d365fin_long_md.md)] database, and can be used to display data in the user interface. This type of query is created by a query object. For more information, see [Query Object](devenv-query-object.md). 
-- An API query is used to generate web service endpoints and this type of page cannot be displayed in the user interface. A query of the API type can be used to join data from different data sources. The data can only be viewed. For information about creating a query of the type API, see [API Query Type](devenv-api-querytype.md).
+- A normal query retrieves business data and can display it in the client. Learn more about defining normal queries in [Query object](devenv-query-object.md).
+- An API query generates read-only web service endpoints. API queries aren't supported for displaying data in the Business Central user interface. They can join tables that use the same supported data source. Learn more about defining API queries in [API query type](devenv-api-querytype.md).
 
 ### Query usage scenarios
-  
-The following examples show how you can use queries in your [!INCLUDE[prod_short](includes/prod_short.md)] application.  
 
-- Allowing users to analyze data from a query using the *data analysis* mode. For more information, see [Analyze query data using analysis mode](/dynamics365/business-central/analysis-mode?toc=/dynamics365/business-central/dev-itpro/toc.json).
+The following examples show how you can use queries in your [!INCLUDE[prod_short](includes/prod_short.md)] application.
 
-- Exposing data as an OData web service. You can register and publish a query as a web service in the same way that you can register and publish pages or codeunits as web services. You use the **Web Services** page to register and publish pages, codeunits, or queries. After you expose a query as a web service, you can import it into other applications.
+- Let users analyze a normal query's data in *data analysis* mode. Learn more about analysis mode in [Analyze query data using analysis mode](/dynamics365/business-central/analysis-mode?toc=/dynamics365/business-central/dev-itpro/toc.json).
 
-- Using the query as a data source for a page. To do this, you have to copy the query resulting dataset into a temporary table and set it as the source table for the page. 
+- Expose a normal query as a read-only OData V4 web service on the **Web Services** page. You can also register pages and codeunits there, but supported protocols and operations differ. Queries don't support SOAP. Codeunits expose operations rather than query-like OData entity sets. Other applications can consume the query data through its endpoint.
 
-- Using the query as a data source for a report. To do this, create a global variable that points to the query. Then use the variable in the report dataset. For more information see, [Defining a Report Dataset](devenv-report-dataset.md).
+- Use query results as the data source for a custom page. Copy the results into a temporary table and use that table as the page's source.
 
-- Performing calculations on data such as computing sums and averages. For more information, see [Query Totals and Grouping](devenv-query-totals-grouping.md).
+- Retrieve data for a report. Declare a query variable and read its rows in report code. The variable can be global, but it doesn't have to be. Expose the values through report columns, for example by populating a temporary table used by a report data item. Learn more about report datasets in [Defining a report dataset](devenv-report-dataset.md).
 
-- Replacing nested loops that use record variables to retrieve or to detect duplicate records. For more information, see [Using Queries Instead of Record Variables](devenv-query-using-instead-record-variables.md).
+- Calculate sums and averages. Learn more about calculations and grouping in [Query totals and grouping](devenv-query-totals-grouping.md).
 
-- Creating charts that are based on a query instead of a table.  
+- Replace nested record loops to retrieve data or detect duplicate records through grouping. Learn more about replacing loops in [Using queries instead of record variables](devenv-query-using-instead-record-variables.md).
 
-- Saving the data from a query as an .xml or .csv file. For example, you can use the [Query.SaveAsXml method](methods-auto/query/query-saveasxml-integer-string-method.md) to create an .xml file that contains the resulting dataset of a query. You can use the .xml file to integrate with external applications.  
+- Read query results to populate a chart's data.
 
-## Query Data Type
-The query resulting dataset cannot be used directly by other objects such as pages and reports. Instead, you must create a [Query Data Type](methods-auto/query/query-data-type.md) instance and apply methods for handling the data from the query object. You must first call the [Query.Open Method](methods-auto/query/queryinstance-open-method.md) to be able to perform actions such as reading the dataset or setting filters and you must use the [Query.Close Method](methods-auto/query/queryinstance-close-method.md) when you are finished. You can write this code in a codeunit, for example. The following example illustrates how to do this. 
+- Export query data as XML or CSV to integrate with external applications. Use an `OutStream` overload for stream-based export, including Business Central online. Learn more about stream exports in [Query.SaveAsXml](methods-auto/query/queryinstance-saveasxml-outstream-method.md) and [Query.SaveAsCsv](methods-auto/query/queryinstance-saveascsv-outstream-integer-string-method.md). Filename overloads, such as the [Query.SaveAsXml filename overload](methods-auto/query/query-saveasxml-integer-string-method.md), write files on the server and are available only on-premises.
 
-```AL
+## Read query results in AL
+
+For a custom page or report, read query rows through a [Query data type](methods-auto/query/query-data-type.md) variable. A query isn't a page's `SourceTable` or a report's data item table. You can also open normal queries directly in the client.
+
+Set filters with `SetFilter` or `SetRange` before calling [Query.Open](methods-auto/query/queryinstance-open-method.md). Then call `Read` to process the rows. If you change filters after opening the query, call `Open` again before reading. Call [Query.Close](methods-auto/query/queryinstance-close-method.md) when you finish reading to explicitly close the dataset.
+
+First, create this normal query in your extension. It joins customers with matching sales lines and provides the `Name` and `Quantity` columns used by the following fragment.
+
+```al
+query 50101 "Customer SalesQuantity"
+{
+    QueryType = Normal;
+
+    elements
+    {
+        dataitem(Customer; Customer)
+        {
+            column(Name; Name)
+            {
+            }
+            dataitem(SalesLine; "Sales Line")
+            {
+                DataItemLink = "Sell-to Customer No." = Customer."No.";
+                SqlJoinType = InnerJoin;
+
+                column(Quantity; Quantity)
+                {
+                }
+            }
+        }
+    }
+}
+```
+
+Place the following fragment in a codeunit procedure or trigger. It filters quantities before opening the query, displays each returned row, and closes the dataset.
+
+```al
 var
     MyQuery: Query "Customer SalesQuantity";
     Text000: Label 'Customer name = %1, Quantity = %2';
 begin
-    // Sets a filter to display only sales quantities greater than 20.  
-    MyQuery.SETFILTER(Quantity, '>20');   
-    // Runs the query.  
-    MyQuery.Open;  
-    // Reads each row in the dataset and displays a message with column values.  
-    // Stops reading when there are no more rows remaining in the dataset (READ is FALSE).  
-    while MyQuery.Read do  
-    begin  
-      Message(Text000, MyQuery.Name, MyQuery.Quantity);  
-    end;  
-    MyQuery.Close;  
+    // Sets a filter to display only sales quantities greater than 20.
+    MyQuery.SETFILTER(Quantity, '>20');
+    // Runs the query.
+    MyQuery.Open;
+    // Reads each row in the dataset and displays a message with column values.
+    // Stops reading when there are no more rows remaining in the dataset (READ is FALSE).
+    while MyQuery.Read do
+    begin
+      Message(Text000, MyQuery.Name, MyQuery.Quantity);
+    end;
+    MyQuery.Close;
 end;
 ```
 
 ## Related information
-[Query Object](devenv-query-object.md)  
-[Linking and Joining Data Items](devenv-query-links-joins.md)  
-[Aggregating Data in Query Objects](devenv-query-totals-grouping.md)  
-[Query Properties](properties/devenv-query-properties.md)  
+
+[Query object](devenv-query-object.md)  
+[Linking and joining data items](devenv-query-links-joins.md)  
+[Aggregating data in query objects](devenv-query-totals-grouping.md)  
+[Query properties](properties/devenv-query-properties.md)  
 [Analyze query data using analysis mode](/dynamics365/business-central/analysis-mode?toc=/dynamics365/business-central/dev-itpro/toc.json)  
-[Using Queries Instead of Record Variables](devenv-query-using-instead-record-variables.md)  
-[Developing Extensions](devenv-dev-overview.md)  
-[AL Development Environment](devenv-reference-overview.md)  
-[Utilizing Read Scale-Out for Better Performance](../administration/database-read-scale-out-overview.md)  
+[Using queries instead of record variables](devenv-query-using-instead-record-variables.md)  
+[Developing extensions](devenv-dev-overview.md)  
+[AL development environment](devenv-reference-overview.md)  
+[Utilizing read scale-out for better performance](../administration/database-read-scale-out-overview.md)  

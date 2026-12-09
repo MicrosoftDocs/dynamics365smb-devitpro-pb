@@ -1,6 +1,6 @@
 ## <a name="reportpayload"></a>Report payload
 
-The report payload contains metadata for the report object and a list of attributes that identifies that current invocation. The payload consists of several attributes and has the following structure.
+The report payload contains report metadata and attributes that identify the current invocation. The following example illustrates a payload for `OnAfterDocumentPrintReady`. The values of some fields depend on the event that supplies the payload.
 
 ```json
 {
@@ -14,8 +14,8 @@ The report payload contains metadata for the report object and a list of attribu
     "objectname":"Standard Sales - Invoice",
     "objectid":1306,
     "documenttype":"application/pdf",
-    "invokedby":"00000000-0000-0000-0000-000000000001",
-    "invokeddatetime":"2020-01-17T15:33:52.48+01:00",
+    "invokedby":"aaaaaaaa-0000-1111-2222-bbbbbbbbbbbb",
+    "invokeddatetime":"2020-01-17T15:33:52.48",
     "companyname":"CRONUS International Ltd.",
     "printername":"My Printer",
     "duplex":false,
@@ -33,9 +33,9 @@ The report payload contains metadata for the report object and a list of attribu
     "intent":"Print",
     "layoutmodel": "Rdlc",
     "layoutname": "RDLCLayout",
-    "layoutmimetype": "Application/ReportLayout/Rdlc",
-    "layoutapplicationid": "00001111-aaaa-2222-bbbb-3333cccc4444",
-    "reportrunid": "6a3742c1-65ef-44a6-af58-3ef4a902932b"
+    "layoutmimetype": "",
+    "layoutapplicationid": "00000000-0000-0000-0000-000000000000",
+    "reportrunid": "bbbbbbbb-1111-2222-3333-cccccccccccc"
 }
 
 ```
@@ -75,7 +75,7 @@ The report payload contains metadata for the report object and a list of attribu
     "layoutname": "RDLCLayout",
     "layoutmimetype": "Application/ReportLayout/Rdlc",
     "layoutapplicationid": "00001111-aaaa-2222-bbbb-3333cccc4444",
-    "reportrunid": "6a3742c1-65ef-44a6-af58-3ef4a902932b"
+    "reportrunid": "bbbbbbbb-1111-2222-3333-cccccccccccc"
 }
 
 ```
@@ -83,144 +83,150 @@ The report payload contains metadata for the report object and a list of attribu
 
 ### Attributes
 
-#### *objectname*
+#### objectname
 
-Specifies the name of the object.
+Specifies the report caption supplied by the report pipeline.
 
-#### *objectid*
+#### objectid
 
 Specifies the ID of the object.
 
-#### *documenttype*
+#### documenttype
 
-Specifies the MIME type of the document. Currently only  `application/pdf` is supported for printing, other intents can have types specific to the report layout model and selected output target type.
+Specifies the document's MIME type. Printing supports `application/pdf`. Other intents can use types specific to the layout model and output target.
 
-#### *invokedby*
+#### invokedby
 
 Specifies the ID of the user who invoked the print action.
 
-#### *invokeddatetime*
+#### invokeddatetime
 
-Specifies the date and time that the print action was invoked, for example, `2019-10-22T22:25:54.338+02:00`. The value is the date and time on the client machine.
+Specifies when the platform creates the payload, expressed in the client session's local time zone. The platform derives this value from its current time, not the client machine's clock. An example value is `2020-01-17T15:33:52.48`.
 
-#### *companyname*
+#### companyname
 
 Specifies the Business Central company.
 
-#### *version*
+#### printername
+
+Specifies the selected printer name, rather than its description. In a print-ready payload, this is the printer targeted by the job. Other report payloads can use an empty string.
+
+#### version
 
 Specifies the version of the report payload. Currently, the only supported version for the payload is `1`.
 
-#### *duplex*
+#### duplex
 
 Specifies whether to use duplex (2-sided) printing. `true` specifies duplex printing; otherwise `false`.
 
-> [!NOTE]  
->  `duplex` is currently not used and ignored at runtime.
+> [!NOTE]
+> The platform passes this value to the printer extension. The extension determines how to apply duplex printing; the field doesn't automatically configure the physical printer.
 
-#### *color*
+#### color
 
 Specifies whether color printing is set. `true` specifies color printing; otherwise `false`.
 
-> [!NOTE]  
-> `color` is currently not used and ignored at runtime.
+> [!NOTE]
+> The platform passes this value to the printer extension. The extension determines how to apply color printing.
 
-#### *defaultcopies*
+#### defaultcopies
 
 Specifies the number of copies to print by default. The default is `1`.
 
-> [!NOTE]  
-> `defaultcopies` is currently not used and ignored at runtime.
+> [!NOTE]
+> The platform passes the configured value to the printer extension. The extension determines how many copies to print. Valid values in the printer configuration are 1 through 32,767.
 
-#### *filterviews*
+#### filterviews
 
-Specifies views that are used on the document.
+Contains the views for data items with filter expressions. Not every data item must appear.
 
-#### *name*
+#### name
 
-Specifies the name of data item that the filter view applies to.
+Specifies the name of the data item that the filter view applies to.
 
-#### *tableid*
+#### tableid
 
 Specifies the ID of the table for the view.
 
-#### *view*
+#### view
 
-Specifies the name of the view.
+Specifies the expression for a data item's table view, including its sorting and filters. The example uses field numbers rather than captions.
 
-#### *papertray*
+#### papertray
 
-Specifies the paper tray settings from the [printer payload](../devenv-onaftersetupprinters-event.md#printpayload).
+Specifies the selected tray after the platform processes the [printer payload](../devenv-onaftersetupprinters-event.md#printpayload). In the print-ready payload, dimensions are normalized to hundredths of an inch and `units` is `0`, even if the printer payload used another unit.
 
-#### *papersourcekind*
+#### papersourcekind
 
-Specifies a standard paper source for the paper tray. The value can be either the text representation (such as `AutomaticFeed`) or the corresponding number (such as `7`).
+Specifies the selected paper source as a number in the generated report payload. Examples are `7` for `AutomaticFeed` and `257` for `Custom`. Input payloads for printer registration also accept the enum names.
 
-#### *paperkind*
+#### paperkind
 
-Specifies the paper size. The value can be either the text representation (such as `A4`) or the corresponding number (such as `9`).
+Specifies the paper kind as a number in the generated report payload. Examples are `9` for `A4` and `0` for `Custom`. Input payloads for printer registration also accept the enum names.
 
-#### *landscape*
+#### landscape
 
 Specifies whether landscape orientation is used. `true` specifies landscape orientation; otherwise `false`.
 
-#### *units*
+#### units
 
-Specifies the units of measurement for values in  `height` and `width` attributes. Valid values include:
+Specifies the units for `height` and `width`. The enum for units defines the following values:
 
-- `HI` for hundredths of an inch (default value).
-- `TI` for thousandths of an inch.
-- `IN` for inches.
-- `CM` for centimeters.
-- `MM` for millimeters.
-- `PC` for picas.
-- `PT` for points.
+- `0` (`HI`) for hundredths of an inch, the default.
+- `1` (`TI`) for thousandths of an inch.
+- `2` (`IN`) for inches.
+- `3` (`CM`) for centimeters.
+- `4` (`MM`) for millimeters.
+- `5` (`PC`) for picas.
+- `6` (`PT`) for points.
 
-#### *height*
+The print-ready payload always uses `0` because the platform converts dimensions to hundredths of an inch. Payloads for printer registration can use the labels.
+
+#### height
 
 Specifies the height of the paper. The values include positive integers up to 2,147,483,647.
 
-#### *width*
+#### width
 
 Specifies the width of the paper. The values include positive integers up to 2,147,483,647.
 
-#### *intent*
+#### intent
 
 Specifies the intent of the current report invocation, which can be one of the following values.
 
-- None
-- Print
-- Preview
-- Save
-- Schedule
-- Download
-- Parameters
+- `None`
+- `Print`
+- `Preview`
+- `Save`
+- `Schedule`
+- `Download`
+- `Parameters`
 
-#### *layoutmodel*
+#### layoutmodel
 
 Specifies the layout model selected for the current report invocation, which can be one of the following values.
 
-- Rdlc
-- Word
-- Excel
-- Custom
+- `Rdlc`
+- `Word`
+- `Excel`
+- `Custom`
 
-#### *layoutname*
+#### layoutname
 
 Specifies the layout name for the currently selected layout.
 
-#### *layoutmimetype*
+#### layoutmimetype
 
-Specifies the layout mimetype for the currently selected layout. The built-in layout types are:
+Specifies the selected layout's MIME type in payloads that populate this field. The current print-ready payload sets it to an empty string. Other report payloads can contain the following built-in layout MIME types:
 
-- Application/ReportLayout/Rdlc
-- Application/ReportLayout/Word
-- Application/ReportLayout/Excel
+- `Application/ReportLayout/Rdlc`
+- `Application/ReportLayout/Word`
+- `Application/ReportLayout/Excel`
 
-#### *layoutapplicationid*
+#### layoutapplicationid
 
-Specifies the ID of the application that provides the selected layout.
+In payloads that populate layout ownership, specifies the ID of the application that provides the selected layout. The current print-ready payload leaves this field at the empty GUID, `00000000-0000-0000-0000-000000000000`. This value is a sentinel for an unset field, not a sample application identity.
 
-#### *reportrunid*
+#### reportrunid
 
-Specifies a unique ID of type `Guid` that identifies the current report invocation. This value can be used to correlate calls to report event that support `json` payloads. 
+Specifies a unique ID of type `Guid` for the current report invocation. Use it to correlate calls to report events that support JSON payloads.

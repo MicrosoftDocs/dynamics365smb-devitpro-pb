@@ -1,37 +1,43 @@
 ---
-title: "Raising Events"
-description: This article describes how to modify the application to raise an event in Dynamics 365 Business Central. 
-ms.date: 04/01/2021
+title: "Raising Events in Business Central"
+description: Learn how to raise events in Business Central, understand subscriber execution, and call an event publisher when a customer address is validated.
+ms.date: 12/07/2026
 ms.topic: concept-article
 author: SusanneWindfeldPedersen
+ai-usage: ai-assisted
 ---
 
-# Raising Events
+# Raising events
 
-After an event has been published by an event publisher method, you can modify the application to raise the event where it is needed. Subscribers of an event will not react on the event until it is raised in the application.  
+Raise an event in Business Central by calling the publisher procedure that declares it. Declare the publisher first, then add the call where subscribers need to react. Subscribers don't run just because you declare the event.
 
-To raise an event, you add logic in AL code of the application to call the event publisher method that declares the event. The procedure for calling the event publisher method is the same as calling any other method in AL.  
+Call the publisher as you would any other accessible AL procedure. The call runs the active subscribers that are eligible in the current session.
 
-When the code that calls the event publisher method is run, all event subscriber methods that subscribe to the event are run. If there are multiple subscribers, the subscriber methods are run one at a time in no particular order. You cannot specify the order in which the subscriber methods are called.   
+Subscribers run one at a time, with no guaranteed order. You can't specify their order. Subscribers with manual binding run only for codeunit instances bound in the current session. `SkipOnMissingLicense` and `SkipOnMissingPermission` control whether to skip a subscriber when the corresponding requirement isn't met. Otherwise, a missing requirement can cause an error.
 
-If there are no subscribers to the published event, then the line of code that calls the event publisher method is ignored and not executed.  
+For a non-isolated event, an unhandled subscriber error interrupts normal execution and can prevent remaining subscribers from running. Learn more about transaction and error handling in [Isolated events](devenv-events-isolated.md).
 
-## Snippet support
-Typing the shortcut `teventsub` will create the basic event subscriber syntax when using the [!INCLUDE[d365al_ext_md](../includes/d365al_ext_md.md)] in Visual Studio Code. 
+If there are no active subscribers, no subscriber procedures run. Argument expressions in the publisher call still evaluate. Don't rely on the absence of subscribers to suppress work or side effects in those expressions.
 
-> [!TIP]  
-> Typing the keyboard shortcut **Ctrl+Space** displays IntelliSense to help you fill in the attribute arguments and to discover which events are available to use.
+## Create a subscriber with a snippet
 
-## Example
+To create a subscriber that handles an event, insert the `teventsub` snippet. It adds an `EventSubscriber` attribute and a procedure skeleton when you use the [!INCLUDE[d365al_ext_md](../includes/d365al_ext_md.md)] in Visual Studio Code. It doesn't generate the publisher call that raises the event.
 
-This example uses a page extension object **50100 MyCustomerExt** to modify the page **21 Customer Card** so that an event is raised when a user changes the **Address** field. This example assumes that the event has already been published by the event publisher method `OnAddressLineChanged` in a separate codeunit called **50100 MyPublishers**.
+> [!TIP]
+> In the default Windows and Linux keymaps, press <kbd>Ctrl</kbd>+<kbd>Space</kbd> to open IntelliSense. In an `EventSubscriber` attribute, suggestions help you choose the publisher object and event and complete the attribute arguments.
 
-> [!NOTE]  
-> This example is part of a larger, simple scenario where when users change the address of a customer on the page **21 Customer Card**, you want to check that the address does not include a plus sign (+). If it does, you want to return a message to the user. For a description of this scenario and all the code involved, see [Event example](devenv-events-example.md).
+## Example: raise an event from a page
 
-In the code that follows, the page extension object modifies the `OnBeforeValidate` trigger of the **Customer Card** page to raise the event `OnAddressLineChanged` which includes the new value of the **Address** field.
+This example extends page 21, **Customer Card**, with page extension `50100 MyCustomerExt`. It raises an event when a user validates the **Address** field.
 
-```AL
+Create the required codeunit, `50100 MyPublishers`, before using the page extension. It declares the non-local publisher `OnAddressLineChanged`. Learn more about the publisher in [Publishing events example](devenv-publishing-events.md#example-of-an-integration-event-publisher).
+
+> [!NOTE]
+> In the full scenario, a subscriber checks whether the address contains the plus sign `+`. If it does, the subscriber displays a message rather than rejecting the address. Learn more about the complete scenario in [Event example](devenv-events-example.md).
+
+The extension adds `OnBeforeValidate` to the **Address** control. This trigger calls `OnAddressLineChanged` before the control's `OnValidate` trigger. It passes `Rec.Address`, the new value after validation of the table field.
+
+```al
 pageextension 50100 MyCustomerExt extends "Customer Card"
 {
     layout
@@ -49,12 +55,10 @@ pageextension 50100 MyCustomerExt extends "Customer Card"
 }
 ```
 
-To learn about how the event used in this example is published, see [Publishing Events Example](devenv-publishing-events.md#example). 
-
-The next step would be to subscribe to the event to handle to condition. To see an example of how to subscribe to this event, see [Subscribing to Events Example](devenv-subscribing-to-events.md#example-1).  
+Next, create a subscriber to handle the event. Learn more about subscribing to this event in [Subscribing to events example](devenv-subscribing-to-events.md#example-1).
 
 ## Related information
 
-[Publishing Events](devenv-publishing-events.md)   
-[Subscribing to Events](devenv-subscribing-to-events.md)   
-[Events in AL](devenv-events-in-al.md)   
+[Publishing events](devenv-publishing-events.md)  
+[Subscribing to events](devenv-subscribing-to-events.md)  
+[Events in AL](devenv-events-in-al.md)  

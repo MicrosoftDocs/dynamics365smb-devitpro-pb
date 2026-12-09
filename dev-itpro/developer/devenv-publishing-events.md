@@ -1,85 +1,102 @@
 ---
-title: "Publishing Events"
-description: This article describes how to create an event publisher method to publish business and integration events.
-ms.date: 04/01/2021
+title: "Publishing Events in AL for Business Central"
+description: Create business and integration event publishers in AL for Business Central, choose attribute values, and make events available to subscribers.
+ms.date: 12/07/2026
 ms.topic: how-to
 author: SusanneWindfeldPedersen
+ai-usage: ai-assisted
 ---
 
-# Publishing Events
+# Publishing events
 
-The first phase of implementing an event is publishing the event. Publishing an event exposes it in the application. It provides hook up points for subscribers to register to the event, and eventually handle the event if it's raised. An event is published by adding an AL method that is set up as an event publisher.  
+Publish an event to make it available for subscribers in your application or other extensions. To publish an event, add an AL procedure with an event publisher attribute. Declaring the publisher doesn't raise the event; your application must call it where subscribers need to react.
 
-- Business and integration events require that you manually create an event publisher method for each event that you want to publish. An event publisher method declares the event in the application and makes it available for subscription. However, it doesn't raise the event. After an event is published, you can raise it in your application from where event subscribers can react and handle the event.  
+- For business and integration events, manually create an event publisher method for each event that you want to publish. An event publisher method declares the event in the application and makes it available for subscription. However, it doesn't raise the event. After you publish an event, raise it in your application so event subscribers can react and handle the event.
 
-- Trigger events don't require that you create publisher methods. Trigger events are predefined event publisher methods that are called automatically at runtime. So trigger events are readily available to subscribers by default.  
+- Trigger events don't require publisher methods. Trigger events are predefined event publisher methods that run automatically at runtime. So trigger events are readily available to subscribers by default.
 
-## Creating an event publisher method to publish business and integration events  
-You create an event publisher method the same way you create any method in AL. But there are specific attributes that you set to make it an event publisher. Additionally, an event publisher method has the following requirements and restrictions that you must follow, otherwise you can't compile your code changes:  
+## Creating a publisher for business and integration events
+Create an event publisher method the same way you create any method in AL. Set specific attributes to make it an event publisher. An event publisher method must meet the following requirements for your code to compile:
 
-- An event publisher method can't include any code except comments.  
+- An event publisher method can't include any code except comments.
 
-- An event publisher method can't have a return value, variables, or text constants.  
+- An event publisher method can't have a return value, variables, or text constants.
 
-The following procedure provides an outline of the tasks that are involved in creating an event publisher method for declaring an event. <!--NAV The tasks are performed from the [!INCLUDE[nav_dev_long](includes/nav_dev_long_md.md)]. For detailed step-by-step instructions for the tasks, see [Walkthrough: Publishing, Raising, and Subscribing to an Event in Microsoft Dynamics NAV](Walkthrough-Publishing-Raising-and-Subcribing-to-an-Event-in-Microsoft-Dynamics-NAV.md).-->  
+The following procedure provides an outline of the tasks involved in creating an event publisher method for declaring an event.<!--NAV The tasks are performed from the [!INCLUDE[nav_dev_long](includes/nav_dev_long_md.md)]. For detailed step-by-step instructions, see [Walkthrough: Publishing, Raising, and Subscribing to an Event in Microsoft Dynamics NAV](Walkthrough-Publishing-Raising-and-Subcribing-to-an-Event-in-Microsoft-Dynamics-NAV.md).-->
 
-### To create an event publisher method  
+### Create an event publisher method
 
-1.  Decide where you want to include the event publisher method.  
+1.  Decide where to include the event publisher method.
 
-    You can include an event publisher method in the AL code of any object type, such as codeunit, page, or table. You can create a new object or use an existing object.  
-
-    > [!IMPORTANT]  
-    > If you include the event publisher method in a page object, the page must have a source table. Otherwise, you can't successfully create an event subscriber method to subscribe to the event.
+    Choose an object that supports event publisher procedures, such as a codeunit, page, or table. You can create a new object or use an existing one.
 
 2.  Add an AL method to the object.
 
-    If you don't want the event publisher to be raised from other objects than the one defining it, make it a local method by affixing it with `local`. The event still remains available to event subscribers from other objects.   
+    If only the object that defines the publisher should raise the event, make the procedure `local`. A local business or integration event remains available to subscribers in other objects.
 
-     Give the method a name that has the format *On\[Event\]*, where *\[Event\]* is text that indicates what occurred, such as `OnAddressLineChanged`.  
+    Use a name that follows the `On<Event>` convention, such as `OnAddressLineChanged`. This naming pattern isn't a compiler requirement.
 
-3.  Decorate the method with either the [Integration attribute](/dynamics365/business-central/dev-itpro/developer/attributes/devenv-integrationevent-attribute) or [Business attribute](/dynamics365/business-central/dev-itpro/developer/attributes/devenv-businessevent-attribute) as follows: 
+3.  Add an [IntegrationEvent attribute](attributes/devenv-integrationevent-attribute.md) or [BusinessEvent attribute](attributes/devenv-businessevent-attribute.md). The following templates show their required parameters:
 
     ```AL
-    [IntegrationEvent(IncludeSender : Boolean, GlobalVarAccess : Boolean)] 
+    [IntegrationEvent(IncludeSender : Boolean, GlobalVarAccess : Boolean)]
     ```
 
     or
 
-    ```AL 
-    [BusinessEvent(IncludeSender : Boolean)] 
+    ```AL
+    [BusinessEvent(IncludeSender : Boolean)]
     ```
 
-    > [!TIP]  
-    > Use the `teventint` snippet for an integration event or the `teventbus` snippet for a business event to get started.  
+4.  Add parameters to the method as needed.
 
-    For more information about integration and business events, see [Event Types](devenv-event-types.md).
-4.  Add parameters to the method as needed.  
+    Use supported parameter types that subscribers can access. Event subscriptions don't support `SecretText` parameters. Use `var` on a publisher parameter when subscribers should be able to change its value.
 
-     You can include as many parameters of any type as necessary.  
+    Expose the information subscribers need, but avoid unnecessary parameters that constrain future changes to the event contract.
 
-     Make sure to expose enough information. Parameters enable subscriber methods to add value to the application. However, don't expose unnecessary parameters that may constrain you from changing or extending methodically in the future.  
+> [!TIP]
+> Use the `teventint` snippet for an integration event or the `teventbus` snippet for a business event to get started.
 
- You can now add code to the application that raises the event by calling the event publisher method. You can also create subscriber methods that handle the event when it's raised. 
+Learn more about choosing an event kind in [Event types](devenv-event-types.md).
 
-## Example
-This example creates the codeunit **50100 MyPublishers** to publish an integration event. The event is published by adding the global method called `OnAddressLineChanged`. The event takes a single text data type parameter.
+You can now add code that raises the event by calling the publisher procedure, and subscriber methods that handle the event.
 
-> [!NOTE]  
-> This example is part of a larger, simple scenario where when users change the address of a customer on the page **21 Customer Card**, you want to check that the address doesn't include a plus sign (+). If it does, you want to display a message. To accomplish this, you will publish an event that is raised when the **Address** field on **Customer Card** is changed, and add an event subscriber method to that includes logic that checks the address value and returns a message to the user if it contains a plus sign. For a complete description of this scenario and all the code involved, see [Event example](devenv-events-example.md).
+> [!NOTE]
+> A page doesn't need a `SourceTable` merely to publish a custom business or integration event. Define the information subscribers need as event parameters. Page trigger events with implicit record parameters have separate requirements.
+
+Subscribers must also be able to access the publishing object. If its `Access` is `Internal`, subscriptions are limited to the same app and apps granted access through `internalsVisibleTo`. Making the publisher procedure `local` doesn't bypass the access check for the object.
+
+### Choose event attribute values
+
+The attribute arguments control what subscribers can access:
+
+| Parameter | Guidance |
+|-----------|----------|
+| `IncludeSender` | When `true`, subscribers can add a `sender` parameter for the publishing object instance and call its accessible procedures. This setting doesn't expose local procedures or global variables directly. Use `false` when the event parameters supply the information subscribers need. |
+| `GlobalVarAccess` | For integration events, enables subscribers to access publisher global variables through parameters with matching names and types. A `var` subscriber parameter can write back to the variable. Use explicit event parameters instead. This legacy mechanism is still supported, but can produce a compiler warning. |
+| `Isolated` | An optional Boolean argument supported by both attributes in runtime 9.0 and later. It defaults to `false`. Learn more about its transaction behavior in [Isolated events](devenv-events-isolated.md). |
+
+The preceding templates omit the optional `Isolated` argument. The following example keeps `IncludeSender` and `GlobalVarAccess` set to `false` because its text parameter provides the information the subscriber needs.
+
+## Example of an integration event publisher
+
+This example creates codeunit `50100 MyPublishers` with the non-local event publisher procedure `OnAddressLineChanged`. The event has one `Text[100]` parameter. A procedure in another object can call this publisher to raise the event.
+
+> [!NOTE]
+> This publisher is part of a larger scenario. When a user changes **Address** on the **Customer Card** page, a subscriber checks whether the address contains a plus sign and displays a message if it does. Page `21 "Customer Card"` raises the event through a page extension; the following publisher doesn't perform the validation itself. Learn more about the scenario and its complete code in [Event example](devenv-events-example.md).
 
 ```AL
 codeunit 50100 MyPublishers
 {
     [IntegrationEvent(false, false)]
     procedure OnAddressLineChanged(line : Text[100])
-    begin  
+    begin
     end;
 }
 ```
-The next step is to raise this event in the application. To see an example for how this event is raised, go to [Raising Event Example](devenv-raising-events.md#example).
+The next step is to call the publisher from your application. Learn more about raising this event in [Raising event example](devenv-raising-events.md#example-raise-an-event-from-a-page).
 
-## Related information  
-[Raising Events](devenv-raising-events.md)   
-[Subscribing to Events](devenv-subscribing-to-events.md)   
-[Events [!INCLUDE[d365fin_md](includes/d365fin_md.md)]](devenv-events-in-al.md)
+## Related information
+[Raising events](devenv-raising-events.md)  
+[Subscribing to events](devenv-subscribing-to-events.md)  
+[Events in AL](devenv-events-in-al.md)  
