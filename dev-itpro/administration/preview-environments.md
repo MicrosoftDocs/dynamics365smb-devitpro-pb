@@ -1,13 +1,14 @@
 ---
 title: Prepare for Major Updates with Preview Environments
-description: Learn how to use preview sandboxes to help prepare for the next major update of Business Central online.
+description: Learn how to use Business Central preview sandboxes to test upcoming features and prepare for major updates, including early access update risks.
 author: jswymer
 ms.topic: how-to
 ms.devlang: al
 ms.search.keywords: administration, tenant, admin, environment, sandbox, update
-ms.date: 11/26/2025
+ms.date: 12/10/2026
 ms.author: jswymer
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 
 # Prepare for major updates with preview environments
@@ -39,10 +40,14 @@ The early access preview period coincides with the [update period](update-rollou
 
 During the early access preview period, only tenants that use the [Partner Sandbox](environment-types.md#partnersandbox) license can create new sandbox environments on the preview version. The only environment localizations supported for early access preview are DE, GB, and US.
 
-As early access previews coincide with development, environments on the early access preview version are automatically updated to the latest build of the preview version every Sunday. It isn't possible to manage or reschedule this update. Environments that fail to update to the new preview build for any reason are automatically deleted and can't be recovered. Early access preview environments can only be [transferred](tenant-admin-center-environments-move.md) to another tenant if the destination tenant also has the Partner Sandbox license.
+As early access previews coincide with development, environments on the early access preview version are automatically updated to the latest build of the preview version every Sunday. You can't manage or reschedule this update.
+
+Automatic updates can apply breaking schema changes to Microsoft apps. This approach helps preserve the environment when those changes would otherwise prevent an update, but it can delete data in affected tables or fields. Export any data, setup, and customizations that you need to keep before the scheduled update.
+
+Early access preview environments can only be [transferred](tenant-admin-center-environments-move.md) to another tenant if the destination tenant also has the Partner Sandbox license.
 
 > [!NOTE]
-> It's also possible to update an existing sandbox to a preview build. Be aware that once this update is done, the sandbox will automatically be updated with every new preview version and if not possible it will be deleted.
+> You can also update an existing sandbox to an early access preview build. After this update, the sandbox follows the same automatic update schedule and data-loss risks as other early access preview environments.
 
 As in the public preview period, the system deletes preview environments 30 days after the preview version becomes generally available (GA). You can't update a preview environment to a different version.
 
@@ -70,31 +75,15 @@ Sandbox environments on preview versions can be used to practice and test.
 
   - Test whether your extensions can update to the new version of [!INCLUDE [prod_short](../developer/includes/prod_short.md)] by updating a sandbox environment with those extensions installed to the preview version.
   - Upload and install your extensions into the sandbox environments created on the preview version and run through the functionality. Verify that the customization continues to work and is compatible with the new version.
-- Test the quality. If you run into issues related to the preview, provide feedback as described in the [next section](#provide-feedback-on-the-preview).
+- Test the quality of the features and workflows that you use.
 
 Finally, as always, if you have ideas for features you would like to see in future releases of [!INCLUDE [prod_short](../developer/includes/prod_short.md)], let us know at [https://aka.ms/bcideas](https://aka.ms/bcideas).
 
-## Provide feedback on the preview
-
-We need your feedback on the preview! Let us know about your experiences with the new version. There are two ways to contribute:
-
-1. Give feedback and ask questions in the [Business Central public preview group](https://aka.ms/BCPublicPreviewGroup) on the Viva Engage.
-
-   Use this group to share your thoughts, ask questions, participate in discussions, or seek clarifications on any aspect of the preview release.
-
-   If you haven't joined the group yet, select **Join group** in Viva Engage. After you join, add your comment or question in the **Share something with this group** box and select **Post**. Or feel free to respond to another post.
-
-   Learn more in [About Business Central partner community on Viva Engage](../join-viva-engage.md).
-
-1. Report a bug at [https://aka.ms/bcpreviewbugs](https://aka.ms/bcpreviewbugs).
-
-   If you encounter any issues or glitches during your testing, please help us by filling out and submitting the form.
-
 ## Related information
 
-[Major Updates of Business Central Online](update-rollout-timeline.md)  
-[Managing Major and Minor Updates of Business Central Online](tenant-admin-center-update-management.md)  
-[Working with Administration Tools](administration.md)  
-[The Business Central Administration Center](tenant-admin-center.md)  
-[Managing Environments](tenant-admin-center-environments.md)  
-[Managing Tenant Notifications](tenant-admin-center-notifications.md)  
+[Major updates of Business Central online](update-rollout-timeline.md)  
+[Managing major and minor updates of Business Central online](tenant-admin-center-update-management.md)  
+[Working with administration tools](administration.md)  
+[The Business Central administration center](tenant-admin-center.md)  
+[Managing environments](tenant-admin-center-environments.md)  
+[Managing tenant notifications](tenant-admin-center-notifications.md)  
