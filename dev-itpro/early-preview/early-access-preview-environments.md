@@ -23,6 +23,9 @@ This article introduces early access preview environments in [!INCLUDE [prod_sho
 > - Early access preview environments are provided for evaluation purposes only so partners can try features before public release and provide feedback.
 > - Early Access Previews are CONFIDENTIAL. By accessing or using this preview, participants agree not to disclose any information about the preview to any third party.
 
+## Early access preview features
+
+- [Business skills](early-access-preview-business-skills.md)
 - [Edit with Copilot](early-access-preview-edit-with-copilot.md)
 
 ## Related information
