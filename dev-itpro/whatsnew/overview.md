@@ -4,7 +4,7 @@ description: This article points to articles that describe the new and changed f
 author: jswymer
 ms.author: jswymer
 ms.reviewer: jswymer 
-ms.date: 11/06/2026
+ms.date: 11/18/2026
 ms.custom: bap-template
 ms.topic: whats-new 
 ai-usage: ai-assisted
@@ -30,10 +30,10 @@ Minor updates are released monthly and can include new release wave features, re
 
 | Version | Build number | Update availability | Learn more |
 |---------|--------------|---------------|-------------|
+|29.2|Application Build 29.2, Platform Build 29.0|December 2026|[Update 29.2 for Business Central 2026 release wave 2](whatsnew-update-29-2.md)|
 |29.1|Application Build 29.1, Platform Build 29.0|November 2026|[Update 29.1 for Business Central 2026 release wave 2](whatsnew-update-29-1.md)|
 |29.0|Application Build 29.0 Platform Build 29.0|October 2026|[Update 29.0 for Business Central 2026 release wave 2](whatsnew-update-29-0.md)|
 |28.5|Application Build 28.5 Platform Build 28.0|September 2026|[Update 28.5 for Business Central 2026 release wave 1](whatsnew-update-28-5.md)|
-
 
 <!-- remove entries with an auto-update date older than the current month (unless the table is then pathetically short - there should always be three entries as a best practice). The links can be to articles in Docs, the planned-features article in the release plans, or KB articles with bug details. BAP Skilling does not own the individual articles with concrete information but provides tooling and guidance to help product teams, customer/partner success teams, or support teams gather relevant information.  -->
 
