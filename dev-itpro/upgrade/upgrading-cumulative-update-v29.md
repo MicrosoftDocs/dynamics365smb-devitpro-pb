@@ -1,5 +1,5 @@
 ---
-title: Install a Business Central 2026 release wave 2 (version 29) Update
+title: Install a Business Central Version 29 Update
 description: This article describes the tasks required for getting the monthly version 29 update applied to your Dynamics 365 Business Central on-premises.
 ms.custom: bap-template
 ms.date: 11/02/2026
@@ -8,7 +8,7 @@ ms.topic: install-set-up-deploy
 ms.author: jswymer
 author: jswymer
 ---
-# Install a Business Central 2026 release wave 2 update
+# Install a Business Central version 29 update
 
 This article describes how to install an update for [!INCLUDE[prod_short](../developer/includes/prod_short.md)] on-premises. An update is a set of files that includes all hotfixes and regulatory features that are released for Business Central.
 

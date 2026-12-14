@@ -5,7 +5,7 @@ author: jswymer
 ms.author: jswymer
 ms.reviewer: jswymer
 ms.service: dynamics-365-op
-ms.date: 11/06/2026
+ms.date: 12/09/2026
 ms.topic: article
 ms.custom: bap-template
 ai-usage: ai-assisted
@@ -28,6 +28,7 @@ Every update includes the following local versions: AT, AU, BE, CH, CZ, DE, DK, 
 
 |Knowledge Base ID|Title|Release date  |Build No. |
 |-----------------|-----|--------------|----------|
+|[5142386](https://support.microsoft.com/help/5142386)|Update 29.2 |December 2026|Application Build 29.2.59433, Platform Build 29.0.59386|
 |[5135161](https://support.microsoft.com/help/5135161)|Update 29.1 |November 2026|Application Build 29.1.57326, Platform Build 29.0.57431|
 
 [!INCLUDE [cu-kb-article-link-note](../includes/cu-kb-article-link-note.md)]
