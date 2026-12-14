@@ -2,6 +2,7 @@
 
 # What's new and planned
 ## [Overview](whatsnew/overview.md)
+## [Update 29.2](whatsnew/whatsnew-update-29-2.md)
 ## [Update 29.1](whatsnew/whatsnew-update-29-1.md)
 ## [Update 29.0](whatsnew/whatsnew-update-29-0.md)
 ## Updates for earlier major versions
