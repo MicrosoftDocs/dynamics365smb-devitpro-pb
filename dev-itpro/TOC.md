@@ -1236,6 +1236,7 @@
 #### [Set up your development environment](developer/devenv-set-up-an-environment.md)
 #### [Create a new module](developer/devenv-new-module.md)
 #### [Create a .NET wrapper module](developer/devenv-create-a-wrapper-module.md)
+#### [Create a data migration app using facades](developer/devenv-create-data-migration-app.md)
 #### [Change a module](developer/devenv-change-a-module.md)
 
 
