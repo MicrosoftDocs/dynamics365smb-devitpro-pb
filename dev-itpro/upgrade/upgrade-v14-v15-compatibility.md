@@ -4,7 +4,7 @@ description: Provides an overview of the Business Central versions and their com
 author: jswymer
 ms.author: jswymer
 ms.reviewer: jswymer
-ms.date: 11/06/2026
+ms.date: 12/09/2026
 ms.topic: upgrade-and-migration-article
 ms.custom: bap-template
 ai-usage: ai-assisted
@@ -34,7 +34,8 @@ The following table lists the Business Central 28 update versions and the minimu
 |-|-|
 |28.0 to 28.5|[29.0](../whatsnew/whatsnew-update-29-0.md#on-premises-download-packages)|
 |[28.6](https://support.microsoft.com/help/5130861)|[29.1](https://support.microsoft.com/help/5135161)|
-|[28.7](https://support.microsoft.com/help/5135159)<sup>[\[1\]](#1)</sup>|29.2|
+|[28.7](https://support.microsoft.com/help/5135159)|[29.2](https://support.microsoft.com/help/5142386)|
+|[28.8](https://support.microsoft.com/help/5142388)<sup>[\[1\]](#1)</sup>|29.3|
 
 ## Version 27 compatibility
 
@@ -50,7 +51,8 @@ The following table lists the Business Central 27 update versions and the minimu
 |[27.10](https://support.microsoft.com/help/5123580)|[28.5](https://support.microsoft.com/help/5127206)|[29.0](../whatsnew/whatsnew-update-29-0.md#on-premises-download-packages)|
 |[27.11](https://support.microsoft.com/help/5127205)|[28.6](https://support.microsoft.com/help/5130861)|[29.0](../whatsnew/whatsnew-update-29-0.md#on-premises-download-packages)|
 |[27.12](https://support.microsoft.com/help/5130860)|[28.7](https://support.microsoft.com/help/5135159)|[29.1](https://support.microsoft.com/help/5135161)|
-|[27.13](https://support.microsoft.com/help/5135160)<sup>[\[1\]](#1)</sup>|28.8|29.2|
+|[27.13](https://support.microsoft.com/help/5135160)|[28.8](https://support.microsoft.com/help/5142388)|[29.2](https://support.microsoft.com/help/5142386)|
+|[27.14](https://support.microsoft.com/help/5142387)<sup>[\[1\]](#1)</sup>|28.9|29.3|
 
 Get a list of all available version 27 at [Released Updates for Microsoft Dynamics 365 Business Central 2025 release wave 2 on-premises](https://support.microsoft.com/en-us/topic/released-updates-for-microsoft-dynamics-365-business-central-2025-release-wave-2-7f4863fc-e30c-497d-b510-df9e7007253c).
 
