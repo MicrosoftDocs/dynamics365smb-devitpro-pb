@@ -6,7 +6,7 @@ ms.topic: how-to
 ms.devlang: al
 ms.search.keywords:
 ms.search.form: 8610, 8613, 8614, 8615, 8620, 8632
-ms.date: 12/10/2025
+ms.date: 12/14/2026
 ms.author: jswymer
 ms.reviewer: jswymer
 ms.custom: bap-template
@@ -24,7 +24,9 @@ To facilitate the import of master data, such as customer and vendor information
 
 ## Configuration packages
 
-By default, [!INCLUDE [prod_short](../includes/prod_short.md)] online comes with one configuration package for Microsoft's default application, including local functionality. You can copy that and make relevant changes in the copy.  
+Use configuration packages to reuse tested setup when you implement a new company. Learn more about choosing an import approach, field validation, dependencies, and performance in [Best practices for configuration packages](configuration-packages-best-practices.md).
+
+Starting with version 25.3, the **Create New Company** assisted setup guide uses the **Contoso Coffee demo data** app for predefined setup and evaluation data instead of the earlier configuration packages. You can still create and reuse your own packages. Learn more about this change in [Configuration packages for setup and evaluation data](../whatsnew/whatsnew-update-25-3.md#configuration-packages-for-setup-and-evaluation-data).
 
 Many of our reselling partners create a configuration package for each functional area. For example, create a package for the manufacturing functionality and another for sales. That lets you apply and set up new areas in a company as you need them.  
 
@@ -91,14 +93,14 @@ By default, multiline BLOB fields, such as the work description, use base64 enco
 1. Create a new company. Learn more in [Create new companies in Business Central](/dynamics365/business-central/about-new-company) in the business functionality content.  
 1. Set up the new company in the way you need. Fill in all required setup tables.  
 
-    Optionally, use the default configuration package in the Cronus demonstration company to set up the base application. Then, add your own best practices on top.  
+    Optionally, start with setup from a demonstration company or a tested reference company. Review the data and add your own best practices before creating the reusable package.
 
     Next, you add this setup to a configuration package. You can set up the tables that you want to add to the package in the **Configuration Worksheet** page and then add a configuration package to the lines in that worksheet. Or you can add the tables directly to the package in the **Configuration Package** page. The following steps assume that you prefer to set up things in the worksheet, but you don't have to.
 1. Open the **Configuration Worksheet** page.  
 1. Add a new line of the type **Area**, and then add groups and the tables that you want to transfer to another company to the package. [!INCLUDE [tooltip-inline-tip_md](../includes/tooltip-inline-tip_md.md)]  
 
     > [!TIP]  
-    > Take a look at the default configuration package for the demonstration company for inspiration for how to set up the configuration.
+    > Use a tested package from a similar implementation as a starting point. Review its tables, fields, and dependencies for the new company.
 
     1. Select the **Get Tables** action. On the **Get Config. Tables** request page, specify the types of tables that you want to add to the configuration, and set the relevant filters. Then select the **OK** button.  
 
@@ -121,7 +123,7 @@ By default, multiline BLOB fields, such as the work description, use base64 enco
         Select a table for which you want to specify field information, and on the **Actions** tab, in the **Show** group, select **Fields**.
 
         - To select just the fields you want to include, select the **Clear Included** action. To add all fields, select the **Set Included** action.  
-        - To specify that the field data shouldn't be validated, clear the **Validate Field** check box for the field.  
+        - Keep **Validate Field** selected unless you understand and have tested the consequences of bypassing validation for that field. Field validation can check values and populate dependent fields. Learn more about these choices in [Select fields and plan validation](configuration-packages-best-practices.md#select-fields-and-plan-validation).
 1. Assign the worksheet lines to an existing package.  
 
     1. Select the relevant lines, select the **Assign Package** action, and then, in the **Configuration Packages** page, select the relevant package, or create a new one.
@@ -160,6 +162,9 @@ The next time you're going to set up [!INCLUDE [prod_short](../includes/prod_sho
 
 ## Related information
 
+[Best practices for configuration packages](configuration-packages-best-practices.md)  
+[Configuration package FAQ](configuration-packages-faq.md)  
+[Troubleshoot configuration packages](configuration-packages-troubleshooting.md)  
 [Apply company configuration packages](apply-company-configuration-packages.md)  
 
 [Migrate on-premises data to Business Central online](migrate-data.md)  

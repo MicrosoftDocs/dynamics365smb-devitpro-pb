@@ -1,19 +1,21 @@
 ---
 title: Apply Company Configuration Packages
-description: Streamline your implementation process by using configuration packages with standard settings and to migrate customer data.
+description: Apply configuration packages to set up a new Business Central company, validate imported customer data, resolve errors, and verify the resulting business records.
 author: jswymer
 ms.topic: how-to
 ms.devlang: al
 ms.search.form: 1799, 1807, 8632, 1800, 1340, 8610, 8614, 8615, 8620, 8632
-ms.date: 04/07/2022
+ms.date: 12/14/2026
 ms.author: jswymer
 ms.reviewer: jswymer
 ---
-# Apply Company Configuration Packages
+# Apply company configuration packages to a new company
 
 When you onboard a prospect, you can use [configuration packages](set-up-standard-company-configuration-packages.md) to set up [!INCLUDE [prod_short](../includes/prod_short.md)] according to your best practices and their requirements. Apply the relevant configuration packages to an empty company in the customer's tenant. Use the questionnaires to tweak things for individual customers of yours. Optionally, use configuration templates to import existing customer data.  
 
 Start by setting up a company in a sandbox so that users can practice before they start using [!INCLUDE [prod_short](../includes/prod_short.md)] in production. 
+
+Learn more about choosing an import method, package settings, and performance planning in [Best practices for configuration packages](configuration-packages-best-practices.md).
 
 If the customer needs more than one company in [!INCLUDE [prod_short](../includes/prod_short.md)], you can copy commonly used values from an existing company to a new one, as long as both companies are in the same tenant. For example, if you have a standard list of symptom codes that is common to all your service management implementations, you can copy the codes easily from one company to another. You can do this from the **Configuration Worksheet** page.  
 
@@ -39,6 +41,16 @@ From both the **Configuration Worksheet** page and the **Configuration Package**
 > Use RapidStart configuration packages only when setting up a company for the first time. Configuration packages aren't intended to be used for companies that are already in production. Using configuration packages to import large amounts of data can impact performance and prevent all users from using Business Central during the process.
 >
 > For companies that are in production, we strongly recommend that you use an XMLport to import and export data. Learn more at [XMLport Overview](../developer/devenv-xmlport-overview.md).  
+
+### Import, validate, and apply are separate stages
+
+When you import an Excel workbook, you load records into package staging data. This process doesn't write those records to the destination business tables.
+
+Before you apply the data, run **Validate Package** or **Validate Relations** for the relevant tables, and check the **No. of Package Errors** field. Correct the errors and validate again. Review the table processing order so that prerequisite data is applied before dependent records.
+
+Use **Apply Package** to apply the package, or **Apply Data** for selected tables. Then verify the records on their normal application pages. Check dimensions, defaults, and dependent records as well as the imported values. If an apply operation reports errors, check the destination data before retrying rather than assuming that nothing changed.
+
+Learn more about resolving errors and investigating slow operations in [Troubleshoot configuration packages](configuration-packages-troubleshooting.md).
 
 ### Import data from Excel
 
@@ -114,10 +126,13 @@ You have now configured setup with the customer’s business information and rul
 
 ## Related information
 
+[Best practices for configuration packages](configuration-packages-best-practices.md)  
+[Configuration package FAQ](configuration-packages-faq.md)  
+[Troubleshoot configuration packages](configuration-packages-troubleshooting.md)  
 [Set Up Company Configuration Packages](set-up-standard-company-configuration-packages.md)  
 [Migrate On-Premises Data to Business Central Online](migrate-data.md)  
 [FAQ about Migrating to Business Central Online from On-Premises Solutions](faq-migrate-data.md)  
 [Administration of Business Central Online](tenant-administration.md)  
-[Administration of Business Central On-Premises](administration.md)
+[Administration of Business Central On-Premises](administration.md)  
 [Get Started as a Reseller of Business Central Online](get-started-online.md)  
 [Onboarding experiences in Business Central](onboarding-experiences.md)  

@@ -339,6 +339,9 @@
 ### [Upgrading Marketplace apps in production](developer/devenv-upgrade-appsource-app-in-prod.md)
 ### [Set up standard company configuration packages](administration/set-up-standard-company-configuration-packages.md)
 ### [Apply company configuration packages](administration/apply-company-configuration-packages.md)
+### [Configuration package best practices](administration/configuration-packages-best-practices.md)
+### [Configuration package FAQ](administration/configuration-packages-faq.md)
+### [Troubleshoot configuration packages](administration/configuration-packages-troubleshooting.md)
 <!-- onboard customers-->
 ## Onboard your customers
 ### [Trials and sign-ups](deployment/customer-signup.md)
