@@ -1,5 +1,5 @@
 ---
-title: Edit with Copilot
+title: Edit with Copilot (Early Access Preview for Partner Sandbox Environments Only)
 description: Learn about the early access preview of Edit with Copilot for modifying and deleting data in Business Central.  
 ms.date: 11/23/2026
 author: jswymer
@@ -10,11 +10,11 @@ ai-usage: ai-assisted
 ROBOTS: NOINDEX, NOFOLLOW
 ---
 
-# Edit with Copilot (preview)
+# Edit with Copilot (early access preview for partners only)
+
+[!INCLUDE [eap-online-only](../developer/includes/eap-online-only.md)]
 
 [!INCLUDE [preview-banner](~/../shared-content/shared/preview-includes/preview-banner.md)]
-
-[!INCLUDE [online_only](../developer/includes/online_only.md)]
 
 Edit with Copilot helps you complete tasks in Business Central by using natural language. Use this section to get started, try the feature, and provide feedback to Microsoft. The preview helps you prepare for the feature, and your feedback helps shape it.
 

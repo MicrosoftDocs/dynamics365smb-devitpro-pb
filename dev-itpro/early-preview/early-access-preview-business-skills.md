@@ -1,5 +1,5 @@
 ---
-title: Business Skills in Business Central (Preview)
+title: Business Skills in Business Central (Early Access Preview for Partner Sandbox Environments Only)
 description: Learn about the early access preview of business skills, try shared instructions with Copilot and custom agents, and provide feedback to Microsoft.
 ms.date: 12/08/2026
 author: jswymer
@@ -10,11 +10,11 @@ ai-usage: ai-assisted
 ROBOTS: NOINDEX, NOFOLLOW
 ---
 
-# Business skills (preview)
+# Business skills (early access preview for partners only)
+
+[!INCLUDE [eap-online-only](../developer/includes/eap-online-only.md)]
 
 [!INCLUDE [preview-banner](~/../shared-content/shared/preview-includes/preview-banner.md)]
-
-[!INCLUDE [online_only](../developer/includes/online_only.md)]
 
 Business skills guide Copilot and agents by describing business processes and how work should be done in natural language. Use this article to understand the early access preview, try business skills with Copilot and agents, and provide feedback to Microsoft. Your feedback helps shape the experience.
 

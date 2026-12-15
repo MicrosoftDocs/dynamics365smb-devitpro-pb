@@ -25,6 +25,7 @@ This article introduces early access preview environments in [!INCLUDE [prod_sho
 
 ## Early access preview features
 
+- [Business Central plugin for Copilot Cowork](early-access-preview-bc-plugin-for-cowork.md)
 - [Business skills](early-access-preview-business-skills.md)
 - [Edit with Copilot](early-access-preview-edit-with-copilot.md)
 

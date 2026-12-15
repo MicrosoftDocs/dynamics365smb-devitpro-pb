@@ -137,6 +137,8 @@
 ##### [Introduction](administration/appmanagement/app-management-overview.md)
 ##### [App Management API](administration/appmanagement/app-management-api.md)
 ##### [Upgrading an app using ForceSync](administration/appmanagement/app-management-updating-with-forcesync.md)
+<!-- End of Learn -->
+
 ## Sell
 ### [Get started as a reseller of Business Central online](administration/get-started-online.md)
 ### [Cloud Solution Provider (Partner Center)](/partner-center/csp-overview?toc=/dynamics365/business-central/dev-itpro/toc.json)
@@ -156,6 +158,8 @@
 ### [FAQ for update lifecycle for Marketplace apps](developer/devenv-update-app-life-cycle-faq.md)
 ### [FAQ about the Windows client and Business Central](faq-win-cli.md)
 ### [FAQ about connecting to Business Central online from on-premises solutions](administration/faq-migrate-data.md)
+<!-- End of Sell -->
+
 ## Help and support
 ### [Resources for help and support](help-and-support.md)
 ### [Technical support](technical-support.md)
@@ -176,11 +180,39 @@
 #### [Learning catalog](/dynamics365/business-central/readiness/readiness-learning-functional-consultants?toc=/dynamics365/business-central/dev-itpro/toc.json)
 #### [Documentation](administration/tenant-administration.md)-->
 
+<!-- End of Get started -->
+
+
 <!--Implement-->
 # Implement Business Central online
 ## [Find implementation guidance](implement/apply-guidance.md)
 ## [Plan your implementation](implement/overview.md)
 ## [Plan business processes](implement/business-processes.md)
+
+## Prepare Business Central
+### [Enabling new features ahead of time](administration/feature-management.md)
+### [Optional features that are now mandatory](administration/feature-management-mandatory-features.md)
+### [Recommend apps](administration/recommend-apps.md)
+### [Set up Business Central](/dynamics365/business-central/setup?toc=/dynamics365/business-central/dev-itpro/toc.json)
+### [Get the Excel add-in](/dynamics365/business-central/admin-deploy-excel-addin?toc=/dynamics365/business-central/dev-itpro/toc.json)
+### [Get the Outlook add-ins for the business inbox](administration/outlook-addins.md)
+### [Network configuration for the Excel add-in](administration/configuring-network-for-addins.md)
+### [Set up app key vaults for extensions](administration/setup-app-key-vault.md)
+### [Deploy a tenant customization](developer/devenv-deploy-tenant-customization.md)
+### [Upgrading per-tenant extensions that conflict with other extensions](upgrade/upgrade-pte-merge-conflict.md)
+### [Upgrading Marketplace apps in production](developer/devenv-upgrade-appsource-app-in-prod.md)
+### Setup with configuration packages
+#### [Set up standard company configuration packages](administration/set-up-standard-company-configuration-packages.md)
+#### [Apply company configuration packages](administration/apply-company-configuration-packages.md)
+#### [Configuration package best practices](administration/configuration-packages-best-practices.md)
+#### [Configuration package FAQ](administration/configuration-packages-faq.md)
+#### [Troubleshoot configuration packages](administration/configuration-packages-troubleshooting.md)
+<!-- End of Prepare Business Central -->
+
+<!-- onboard customers-->
+## Onboard your customers
+### [Trials and sign-ups](deployment/customer-signup.md)
+
 <!--migrate to BC online-->
 ## Migrate to Business Central online
 ### [Introduction](administration/migrate-data.md)
@@ -325,28 +357,7 @@
 ### [Licenses and entitlements](deployment/licensing.md)
 ### [Entitlements and permission sets technical overview](developer/devenv-entitlements-and-permissionsets-overview.md)
 ### [Special permission sets](administration/administration-special-permission-sets.md)
-## Prepare Business Central
-### [Enabling new features ahead of time](administration/feature-management.md)
-### [Optional features that are now mandatory](administration/feature-management-mandatory-features.md)
-### [Recommend apps](administration/recommend-apps.md)
-### [Set up Business Central](/dynamics365/business-central/setup?toc=/dynamics365/business-central/dev-itpro/toc.json)
-### [Get the Excel add-in](/dynamics365/business-central/admin-deploy-excel-addin?toc=/dynamics365/business-central/dev-itpro/toc.json)
-### [Get the Outlook add-ins for the business inbox](administration/outlook-addins.md)
-### [Network configuration for the Excel add-in](administration/configuring-network-for-addins.md)
-### [Set up app key vaults for extensions](administration/setup-app-key-vault.md)
-### [Deploy a tenant customization](developer/devenv-deploy-tenant-customization.md)
-### [Upgrading per-tenant extensions that conflict with other extensions](upgrade/upgrade-pte-merge-conflict.md)
-### [Upgrading Marketplace apps in production](developer/devenv-upgrade-appsource-app-in-prod.md)
-### [Set up standard company configuration packages](administration/set-up-standard-company-configuration-packages.md)
-### [Apply company configuration packages](administration/apply-company-configuration-packages.md)
-### [Configuration package best practices](administration/configuration-packages-best-practices.md)
-### [Configuration package FAQ](administration/configuration-packages-faq.md)
-### [Troubleshoot configuration packages](administration/configuration-packages-troubleshooting.md)
-<!-- onboard customers-->
-## Onboard your customers
-### [Trials and sign-ups](deployment/customer-signup.md)
-<!-- ### Do cool demos -->
-<!-- ### Partner Center stuff -->
+
 <!-- Performance tests-->
 ### [Onboarding experiences](administration/onboarding-experiences.md)
 ### [Measure onboarding progress using telemetry](administration/onboarding-telemetry.md)
