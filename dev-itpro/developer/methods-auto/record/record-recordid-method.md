@@ -1,11 +1,12 @@
 ---
-title: "Record.RecordId() Method"
-description: "Gets the RecordId of the record that is currently selected in the table."
+title: "Record.RecordId Method in AL | Business Central"
+description: "Get a record's RecordId in AL and format it with a localized table caption or a fully qualified table name that includes the AL namespace."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/16/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -35,42 +36,45 @@ An instance of the [Record](record-data-type.md) data type.
 
 [//]: # (IMPORTANT: END>DO_NOT_EDIT)
 
-## Remarks  
+## Remarks
 
-You can show strings that include `RecordId` in the user interface by using the [Format method)](../methods-auto/library.md). In most cases, use the standard format value `1`, which ensures that captions are shown in the current language. The following table illustrates the effect of the different standard formats when `RecordId` is used in a `Format` statement in a Danish locale.  
-  
-|Standard Format|Renders as|  
-|---------------------|----------------|  
-|`Format(Customer.RecordId,0,0)`|Customer: 1212121|  
-|`Format(Customer.RecordId,0,1)`|Kunde: 1212121|  
-|`Format(Customer.RecordId,0,9)`|Customer: 1212121|  
-  
-When you use standard format `1`, the caption of the record is returned. When you use other standard formats, the name of the record is returned, which is usually `English (US)`. Learn more in [Format property](../properties/devenv-format-property.md).  
-  
+You can show strings that include a `RecordId` in the user interface by using the [Format method](../system/system-format-joker-integer-integer-method.md). In most cases, use standard format `1` so that table captions appear in the current language.
+
+The following table compares standard formats for a customer with the number `1212121` in a Danish locale. The `Customer` table belongs to the `Microsoft.Sales.Customer` namespace.
+
+|Standard format|Renders as|
+|---------------------|----------------|
+|`Format(Customer.RecordId, 0, 0)`|`Customer: 1212121`|
+|`Format(Customer.RecordId, 0, 1)`|`Kunde: 1212121`|
+|`Format(Customer.RecordId, 0, 9)`|`[Microsoft.Sales.Customer.Customer]: 1212121`|
+
+Standard format `1` uses the table caption in the current language. Standard format `0` uses the table name, which is usually in US English. Standard format `9` uses the fully qualified table name, enclosed in square brackets, when the table has an AL namespace. The fully qualified name combines the namespace and the table name. Learn more in [Format property](../../properties/devenv-format-property.md).
+
 ## Example
 
-The following example opens the `Customer` table as a `Record` variable that is named `MyRecord`. The [FindLast Method)](../methods-auto/mlibrary.md) finds the last record in the table. The record ID of the last record is retrieved, stored in the `RecID` variable displayed in message box.  
-  
+The following example declares a `Record` variable named `MyRecord` for the `Customer` table. The [FindLast method](record-findlast-method.md) finds the last record in the table. If a record exists, the example retrieves its record ID, stores it in the `RecID` variable, and displays it in a message box.
+
 ```AL
+using Microsoft.Sales.Customer;
+
 codeunit 50112 GetRecordId
 {
     trigger OnRun()
-
     var
         MyRecord: Record Customer;
         RecID: RecordId;
-        MyTextConst: Text; 
-
-    MyRecord.FindLast;  
-    RecID := MyRecord.RecordId;  
-    Message(MyTextConst, RecID);  // The record ID for the last record is: %1
-
+        RecordIdMsg: Label 'The record ID for the last record is: %1', Comment = '%1 = record ID.';
+    begin
+        if MyRecord.FindLast() then begin
+            RecID := MyRecord.RecordId();
+            Message(RecordIdMsg, RecID);
+        end;
     end;
 }
-```  
-  
+```
 
 ## Related information
-[Record Data Type](record-data-type.md)  
-[Get Started with AL](../../devenv-get-started.md)  
-[Developing Extensions](../../devenv-dev-overview.md)
+
+[Record data type](record-data-type.md)  
+[Get started with AL](../../devenv-get-started.md)  
+[Developing extensions](../../devenv-dev-overview.md)  
