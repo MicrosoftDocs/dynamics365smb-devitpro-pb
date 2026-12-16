@@ -5,7 +5,7 @@ author: jswymer
 ms.author: jswymer 
 ms.reviewer: jswymer
 ms.topic: how-to 
-ms.date: 11/17/2026
+ms.date: 12/15/2026
 ms.custom: bap-template 
 ai-usage: ai-assisted
 ---
@@ -57,3 +57,7 @@ Dynamics GP user accounts and permissions aren't migrated to Business Central on
 
    > [!TIP]
    > You can go directly to setting up permission sets from the **Cloud Ready Checklist** page by selecting **Permission Sets**.
+
+## Go live in Business Central
+
+After you complete the migration, configure Business Central to meet your business needs and confirm that users have the appropriate access. Switch production work to Business Central and ensure that users are using the new system. Plan any decommissioning of the GP deployment separately, taking your data-retention needs into account.

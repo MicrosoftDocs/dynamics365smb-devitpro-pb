@@ -5,7 +5,7 @@ author: jswymer
 ms.author: jswymer
 ms.reviewer: jswymer
 ms.topic: how-to 
-ms.date: 11/17/2026
+ms.date: 12/15/2026
 ms.custom: bap-template
 ai-usage: ai-assisted
 ---
@@ -26,12 +26,34 @@ Any user running the cloud migration setup flow as a delegated administrator mus
    > [!IMPORTANT]
    > [!INCLUDE [bc-cloud-migrate-prod](../includes/bc-cloud-migrate-prod.md)]
 
-- Review existing users' access to the target companies. Dynamics GP migration retains existing Business Central permissions rather than automatically assigning a read-only permission set. Restrict data entry until migration is complete.
+- Review existing users' access to the target companies and restrict data entry until migration is complete. Learn more in [Protect target company data](#protect-target-company-data).
 
 > [!TIP]
 > Run the assisted setup from a company that you aren't migrating. The guide prevents you from selecting your current company for migration. For example, sign in to the demonstration company, CRONUS, and start the process there.
 >
 > Be aware of the storage capacity of your online tenant. If you need more storage than your included capacity, you can buy additional environments or additional storage capacity. Storage capacity is 80 GB plus allowances per licensed Essentials/Premium user and any storage capacity licenses. Learn more in [Managing capacity](tenant-admin-center-capacity.md).
+
+## Protect target company data
+
+You manage the cloud migration from [!INCLUDE [prod_short](../includes/prod_short.md)] online. But once you start the migration phase, the on-premises solution remains the operative environment until you complete the migration.
+
+Rerunning migration can overwrite data in the target online companies.
+
+If you don't want data in [!INCLUDE[prod_short](../developer/includes/prod_short.md)] online to be overwritten, don't configure the connection.
+
+### Limited data entry during migration period
+
+Once cloud migration is set up and underway, avoid entering data in the online companies being migrated. Data entered there can be overwritten when you rerun migration.
+
+Dynamics GP migration retains existing Business Central user permissions. It doesn't automatically assign users to the **Intelligent Cloud** permission set. Review access and restrict data entry for existing users and users you add during migration.
+
+> [!NOTE]
+> Before you configure a connection from on-premises to [!INCLUDE [prod_short](../developer/includes/prod_short.md)] online, ensure that at least one user in each company has the **SUPER** permission set.
+
+If you manually assign the **Intelligent Cloud** permission set, users can read all data by default. If you need to further restrict what a user can read, a user with **SUPER** can create and assign a more restrictive permission set. We recommend that you copy **Intelligent Cloud** and remove the permissions you don't want users to have.
+
+> [!WARNING]
+> If you grant insert, modify, or delete permissions to any resource in the application that was set to read-only, it could negatively affect the data in [!INCLUDE[prod_short](../developer/includes/prod_short.md)] online. If this condition occurs, you might need to clear all your data and rerun a full migration to correct it.
 
 ## Run the cloud migration setup
 
