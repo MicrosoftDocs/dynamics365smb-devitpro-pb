@@ -5,7 +5,7 @@ author: jswymer
 ms.author: jswymer
 ms.reviewer: jswymer
 ms.topic: how-to
-ms.date: 11/17/2026
+ms.date: 12/15/2026
 ms.custom: bap-template 
 ai-usage: ai-assisted
 ---
@@ -13,11 +13,22 @@ ai-usage: ai-assisted
 
 This article provides recommendations to help you define your cloud migration strategy and get environments and users ready for cloud migration.
 
+Develop a migration plan that includes a detailed timeline, resource requirements, and migration approach. Plan the Business Central security setup, customizations, reports, and integrations that your business needs.
+
 ## Run migration assessment tool
 
 The migration assessment tool delivers valuable insight into your overall readiness to migrate. It provides migration options based on your needs and detects potential migration issues based on your Dynamics GP system structure. To get started, go to the [cloud migration assessment tool](https://bcmigrationassessments.com/).
 
 Learn more about the tool in the video [Are You Ready for Business Central](https://www.youtube.com/watch?v=r2gNgQrCgoo&list=PLcakwueIHoT9yVFOV6_BXMVeodPq3lt3o&index=15).
+
+## Review source data and configuration
+
+Review your source data to make sure that it's clean, accurate, and ready for migration. Resolve source-data issues before configuring cloud migration.
+
+For supplemental source-data and configuration checks, review the [GP Migration Diagnostic Tool and its end-user documentation](https://github.com/microsoft/BCTech/tree/master/samples/DynamicsGPDiagnosticTool).
+
+> [!NOTE]
+> The GP Migration Diagnostic Tool is a sample in the Microsoft BCTech repository. Review its documentation to determine whether it applies to your environment. It supplements the cloud migration assessment tool and doesn't replace migration prerequisites, test migration, or validation of migrated data.
 
 ## Determine what data to migrate
 
@@ -50,6 +61,8 @@ Keep in mind that the migration process can be complex, and issues might arise t
 
 <a name="schedule"></a>
 ## Schedule the final migration
+
+Plan the final cutover so that users stop entering data in GP before the final backup or replication. Keep GP closed to data entry while you complete final replication, transformation, and validation.
 
 - Plan the switch to use [!INCLUDE [prod_short](../includes/prod_short.md)] online for production carefully so that production use doesn't start until migration is complete.
 

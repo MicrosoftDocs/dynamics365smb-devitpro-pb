@@ -20,7 +20,7 @@ This article outlines requirements on the [!INCLUDE [dyn_gp_prod](../includes/dy
 
 - At least one user has the **SUPER** permission set in the target company in [!INCLUDE [prod_short](../includes/prod_short.md)] online.
 
-  Dynamics GP migration retains existing Business Central user permissions. Users aren't automatically reassigned to the **Intelligent Cloud** permission set. Review access and restrict data entry in the target companies until migration is complete. Learn more in [Working with environments during cloud migration](migrate-gp-overview.md#working-with-environments-during-cloud-migration).
+  Dynamics GP migration retains existing Business Central user permissions. Users aren't automatically reassigned to the **Intelligent Cloud** permission set. Review access and restrict data entry in the target companies until migration is complete. Learn more in [Protect target company data](migration-setup-gp.md#protect-target-company-data).
 
   If you set up and run cloud migration, you must have the **SUPER** permission set. If you're running cloud migration as a delegated administrator, a licensed Business Central user with **SUPER** must grant consent. Learn more in [About delegated administrators](migration-setup-gp.md#about-delegated-administrators).
 

@@ -5,7 +5,7 @@ author: jswymer
 ms.author: jswymer
 ms.reviewer: jswymer
 ms.topic: how-to 
-ms.date: 11/17/2026
+ms.date: 12/15/2026
 ms.custom: bap-template 
 ai-usage: ai-assisted
 ---
@@ -57,6 +57,8 @@ Follow these steps to replicate data to the online tenant.
    > [!INCLUDE [cloud-migration-telemetry](../developer/includes/cloud-migration-telemetry.md)]
 
 ## Troubleshoot and fix problems
+
+For Dynamics GP migration, once the data replicates to the sandbox environment, you can use the troubleshooting tools in the [!INCLUDE [prodadmincenter](../developer/includes/prodadmincenter.md)].
 
 If errors occur during data replication, fix them then rerun the data replication. Learn more in [Cloud migration troubleshooting documentation for Business Central](/troubleshoot/dynamics-365/business-central/welcome-business-central).
 

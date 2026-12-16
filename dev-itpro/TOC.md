@@ -249,7 +249,8 @@
 #### [Customization migration guide](administration/migrate-nav-customization-playbook.md)
 ### Migrate from Dynamics GP
 #### Overview
-##### [End-to-end process](administration/migrate-gp-overview.md)
+##### [Migration overview](administration/migrate-gp-overview.md)
+##### [How cloud migration works](administration/migrate-gp-how-it-works.md)
 ##### [Dynamics GP data migrated to Business Central](administration/migrate-dynamics-gp.md)
 ##### [Compare work in Dynamics GP to Business Central](administration/migrate-dynamics-gp-videos.md)
 ##### [Managing cloud migration](administration/migration-manage-gp.md)
