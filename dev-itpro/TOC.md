@@ -189,18 +189,28 @@
 ## [Plan your implementation](implement/overview.md)
 ## [Plan business processes](implement/business-processes.md)
 
+<!-- Brent: TODO
+
+## [Prepare migration environments](implement/prepare_migration_environments.md)
+
+Should summarize from these article into a single overview article that links to all of this as read more
+### [Trials and sign-ups](deployment/customer-signup.md)
+### [Trials and subscriptions](administration/trials-subscriptions.md)
+### [Country/region availability and supported translations](compliance/apptest-countries-and-translations.md)
+### [Production and sandbox environments](administration/environment-types.md)
+### [Prepare demonstrations of Business Central](administration/demo-environment.md)
+### [Set up demo environments with MDX](administration/demo-environment-mdx.md)
+### [Use trial and sandbox demo environments](administration/demo-environment-trial.md)
+### [Add enhancements to demo environments](administration/demo-environment-extend-enhancements.md)
+### [Preparing test environments](administration/test-environment.md) 
+-->
+
 ## Prepare Business Central
-### [Enabling new features ahead of time](administration/feature-management.md)
-### [Optional features that are now mandatory](administration/feature-management-mandatory-features.md)
 ### [Recommend apps](administration/recommend-apps.md)
 ### [Set up Business Central](/dynamics365/business-central/setup?toc=/dynamics365/business-central/dev-itpro/toc.json)
 ### [Get the Excel add-in](/dynamics365/business-central/admin-deploy-excel-addin?toc=/dynamics365/business-central/dev-itpro/toc.json)
 ### [Get the Outlook add-ins for the business inbox](administration/outlook-addins.md)
 ### [Network configuration for the Excel add-in](administration/configuring-network-for-addins.md)
-### [Set up app key vaults for extensions](administration/setup-app-key-vault.md)
-### [Deploy a tenant customization](developer/devenv-deploy-tenant-customization.md)
-### [Upgrading per-tenant extensions that conflict with other extensions](upgrade/upgrade-pte-merge-conflict.md)
-### [Upgrading Marketplace apps in production](developer/devenv-upgrade-appsource-app-in-prod.md)
 ### Setup with configuration packages
 #### [Set up standard company configuration packages](administration/set-up-standard-company-configuration-packages.md)
 #### [Apply company configuration packages](administration/apply-company-configuration-packages.md)
@@ -209,9 +219,15 @@
 #### [Troubleshoot configuration packages](administration/configuration-packages-troubleshooting.md)
 <!-- End of Prepare Business Central -->
 
-<!-- onboard customers-->
-## Onboard your customers
-### [Trials and sign-ups](deployment/customer-signup.md)
+<!-- onboard users-->
+## Onboard users
+### [Onboarding experiences](administration/onboarding-experiences.md)
+### [Measure onboarding progress using telemetry](administration/onboarding-telemetry.md)
+### [Onboard new users with the welcome banner](administration/onboarding-welcome-banner.md)
+### [Get users started with the checklist](administration/onboarding-checklist.md)
+### [Teaching tips and in-app tours for onboarding users](administration/onboarding-teaching-tips-tours.md)
+### [Pivot onboarding based on sign-up context](administration/onboarding-signupcontext.md)
+### [Recommend apps](administration/recommend-apps.md)
 
 <!--migrate to BC online-->
 ## Migrate to Business Central online
@@ -302,15 +318,26 @@
 # Administration
 ## [Administration overview](administration/tenant-administration.md)
 ## Understand Business Central online
+### [Trials and sign-ups](deployment/customer-signup.md)
+### [Trials and subscriptions](administration/trials-subscriptions.md)
+### [Country/region availability and supported translations](compliance/apptest-countries-and-translations.md)
 ### [Understanding the infrastructure ](administration/tenant-environment-topology.md)
 ### [Get started as a reseller of Business Central online](administration/get-started-online.md)
-### [Country/region availability and supported translations](compliance/apptest-countries-and-translations.md)
 ### [Delegated administrator access to Business Central online](administration/delegated-admin.md)
-### [Trials and subscriptions](administration/trials-subscriptions.md)
 ### [Major and minor update cycles](administration/update-rollout-timeline.md)
 ### [Version numbers in Business Central](administration/version-numbers.md)
 ### [Operational limits](administration/operational-limits-online.md)
 ### [Technical support of Business Central](technical-support.md)
+
+## Administer Business Central
+### [Enabling new features ahead of time](administration/feature-management.md)
+### [Optional features that are now mandatory](administration/feature-management-mandatory-features.md)
+### [Recommend apps](administration/recommend-apps.md)
+### [Set up app key vaults for extensions](administration/setup-app-key-vault.md)
+### [Deploy a tenant customization](developer/devenv-deploy-tenant-customization.md)
+### [Upgrading per-tenant extensions that conflict with other extensions](upgrade/upgrade-pte-merge-conflict.md)
+### [Upgrading Marketplace apps in production](developer/devenv-upgrade-appsource-app-in-prod.md)
+
 ### Environment types
 #### [Production and sandbox environments](administration/environment-types.md)
 #### Demo environments
@@ -320,6 +347,7 @@
 ##### [Add enhancements to demo environments](administration/demo-environment-extend-enhancements.md)
 #### [Preparing test environments](administration/test-environment.md)
 #### [Prepare for major updates with preview environments](administration/preview-environments.md)
+
 ## Admin center
 ### [Administration Center overview](administration/tenant-admin-center.md)
 ### [Manage environments](administration/tenant-admin-center-environments.md)
@@ -354,19 +382,13 @@
 #### [Telemetry](administration/administration-center-api_telemetry.md)
 #### [MCP (preview)](administration/administration-center-api-mcp.md)
 <!--### [Using Service-to-Service Authentication](administration/automation-apis-using-s2s-authentication.md)-->
-## Entitlements and permissions
+## Licenses and permissions
 ### [Licenses and entitlements](deployment/licensing.md)
 ### [Entitlements and permission sets technical overview](developer/devenv-entitlements-and-permissionsets-overview.md)
 ### [Special permission sets](administration/administration-special-permission-sets.md)
 
 <!-- Performance tests-->
-### [Onboarding experiences](administration/onboarding-experiences.md)
-### [Measure onboarding progress using telemetry](administration/onboarding-telemetry.md)
-### [Onboard new users with the welcome banner](administration/onboarding-welcome-banner.md)
-### [Get users started with the checklist](administration/onboarding-checklist.md)
-### [Teaching tips and in-app tours for onboarding users](administration/onboarding-teaching-tips-tours.md)
-### [Pivot onboarding based on sign-up context](administration/onboarding-signupcontext.md)
-### [Recommend apps](administration/recommend-apps.md)
+
 <!-- telemetry -->
 ## Monitor and analyze telemetry
 ### [Overview](administration/telemetry-overview.md)
