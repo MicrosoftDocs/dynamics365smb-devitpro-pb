@@ -1487,6 +1487,7 @@ Should summarize from these article into a single overview article that links to
 #### [Using telemetry to investigate performance issues](performance/performance-work-perf-problem.md)
 
 ### Troubleshooting guides (TSGs)
+#### [Troubleshoot slow Business Central Server startup](administration/troubleshoot-slow-server-startup.md)
 #### Troubleshoot cloud migration
 ##### [Troubleshooting cloud migration](administration/migration-troubleshooting.md)
 ##### [Troubleshooting cloud migration setup and data replication](/troubleshoot/dynamics-365/business-central/welcome-business-central)
@@ -2276,6 +2277,7 @@ Should summarize from these article into a single overview article that links to
 ### Configuring Business Central server
 #### [Configure Business Central server instances](administration/configure-server-instance.md)
 #### [Business Central server settings reference](administration/server-instance-settings.md)
+#### [Troubleshoot slow Business Central Server startup](administration/troubleshoot-slow-server-startup.md)
 ### Configuring Business Central web server
 #### [Configuring Business Central web server instances](administration/configure-web-server.md)
 #### [Setting up multiple web server instances](deployment/configure-multiple-web-server-instances.md)
