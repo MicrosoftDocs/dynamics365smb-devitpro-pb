@@ -15,8 +15,6 @@ ms.reviewer: solsen
 
 With snapshot debugging, you can record AL code that runs on the server, and when it has completed, debug the recorded *snapshot* in Visual Studio Code. Snapshot debugging lets you inspect code execution and variables in the production environment on a cloud service for a specified user session. To create and download a snapshot, you need the **D365 SNAPSHOT DEBUG** permission set or execute permission on system object **9620 Snapshot debugging**. For more information, see [Assign Permissions to Users and Groups](/dynamics365/business-central/ui-define-granular-permissions).
 
-In the manual workflow through Visual Studio Code, this permission lets you record your own sessions and other users' sessions in the environment. The **D365 ATTACH DEBUG** permission set isn't required for the manual workflow, even when recording another user's session. Grant snapshot debugging permission carefully because it allows access to other users' code execution and variable values. The [Snapshot MCP server](#permissions-and-limitations) has an additional permission requirement.
-
 Snapshot debugging introduces the concept of *snappoints*. A snappoint is a breakpoint in Visual Studio Code that is set while creating a snapshot but they don't stop execution of code like regular debugging. Snappoints log the state at the breakpoint for later offline inspection. Snapshot debugging will record AL code as it runs on the server, but will only collect variable information on: 
 
 - Snappoints  
