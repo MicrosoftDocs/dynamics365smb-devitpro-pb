@@ -308,6 +308,10 @@ Should summarize from these article into a single overview article that links to
 ##### [Run data upgrade](administration/migration-data-upgrade-sl.md)
 #### Finish cloud migration
 ##### [Complete cloud migration](administration/migration-finish-sl.md)
+### [Migrate from QuickBooks to Business Central](/dynamics365/business-central/across-quickbooks-to-business-edition?toc=/dynamics365/business-central/dev-itpro/toc.json)
+#### [QuickBooks data migration](/dynamics365/business-central/ui-extensions-quickbooks-data-migration?toc=/dynamics365/business-central/dev-itpro/toc.json)
+#### [QuickBooks online data migration](/dynamics365/business-central/ui-extensions-quickbooks-online-data-migration?toc=/dynamics365/business-central/dev-itpro/toc.json)
+#### [QuickBooks payroll file import](/dynamics365/business-central/ui-extensions-quickbooks-payroll?toc=/dynamics365/business-central/dev-itpro/toc.json)
 ### [Custom migration from any SQL source](administration/cloud-migration-custom-migration.md)
 ### [FAQ](administration/faq-migrate-data.md)
 ### [Troubleshoot](administration/migration-troubleshooting.md)
@@ -1483,6 +1487,7 @@ Should summarize from these article into a single overview article that links to
 #### [Using telemetry to investigate performance issues](performance/performance-work-perf-problem.md)
 
 ### Troubleshooting guides (TSGs)
+#### [Troubleshoot slow Business Central Server startup](administration/troubleshoot-slow-server-startup.md)
 #### Troubleshoot cloud migration
 ##### [Troubleshooting cloud migration](administration/migration-troubleshooting.md)
 ##### [Troubleshooting cloud migration setup and data replication](/troubleshoot/dynamics-365/business-central/welcome-business-central)
@@ -2272,6 +2277,7 @@ Should summarize from these article into a single overview article that links to
 ### Configuring Business Central server
 #### [Configure Business Central server instances](administration/configure-server-instance.md)
 #### [Business Central server settings reference](administration/server-instance-settings.md)
+#### [Troubleshoot slow Business Central Server startup](administration/troubleshoot-slow-server-startup.md)
 ### Configuring Business Central web server
 #### [Configuring Business Central web server instances](administration/configure-web-server.md)
 #### [Setting up multiple web server instances](deployment/configure-multiple-web-server-instances.md)
