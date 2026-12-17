@@ -308,6 +308,10 @@ Should summarize from these article into a single overview article that links to
 ##### [Run data upgrade](administration/migration-data-upgrade-sl.md)
 #### Finish cloud migration
 ##### [Complete cloud migration](administration/migration-finish-sl.md)
+### [Migrate from QuickBooks to Business Central](/dynamics365/business-central/across-quickbooks-to-business-edition?toc=/dynamics365/business-central/dev-itpro/toc.json)
+#### [QuickBooks data migration](/dynamics365/business-central/ui-extensions-quickbooks-data-migration?toc=/dynamics365/business-central/dev-itpro/toc.json)
+#### [QuickBooks online data migration](/dynamics365/business-central/ui-extensions-quickbooks-online-data-migration?toc=/dynamics365/business-central/dev-itpro/toc.json)
+#### [QuickBooks payroll file import](/dynamics365/business-central/ui-extensions-quickbooks-payroll?toc=/dynamics365/business-central/dev-itpro/toc.json)
 ### [Custom migration from any SQL source](administration/cloud-migration-custom-migration.md)
 ### [FAQ](administration/faq-migrate-data.md)
 ### [Troubleshoot](administration/migration-troubleshooting.md)
