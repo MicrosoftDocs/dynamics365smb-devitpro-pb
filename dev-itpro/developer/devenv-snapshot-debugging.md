@@ -2,7 +2,7 @@
 title: Snapshot debugging
 description: Overview of how snapshot debugging allows recording running AL code for Business Central.
 author: SusanneWindfeldPedersen
-ms.date: 09/25/2026
+ms.date: 12/17/2026
 ms.topic: article
 ms.author: solsen
 ms.reviewer: solsen
@@ -13,7 +13,7 @@ ms.reviewer: solsen
 > [!NOTE]  
 > With [!INCLUDE[prod_short](includes/prod_short.md)] 17.2 - Snapshot Debugging is available in production cloud environments.
 
-With snapshot debugging, you can record AL code that runs on the server, and when it has completed, debug the recorded *snapshot* in Visual Studio Code. Snapshot debugging lets you inspect code execution and variables in the production environment on a cloud service for a specified user session. To create and download a snapshot file that exists on the server on behalf of an end-user, the user must be part of the **D365 Snapshot Debug** permission set. For more information, see [Assign Permissions to Users and Groups](/dynamics365/business-central/ui-define-granular-permissions).
+By using snapshot debugging, you can record AL code that runs on the server, and when it finishes, debug the recorded *snapshot* in Visual Studio Code. Snapshot debugging lets you inspect code execution and variables in the production environment on a cloud service for a specified user session. To create and download a snapshot, you need the **D365 SNAPSHOT DEBUG** permission set or execute permission on system object **9620 Snapshot debugging**. For more information, see [Assign Permissions to Users and Groups](/dynamics365/business-central/ui-define-granular-permissions).
 
 Snapshot debugging introduces the concept of *snappoints*. A snappoint is a breakpoint in Visual Studio Code that is set while creating a snapshot but they don't stop execution of code like regular debugging. Snappoints log the state at the breakpoint for later offline inspection. Snapshot debugging will record AL code as it runs on the server, but will only collect variable information on: 
 
@@ -47,7 +47,7 @@ Choose whether to run the session on a cloud service or locally. The configurati
 
 |Setting | Description |
 |--------|-------------|
-|`userId`| The GUID of the user who initiated the process to start snapshot debugging. For on-premises, this can also be the user name in user password authentication scenarios. The user must be able to start, or have a session type opened that is specified in the `breakOnNext` parameter. <br>**Note:** Specifying `userId` doesn't work with Windows authentication: `"authentication" : "Windows"`, in which case you can only choose `sessionId` or attach to the next session. For more information, see [Launch JSON file](devenv-json-launch-file.md).|
+|`userId`| The GUID of the user whose session you want to record. For on-premises, this value can also be the user name in user password authentication scenarios. The user must be able to start, or have a session type opened that the `breakOnNext` parameter specifies. <br>**Note:** Specifying `userId` doesn't work with Windows authentication: `"authentication" : "Windows"`, in which case you can only choose `sessionId` or attach to the next session. For more information, see [Launch JSON file](devenv-json-launch-file.md).|
 |`sessionId`| A session ID for the user specified in `userId`.|
 |`snapshotVerbosity`| Determines how much execution context is recorded. `SnapPoint` records methods that hit a snappoint. `Full` records every method context and the source for every encountered non-IP-protected AL object, which can materially increase Business Central Server CPU, memory, disk usage, and snapshot size. Variable values remain limited to snappoints and exceptions. Use `Full` only for short, targeted scenarios.|
 |`tenant`| The Microsoft Entra tenant ID for the tenant to connect to. Specify this if your target is a different tenant from the user's own Microsoft Entra tenant, for example when running as a delegated admin.|
@@ -333,7 +333,7 @@ The agent connects by using your Business Central identity and acts entirely wit
 
 - **Enable the MCP server** for the environment. To learn more, see [Configure the Business Central MCP server](../ai/configure-mcp-server.md).
 - **Snapshot debugging** needs the **D365 Snapshot Debug** permission set - the same permission required to create and download a snapshot by hand, as described at the [top of this article](#snapshot-debugging).
-- **The snapshot MCP server requires the D365 ATTACH DEBUG permission set for every snapshot** - including your own session, unlike the manual workflow where it's only needed to target another user. See [Attach and Debug Next](devenv-attach-debug-next.md). Without it, the request is denied.
+- **The snapshot MCP server requires the D365 ATTACH DEBUG permission set for every snapshot** - including your own session, unlike the manual workflow, which doesn't require it for any session. See [Attach and Debug Next](devenv-attach-debug-next.md). Without it, the request is denied.
 
 Finally, aside from the extra **D365 ATTACH DEBUG** requirement noted previously, the same permissions and time limits as the manual workflow apply throughout - the agent path adds no separate access model. The same time limits hold: an armed session is closed if it isn't attached to within 30 minutes, and a started session must be finished within 10 minutes. See [Snapshot debugging versus regular debugging](#snapshot-debugging-versus-regular-debugging).
 
