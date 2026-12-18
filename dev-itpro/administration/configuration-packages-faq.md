@@ -1,12 +1,12 @@
 ---
 title: Configuration Package FAQ for Business Central
 description: Find answers about configuration package imports, validation, permissions, dependencies, Excel workbooks, and performance when you set up a new company.
-author: jswymer
+author: brentholtorf
 ms.topic: faq
 ms.devlang: al
 ms.date: 12/14/2026
-ms.author: jswymer
-ms.reviewer: jswymer
+ms.author: bholtorf
+ms.reviewer: bholtorf
 ai-usage: ai-assisted
 ---
 
@@ -53,6 +53,9 @@ Learn more about dependency planning in [Prepare related tables before dependent
 ## Can dimensions appear as Excel columns?
 
 Yes. Include the **Default Dimension** and **Dimension Value** tables in the package before selecting **Dimensions as Columns** on the configuration worksheet. Test the resulting dimension assignments after applying the package.
+
+> [!NOTE]
+> Use caution when you move dimensions. Dimension set entries and dimension set tree nodes can cause issues because they use auto-incrementing integers, which can easily break and become out of sync.
 
 ## Which permissions do I need?
 
