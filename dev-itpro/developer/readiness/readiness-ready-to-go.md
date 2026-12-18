@@ -2,7 +2,7 @@
 title: Resources for partners
 description: Resources for partners contain a set of resources, services, and tools to support Microsoft Dynamics 365 Business Central.
 author: a-ryommaya
-ms.date: 12/02/2026
+ms.date: 12/18/2026
 ms.reviewer: solsen
 ms.topic: article
 ms.author: jswymer
@@ -16,6 +16,8 @@ ms.author: jswymer
 Are you a Microsoft partner working with [!INCLUDE [prod_short](../includes/prod_short.md)] and looking for relevant resources? Find everything you need in this article and remember to bookmark [aka.ms/BCAll](https://aka.ms/BCAll).
 
 ## Hot topics right now
+
+- **Expense Agent GA. Discover what's new and how to get started [here](https://www.microsoft.com/en-us/dynamics-365/blog/it-professional/2026/12/16/business-central-expense-agent/)**
 - **Join the Business Central AI Roadshow Europe: Explore more and register at [aka.ms/BCAIRoadshow](https://aka.ms/BCAIroadshow)**
 - **Explore the roadmap for Business Central 2026 release wave 2 (update 29)** [aka.ms/BCreleaseplan](https://aka.ms/BCreleaseplan)
 - **Learn what's new in minutes with YouTube videos at BCLE** [aka.ms/BCLE](https://aka.ms/BCLE)
