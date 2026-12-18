@@ -3,11 +3,12 @@ title: Debug AL Code in Visual Studio Code
 description: Debug AL code in Visual Studio Code by using breakpoints, attach sessions, record-write breaks, SQL statistics, and debugger settings.
 author: SusanneWindfeldPedersen
 ms.custom: bap-template
-ms.date: 10/07/2026
+ms.date: 12/18/2026
 ms.reviewer: solsen
 ms.topic: concept-article
 ms.author: solsen
 ms.collection: get-started
+ai-usage: ai-assisted
 ---
 
 # Debug AL code
@@ -36,6 +37,8 @@ To control table data synchronization between each debugging session, see [Retai
 The basic concept in debugging is the *breakpoint*, which is a mark that you set on a statement. When the program flow reaches the breakpoint, the debugger stops execution until you instruct it to continue. Without any breakpoints, the code runs without interruption when the debugger is active. You can set a breakpoint by using the **Debug Menu** in Visual Studio Code. Learn more in [Debugging shortcuts](#debugging-shortcuts).
 
 You can set breakpoints in external code that isn't part of your project when its resource exposure policy allows debugging. Use **Go to Definition** to open the referenced code, which is generally a `.dal` file, and set a breakpoint. You can also step into the external code during a debugging session and set a breakpoint.
+
+For example, you can step into code in the System Application and set breakpoints. Methods and variables marked with `NonDebuggable` remain unavailable to the debugger.
 
 The following video shows how to set a breakpoint in the external `Customer.dal` file referenced by an AL project.
 
