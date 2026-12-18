@@ -206,17 +206,16 @@ Should summarize from these article into a single overview article that links to
 -->
 
 ## Prepare Business Central
-### [Recommend apps](administration/recommend-apps.md)
 ### [Set up Business Central](/dynamics365/business-central/setup?toc=/dynamics365/business-central/dev-itpro/toc.json)
-### [Get the Excel add-in](/dynamics365/business-central/admin-deploy-excel-addin?toc=/dynamics365/business-central/dev-itpro/toc.json)
-### [Get the Outlook add-ins for the business inbox](administration/outlook-addins.md)
-### [Network configuration for the Excel add-in](administration/configuring-network-for-addins.md)
-### Setup with configuration packages
+### Load data with configuration packages
 #### [Set up standard company configuration packages](administration/set-up-standard-company-configuration-packages.md)
 #### [Apply company configuration packages](administration/apply-company-configuration-packages.md)
 #### [Configuration package best practices](administration/configuration-packages-best-practices.md)
 #### [Configuration package FAQ](administration/configuration-packages-faq.md)
 #### [Troubleshoot configuration packages](administration/configuration-packages-troubleshooting.md)
+### [Get the Excel add-in](/dynamics365/business-central/admin-deploy-excel-addin?toc=/dynamics365/business-central/dev-itpro/toc.json)
+### [Get the Outlook add-ins for the business inbox](administration/outlook-addins.md)
+### [Recommend apps](administration/recommend-apps.md)
 <!-- End of Prepare Business Central -->
 
 <!-- onboard users-->
@@ -337,6 +336,7 @@ Should summarize from these article into a single overview article that links to
 ### [Enabling new features ahead of time](administration/feature-management.md)
 ### [Optional features that are now mandatory](administration/feature-management-mandatory-features.md)
 ### [Recommend apps](administration/recommend-apps.md)
+### [Network configuration for the Excel add-in](administration/configuring-network-for-addins.md)
 ### [Set up app key vaults for extensions](administration/setup-app-key-vault.md)
 ### [Deploy a tenant customization](developer/devenv-deploy-tenant-customization.md)
 ### [Upgrading per-tenant extensions that conflict with other extensions](upgrade/upgrade-pte-merge-conflict.md)
