@@ -422,7 +422,7 @@ Starting in [!INCLUDE[prod_short](includes/prod_short.md)] [!INCLUDE[prod_short]
 The following example shows how tooltips are defined on the table level:
 
 ```AL
-// In [!INCLUDE[prod_short](../includes/2024-releasewave1-short.md)] or later, add tooltips on the Reward table 
+// In 2024 release wave 1 or later, add tooltips on the Reward table
 
 field(1;"Reward ID";Code[30])
 {
