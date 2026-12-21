@@ -188,10 +188,9 @@
 ## [Find implementation guidance](implement/apply-guidance.md)
 ## [Plan your implementation](implement/overview.md)
 ## [Plan business processes](implement/business-processes.md)
+## [Prepare migration environments](implement/prepare-migration-environments.md)
 
 <!-- Brent: TODO
-
-## [Prepare migration environments](implement/prepare_migration_environments.md)
 
 Should summarize from these article into a single overview article that links to all of this as read more
 ### [Trials and sign-ups](deployment/customer-signup.md)
@@ -231,7 +230,7 @@ Should summarize from these article into a single overview article that links to
 <!--migrate to BC online-->
 ## Migrate to Business Central online
 ### [Introduction](administration/migrate-data.md)
-<!--### [Understand Data Migration](administration/migrate-data-overview.md)-->
+### [Prepare migration environments](implement/prepare-migration-environments.md)
 ### Migrate from Business Central on-premises
 #### Overview
 ##### [End-to-end process](administration/migrate-business-central-on-premises.md)
