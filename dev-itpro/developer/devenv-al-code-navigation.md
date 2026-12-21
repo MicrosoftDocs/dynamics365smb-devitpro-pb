@@ -1,30 +1,58 @@
 ---
-title: AL code navigation
-description: This article describes how to use the Go To Definition feature when debugging the AL code in Dynamics 365 Business Central.
+title: AL Code Navigation in Visual Studio Code
+description: Learn how to find AL symbols in your project and downloaded dependencies, open their definitions, and use available code as context for GitHub Copilot.
 author: SusanneWindfeldPedersen
-ms.date: 03/01/2024
+ms.date: 12/18/2026
 ms.update-cycle: 1095-days
 ms.topic: concept-article
 ms.author: solsen
 ms.collection: get-started
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 
 # AL code navigation
 
-When you develop an AL extension, you may want to navigate around the source code frequently. To jump around the code or to access the reference code, you use the **Go To Definition** feature in Visual Studio Code.
+Find AL objects and members in your project and downloaded dependencies without knowing which file contains them. In Visual Studio Code, use workspace symbol search to find a symbol, or use **Go to Definition** to follow a reference in your code. You can also use available code from a referenced app as context for GitHub Copilot.
 
-## Go To Definition
+## Find symbols in your project and dependencies
 
-The **Go to Definition** feature navigates to the source of a type and opens the result in a new tab. You can use the `F12` shortcut key or right-click and select the **Go to Definition** feature from the right-click menu. The **Go to Definition** opens the source in the `.dal` format that contains the base application code. For example, the base application code may contain table metadata and application methods. In the following illustration, the Address type and the HasAddress type open the `Customer.dal` file and locate the reference code of those types by using the **Go To Definition** feature. 
+Open your AL project in Visual Studio Code. To search referenced apps, download their symbol packages by running **AL: Download symbols** from the **Command Palette**.
 
-![F12.](media/F12.gif "Go to Definition")
+The `al.extendGoToSymbolInWorkspace.enabled` and `al.extendGoToSymbolInWorkspace.IncludeSymbolFiles` settings must both be `true` to use the extended search with dependency symbols. Both settings are enabled by default. Learn more about these settings and the search result limit in [AL Language extension configuration](devenv-al-extension-configuration.md).
+
+1. Open an AL source file in your project.
+2. Press <kbd>Ctrl</kbd>+<kbd>T</kbd> to open workspace symbol search.
+3. Enter an object or member name, such as `Customer`.
+4. Select the matching symbol to open its definition.
+
+The search covers your project and its downloaded dependencies, not every app installed in a Business Central environment. If an expected symbol is missing, check your project's dependencies and download symbols again.
+
+## Use referenced AL code as Copilot context
+
+You can use code from an app's downloaded symbols to ask GitHub Copilot about a dependency. This procedure requires GitHub Copilot access in Visual Studio Code.
+
+1. Find and open the referenced AL object by using workspace symbol search.
+2. In the editor, select the code that you want Copilot to consider.
+3. Open the **Chat** view.
+4. Enter `#selection` and your question in the chat input.
+5. Review the attached context, and then send the prompt.
+
+For example, ask Copilot to explain the selected procedure and suggest how to call it from your extension. Review its answer against the available AL declarations.
+
+This workflow uses the code available in the editor. It doesn't bypass the publisher's resource exposure policy or reveal implementation code that isn't exposed. Learn more about attaching context in [Add context to chat](https://code.visualstudio.com/docs/chat/copilot-chat-context).
+
+## Go to a symbol's definition
+
+The **Go to Definition** feature navigates to the source of a type and opens the result in a new tab. You can use the `F12` shortcut key or right-click and select the **Go to Definition** feature from the right-click menu. The **Go to Definition** feature opens the source in the `.dal` format that contains the base application code. For example, the base application code might contain table metadata and application methods. In the following illustration, the Address type and the HasAddress type open the `Customer.dal` file and locate the reference code of those types by using the **Go To Definition** feature.
+
+:::image type="content" source="media/F12.gif" alt-text="Animation showing F12 opening a referenced AL object's definition.":::
 
 With **Go to Definition**, you can step into the referenced code and set breakpoints on the external code and base application code. Learn more in [Debugging in AL](devenv-debugging.md).
 
-You can always use **Go to Definition** on [!INCLUDE[d365fin_long_md](includes/d365fin_long_md.md)] code. However, if you want to use it on other extensions, the extension package that is now referenced, when originally published, must have the `includeSourceInSymbols` property set to `true`. The `includeSourceInSymbols` property is one of the three options inside the `resourceExposurePolicy` property. An example is, that if A is referencing B you can only use the Go To Definition on types of B, if B, when it was published, had the `includeSourceInSymbols` flag set to `true`. Learn more in [Resource exposure policy setting](devenv-security-settings-and-ip-protection.md).
+The publisher's `resourceExposurePolicy` determines which source code is available for a referenced extension. The `includeSourceInSymbolFile` property controls whether its symbol package includes source code. For example, if extension A references extension B, A can use B's exposed symbols even when B doesn't include implementation code in the symbol file. To view B's implementation code from the downloaded symbol file, B must include that source code. Learn more in [Resource exposure policy setting](devenv-security-settings-and-ip-protection.md).
 
-## Go to Definition
+### Navigate between symbols in dependencies
 
 **Go to Definition** resolves sources from the downloaded application dependency. You can navigate from within a symbol source file (.dal) to another symbol source file. For example, you can use **Go to Definition** from the `Customer` source DAL file in the Base App to the `Customer List` DAL source also defined in the Base App.
 
