@@ -1,29 +1,40 @@
 ---
-title: Snapshot debugging
-description: Overview of how snapshot debugging allows recording running AL code for Business Central.
+title: Snapshot Debugging for AL in Business Central
+description: Learn how to set snappoints, record running AL code in Business Central, and inspect captured execution and variables in Visual Studio Code.
 author: SusanneWindfeldPedersen
-ms.date: 12/17/2026
+ms.date: 12/21/2026
 ms.topic: article
 ms.author: solsen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 
 # Snapshot debugging
 
-> [!NOTE]  
+> [!NOTE]
 > With [!INCLUDE[prod_short](includes/prod_short.md)] 17.2 - Snapshot Debugging is available in production cloud environments.
 
 By using snapshot debugging, you can record AL code that runs on the server, and when it finishes, debug the recorded *snapshot* in Visual Studio Code. Snapshot debugging lets you inspect code execution and variables in the production environment on a cloud service for a specified user session. To create and download a snapshot, you need the **D365 SNAPSHOT DEBUG** permission set or execute permission on system object **9620 Snapshot debugging**. For more information, see [Assign Permissions to Users and Groups](/dynamics365/business-central/ui-define-granular-permissions).
 
-Snapshot debugging introduces the concept of *snappoints*. A snappoint is a breakpoint in Visual Studio Code that is set while creating a snapshot but they don't stop execution of code like regular debugging. Snappoints log the state at the breakpoint for later offline inspection. Snapshot debugging will record AL code as it runs on the server, but will only collect variable information on: 
+## Set snappoints
 
-- Snappoints  
+A *snappoint* is a breakpoint that you set in Visual Studio Code before initializing a snapshot debugging session. During recording, snappoints log the state for later offline inspection. Unlike regular breakpoints, they don't stop execution of the running code. Snapshot debugging records AL code as it runs on the server, but collects variable information only at:
+
+- Snappoints
 - AL exceptions
 
-> [!NOTE]  
+To set a snappoint:
+
+1. Open the AL source file or referenced `.dal` file that contains the code that you want to record.
+2. Select the editor gutter to the left of the line number to add a breakpoint. Select the same position again to remove it.
+3. After you set the breakpoints, [initialize a snapshot debugging session](#initialize-a-snapshot-debugging-session). The snapshot debugger uses these breakpoints as snappoints.
+
+Learn more about setting breakpoints in [Breakpoints](devenv-debugging.md#breakpoints).
+
+> [!NOTE]
 > With [!INCLUDE[prod_short](includes/prod_short.md)] version 18.1, it's possible to snapshot the debug event subscribers triggered by built-in codeunit triggers if a snappoint is placed in an AL file on the stack trace that leads to the built-in method. For more information, see [Snapshot debugging built-in methods](devenv-snapshot-debugging.md#snapshot-debugging-the-built-in-codeunit-triggers).
 
-> [!IMPORTANT]  
+> [!IMPORTANT]
 > To enable snapshot debugging, it's very important that the symbols on the tenant match the symbols on the server. This isn't automatically detected, and must be manually checked. In this release, you can ensure this by copying the specific sandbox and download symbols from that copy. Furthermore, any code that snappoints are set in, must have been deployed, otherwise debugging will not work. For more information, see the section [Downloading symbols on the snapshot debugger endpoint](devenv-snapshot-debugging.md#download-symbols-on-the-snapshot-debugger-endpoint).
 
 ## Snapshot debugging keyboard shortcuts
@@ -54,42 +65,42 @@ Choose whether to run the session on a cloud service or locally. The configurati
 
 When a configuration is defined, a snapshot debugging session can be initialized by selecting <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>, and then selecting **AL:Initialize Snapshot Debugging** or by selecting <kbd>F7</kbd>.
 
-> [!NOTE]  
+> [!NOTE]
 > If you're going to use the snapshot for profiling the code, you must enable the configuration parameter called `executionContext`. For more information, see [AL Profiler Overview](devenv-al-profiler-overview.md).
 
-To record the AL execution, the server will now wait for a connection to happen where the following rules apply: 
+To record the AL execution, the server now waits for a connection where the following rules apply: 
 
-- If a `sessionId` is specified for a `userId` in the given tenant, then it'll be the session that's going to be snapshot debugged. If the specified `sessionId` isn't found or the session, which is found isn't owned by the user specified in `userId` property, then the attach request will fail. 
-- If only a `userId` is specified for a given tenant then the next session, which is specified in the `breakOnNext` configuration parameter is snapshot debugged. 
-- If no `userId` is specified then the next session on a given tenant that validates the `breakOnNext` parameter will be snapshot debugged. 
+- If you specify a `sessionId` for a `userId` in the given tenant, the session is the one to snapshot debug. If the specified `sessionId` isn't found or the session isn't owned by the user specified in the `userId` property, the attach request fails. 
+- If you specify only a `userId` for a given tenant, the next session that the `breakOnNext` configuration parameter specifies is snapshot debugged. 
+- If you don't specify a `userId`, the next session on a given tenant that validates the `breakOnNext` parameter is snapshot debugged. 
 
-> [!TIP]  
+> [!TIP]
 > If you're having difficulty getting the snapshot debugger to attach to a new session using `WebClient` for the `breakOnNext` configuration parameter, then close the browser window and try again.
 
-> [!TIP]  
+> [!TIP]
 > To do snapshot debugging of Service to Service (S2S) web service calls set the `breakOnNext` configuration parameter to `WebServiceClient` in the `launch.json` file and use table explorer to find the `userId` of the user record mapped to the S2S Microsoft Entra authentication Application. When the snapshot session is initialized, trigger the session either from the integration (service or device) or manually by invoking a web service call using tools like Insomnia, Bruno, or Insomnium. For information about creating S2S refer to [Using Service to Service Authentication](../administration/automation-apis-using-s2s-authentication.md), [Client Credentials Grant Flow](/azure/active-directory/develop/v2-oauth2-client-creds-grant-flow), [App-only Authentication](/powershell/exchange/app-only-auth-powershell-v2?view=exchange-ps&preserve-view=true).
 
 Once a snapshot debugging session is initialized, the snapshot debugging session counter on the status bar will be updated and look like this:
 
-:::image type="content" source="media/SnapshotDebugger.png" alt-text="Snapshot debugger counter":::
+:::image type="content" source="media/SnapshotDebugger.png" alt-text="Screenshot of the snapshot debugging session counter in the Visual Studio Code status bar.":::
 
 ## Status of a snapshot debugging session
 
-Clicking on the status bar icon or selecting <kbd>Shift</kbd>+<kbd>F7</kbd>  will bring up a list of all available snapshots.  
-The status list will show the state of a snapshot-debugged session. 
+When you select the status bar icon or press <kbd>Shift</kbd>+<kbd>F7</kbd>, you see a list of all available snapshots.  
+The status list shows the state of a snapshot-debugged session. 
 
 A snapshot debugging session can be in one of the three states:
 
-- **Initialized** - A request is issued and the server is waiting for the next session to be snapshot debugged based on the above rules. 
-- **Started** - You've attached to an end-user session to snapshot debug. 
-- **Finished** - When the snapshot debugging session has finished. 
-- **Downloaded** - When the snapshot file is downloaded. 
+- **Initialized** - You issued a request, and the server is waiting for the next session to snapshot debug based on the preceding rules. 
+- **Started** - You attached to an end-user session to snapshot debug. 
+- **Finished** - The snapshot debugging session is finished. 
+- **Downloaded** - The snapshot file is downloaded. 
 
 ## Stop a snapshot debugging session
 
-You can stop a snapshot debugging session by selecting <kbd>Alt</kbd>+<kbd>F7</kbd>. This brings up all snapshot sessions that have been started. Choosing one will close the session debugging on the server and download the snapshot file. 
+You can stop a snapshot debugging session by pressing <kbd>Alt</kbd>+<kbd>F7</kbd>. This action opens all snapshot sessions that you started. When you select a session, you close the session debugging on the server and download the snapshot file. 
 
-> [!IMPORTANT]  
+> [!IMPORTANT]
 > The snapshot file can contain customer privacy data and must therefore be handled according to the privacy and compliance policies. The file should be deleted when it's not needed anymore.
 
 Snapshot debugging sessions that have produced a snapshot file can be debugged. The location of a snapshot file is controlled by the `al.snapshotOutputPath` configuration parameter. By default it's local to the current workspace and it's called `./.snapshots`. For more information, see [AL Language Extension Configuration](devenv-al-extension-configuration.md).
@@ -100,7 +111,7 @@ To download symbols on a production server, you need permission related entries.
 
 Symbols download is using the **snapshotInitialize** debug configuration settings in Visual Studio Code, which is set up when you choose either **AL: Initialize a snapshot debugging session locally** or **AL: Initialize a snapshot debugging session on cloud**.
 
-```al
+```json
 {
             "name": "snapshotInitialize: MyServer",
             "type": "al",
@@ -113,19 +124,19 @@ Symbols download is using the **snapshotInitialize** debug configuration setting
         },
 ```
 
-> [!IMPORTANT]  
+> [!IMPORTANT]
 > Debugging requires that symbols on the server are matched with the symbols that the user has locally. If this isn't the case, and you set a breakpoint on a given line in Visual Studio Code, the line of the code may differ from what is on the server. For example, if you don't download the symbols from the production servers for snapshot debugging, you can face a scenario where you set a breakpoint in a DAL file on line 12, but line 12 on the server is an empty line or a completely different line because the symbols aren't the same.
 
-## Debugging a snapshot file 
+## Debugging a snapshot file
 
 There are two user actions that will start snapshot debugging:
 
-- Creating a new launch debug configuration and specifying the snapshot file name in the `snapshotFileName` configuration setting. This is the only setting that is needed besides the type, request, and name. 
-- Choosing the status icon or by selecting <kbd>Shift</kbd>+<kbd>F7</kbd> and selecting a finished snapshot-debugged session. 
+- Create a new launch debug configuration and specify the snapshot file name in the `snapshotFileName` configuration setting. This setting is the only one you need besides the type, request, and name. 
+- Choose the status icon or select <kbd>Shift</kbd>+<kbd>F7</kbd> and select a finished snapshot-debugged session. 
 
-Once a snapshot debugging session starts in Visual Studio Code, code execution will stop at the first snappoint. AL exceptions will be treated as snappoints, with the only difference that they can't be removed by the user actions. Other snappoints are regular breakpoints that can be removed or readded by the user actions. If no snappoints are specified in the first recorded methods; the first line is the entry breakpoint. 
+When a snapshot debugging session starts in Visual Studio Code, code execution stops at the first snappoint. AL exceptions are treated as snappoints, with the only difference that user actions can't remove them. Other snappoints are regular breakpoints that user actions can remove or readd. If you don't specify any snappoints in the first recorded methods, the first line is the entry breakpoint. 
 
-The user can set breakpoints and continue execution to these breakpoints for testing because a snappoint is what carries the real information, so a line can be hit. 
+You can set breakpoints and continue execution to these breakpoints for testing because a snappoint carries the real information, so a line can be hit. 
 
 ### Viewing executed code
 
@@ -154,7 +165,7 @@ Snapshot debugging is almost the same as a regular debugging with the difference
 |A snappoint may resolve as a non-reachable breakpoint if there was no execution state on the server hitting the snappoint.|
 |A snapshot debugger session with a [!INCLUDE[prod_short](includes/prod_short.md)] server will be closed if not attached to after 30 minutes.|
 |If a snapshot debugger session is started, it has to be finished after 10 minutes.|
- 
+
 ## Snapshot debugging with an AI agent (MCP server)
 
 [!INCLUDE [2026-releasewave2-later](../includes/2026-releasewave2-later.md)]
@@ -230,7 +241,7 @@ dotnet tool install --global Microsoft.Dynamics.BusinessCentral.Development.Tool
 
 Each MCP host runs that command as a stdio server. You pass the connection target (cloud environment or on-premises server) and the authentication method as command-line `args`. The examples in the following sections connect to a cloud sandbox. For on-premises servers, see [Snapshot debugging MCP proxy](devenv-al-tool.md#snapshot-debugging-mcp-proxy) for information about the `--server`, `--serverinstance`, and `--port` options, as well as the full option and authentication reference.
 
-> [!NOTE]  
+> [!NOTE]
 > The credentials aren't command-line arguments. The proxy has no option for them, so secrets never end up in `args`. The proxy reads them from its environment instead, which you set through the server's `env` block: for **cloud** you can either sign in interactively by using `altool auth login` (the proxy then reads the cached token automatically - no `env` block needed) or set `BC_ACCESS_TOKEN` (a Microsoft Entra access token); for **on-premises** `UserPassword` authentication set `BC_SERVER_USERNAME` and `BC_SERVER_PASSWORD`. Reference an environment variable rather than hardcoding the value so the secret stays out of the config file. In Visual Studio Code, the AL extension handles sign-in for you, so no `env` block is needed when the server is autoregistered.
 
 For a cloud environment, you can authenticate in one of two ways.
@@ -340,7 +351,7 @@ Finally, aside from the extra **D365 ATTACH DEBUG** requirement noted previously
 ## Related information
 
 [Debugging](devenv-debugging.md)  
-[Attach and Debug Next](devenv-attach-debug-next.md)  
-[Developing Extensions](devenv-dev-overview.md)  
-[JSON Files](devenv-json-files.md)  
-[AL Code Navigation](devenv-al-code-navigation.md)  
+[Attach and debug next](devenv-attach-debug-next.md)  
+[Developing extensions](devenv-dev-overview.md)  
+[JSON files](devenv-json-files.md)  
+[AL code navigation](devenv-al-code-navigation.md)  
