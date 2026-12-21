@@ -5,7 +5,7 @@ author: brentholtorf
 ms.author: bholtorf
 ms.service: dynamics-365-business-central
 ms.topic: overview
-ms.date: 12/03/2026
+ms.date: 12/21/2026
 ms.custom: bap-template
 ai-usage: ai-assisted
 ---
@@ -85,6 +85,16 @@ Use the following table to find Business Central functionality for the process a
 | Support inventory to deliver with warehouse management. | [Warehouse management](/dynamics365/business-central/design-details-warehouse-management) |
 | Support forecast to plan with supply planning. | [Planning](/dynamics365/business-central/production-planning) |
 | Support plan to produce with manufacturing. | [Manufacturing](/dynamics365/business-central/production-manage-manufacturing) |
+
+## Connect your apps and business data
+
+[!INCLUDE[prod_short](../includes/prod_short.md)] integrates with a variety of Microsoft apps to help you reduce manual work, collaborate, and make informed decisions. The following are just a few examples of the available integrations and their benefits.
+
+- Integrate with Office and Microsoft 365 apps to work with business data in the apps you already use. For example, analyze customer data in Excel, create sales quotes directly in Outlook, and share record details in Teams to respond to customer inquiries faster.
+- Use Microsoft Power Platform to automate tasks and build apps that fit your business processes. For example, set up approval flows with Power Automate, use your business data in custom apps built with Power Apps, and analyze performance with Power BI reports to support decisions.
+- You can also integrate with Shopify through the Shopify Connector to manage your online stores and business operations together. For example, bring Shopify orders into [!INCLUDE[prod_short](../includes/prod_short.md)] for fulfillment and invoicing to reduce manual data entry and get a combined view of your sales.
+
+Learn more about the available connections in [Integration overview for Business Central](../developer/integration-overview.md).
 
 ## Administer, develop, and support your solution
 
