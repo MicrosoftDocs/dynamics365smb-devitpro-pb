@@ -1,20 +1,21 @@
 ---
-title: "Report Extension Example"
-description: "Reports are used to print or display information from a database."
+title: "Report Extension Example in Business Central"
+description: "Extend a Business Central report with columns from a table extension and a related table. Use this AL example to understand dataset and layout changes."
 author: SusanneWindfeldPedersen
 ms.date: 04/01/2021
 ms.topic: how-to
 ms.author: solsen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 
-# Report Extension Example
+# Report extension example
 
-The following article illustrates how an existing table and report is extended by using extension objects. The code snippets shown in this example don't provide a full end-to-end scenario that can be deployed; they're intended to illustrate the way to extend existing functionality by using the [Table Extension Object](devenv-table-ext-object.md) and [Report Extension Object](devenv-report-ext-object.md).
+This example shows how to extend a table and a report by using extension objects. The code snippets don't provide a complete scenario that you can deploy. They illustrate how to extend existing functionality by using a [table extension object](devenv-table-ext-object.md) and a [report extension object](devenv-report-ext-object.md). The example assumes a `Restaurant` table with `ID` and `Name` fields. The table definition and the report layout files aren't included.
 
 ## The base table - BaseFoodTable
 
-The report extension will be based on the following base table, which holds information about food and specific details that applies to that. The `Color` field in this table is an enum, which is defined with the `FoodColor` enum next.
+The report extension is based on the following table, which holds information about food. The `Color` field uses the `FoodColor` enum defined in the next section.
 
 ```al
 table 50100 BaseFoodTable
@@ -47,9 +48,9 @@ table 50100 BaseFoodTable
 }
 ```
 
-### Defining an enum - FoodColor
+### Define the FoodColor enum
 
-The `FoodColor` enum enables selecting a descriptive color of an item in the `BaseFoodTable`.
+The `FoodColor` enum defines the colors that you can select for an item in `BaseFoodTable`.
 
 ```al
 enum 50100 FoodColor
@@ -68,7 +69,7 @@ enum 50100 FoodColor
 
 ## The base report - FoodReport
 
-The following `FoodReport` object defines a report based on `BaseFoodTable` as a data source. There's a `DataItemLink` to a second table that displays restaurant information. The report is defined with an RDL layout. For more information, see [Creating an RDL Layout Report](devenv-howto-rdl-report-layout.md).
+The following `FoodReport` object uses `BaseFoodTable` as its data source. A `DataItemLink` links each food record to restaurant information in a second table. The report uses an RDL layout. Learn more about defining the layout in [Creating an RDL layout report](devenv-howto-rdl-report-layout.md).
 
 ```al
 report 50100 FoodReport
@@ -102,7 +103,7 @@ report 50100 FoodReport
 
 ## The table extension - GMOFood
 
-In the next code snippet, the table extension `GMOFood` is defined. This table extension extends the `BaseFoodTable` with extra fields to register more details about food. `GMOFood` adds a relation to the `Producer` table through the `ProducerID` key.
+The following table extension, `GMOFood`, adds fields to `BaseFoodTable` to store more details about food. It includes a `ProducerID` integer field. The report extension uses this field to link the `Producer` data item to the `FoodTable` data item. The field isn't a key or a declared table relation.
 
 ```al
 tableextension 50200 GMOFood extends BaseFoodTable
@@ -134,7 +135,7 @@ table 50202 Producer
 
 ## The report extension - FoodExtension
 
-As we've seen in the previous sections, the base table `BaseFoodTable` was extended with the `GMOFood` extension. To reflect that change, it makes sense to extend the `FoodReport` to enable displaying the extra set of fields that were added; both to the existing `FoodTable` and to the new table `Producer`. To do that, we need to use a report extension object. For more information, see [Report Extension Object](devenv-report-ext-object.md). In the `dataset` element, three new columns are added to the `FoodTable` dataitem, and a new `dataitem` element is introduced that adds columns corresponding to the reports source table.
+The `FoodExtension` report extension adds the fields from `GMOFood` to the report dataset. It adds three columns to the existing `FoodTable` data item and a new `Producer` data item with a `ProducerName` column. Learn more about extending reports in [Report extension object](devenv-report-ext-object.md).
 
 ```al
 reportextension 50200 FoodExtension extends FoodReport
@@ -163,22 +164,25 @@ reportextension 50200 FoodExtension extends FoodReport
 }
 ```
 
-The example code above illustrates how additive changes to tables that are used on reports can use report extension objects to reflect these changes.
-Note that `addfirst(Restaurant)` will add the new `Producer` dataitem as the first child dataitem under the existing `Restaurant` dataitem. It won't add another `Restaurant` dataitem.
+This example shows how a report extension can include fields added by a table extension and data from another table.
+
+The `addfirst(Restaurant)` block adds `Producer` as the first child data item under the existing `Restaurant` data item. It doesn't add another `Restaurant` data item. The `DataItemLinkReference = FoodTable` setting makes the link use `ProducerID` from `FoodTable`, even though `Producer` is nested under `Restaurant`.
+
+Learn more about using a `modify` block and a trigger on a data item in the [report extension example with a trigger](devenv-report-ext-object.md#report-extension-example).
 
 ## Related information
 
-[Reports Overview](devenv-reports.md)  
-[Report Object](devenv-report-object.md)  
-[Report Extension Object](devenv-report-ext-object.md)  
-[Using request pages with reports](devenv-request-pages-for-reports.md)   
+[Reports overview](devenv-reports.md)  
+[Report object](devenv-report-object.md)  
+[Report extension object](devenv-report-ext-object.md)  
+[Using request pages with reports](devenv-request-pages-for-reports.md)  
 
-Report extension triggers   
-[OnPostReport (Report Extension) Trigger](triggers-auto/reportextension/devenv-onpostreport-reportextension-trigger.md)  
-[OnPreReport (Report Extension) Trigger](triggers-auto/reportextension/devenv-onprereport-reportextension-trigger.md)  
-[OnAfterAfterGetRecord (Report Extension Data Set Modify) Trigger](triggers-auto/reportextensiondatasetmodify/devenv-onafteraftergetrecord-reportextensiondatasetmodify-trigger.md)  
-[OnAfterPostDataItem (Report Extension Data Set Modify) Trigger](triggers-auto/reportextensiondatasetmodify/devenv-onafterpostdataitem-reportextensiondatasetmodify-trigger.md)  
-[OnAfterPreDataItem (Report Extension Data Set Modify) Trigger](triggers-auto/reportextensiondatasetmodify/devenv-onafterpredataitem-reportextensiondatasetmodify-trigger.md)  
-[OnBeforeAfterGetRecord (Report Extension Data Set Modify) Trigger](triggers-auto/reportextensiondatasetmodify/devenv-onbeforeaftergetrecord-reportextensiondatasetmodify-trigger.md)  
-[OnBeforePostDataItem (Report Extension Data Set Modify) Trigger](triggers-auto/reportextensiondatasetmodify/devenv-onbeforepostdataitem-reportextensiondatasetmodify-trigger.md)  
-[OnBeforePreDataItem (Report Extension Data Set Modify) Trigger](triggers-auto/reportextensiondatasetmodify/devenv-onbeforepredataitem-reportextensiondatasetmodify-trigger.md)
+Report extension triggers  
+[OnPostReport (report extension) trigger](triggers-auto/reportextension/devenv-onpostreport-reportextension-trigger.md)  
+[OnPreReport (report extension) trigger](triggers-auto/reportextension/devenv-onprereport-reportextension-trigger.md)  
+[OnAfterAfterGetRecord (report extension dataset modify) trigger](triggers-auto/reportextensiondatasetmodify/devenv-onafteraftergetrecord-reportextensiondatasetmodify-trigger.md)  
+[OnAfterPostDataItem (report extension dataset modify) trigger](triggers-auto/reportextensiondatasetmodify/devenv-onafterpostdataitem-reportextensiondatasetmodify-trigger.md)  
+[OnAfterPreDataItem (report extension dataset modify) trigger](triggers-auto/reportextensiondatasetmodify/devenv-onafterpredataitem-reportextensiondatasetmodify-trigger.md)  
+[OnBeforeAfterGetRecord (report extension dataset modify) trigger](triggers-auto/reportextensiondatasetmodify/devenv-onbeforeaftergetrecord-reportextensiondatasetmodify-trigger.md)  
+[OnBeforePostDataItem (report extension dataset modify) trigger](triggers-auto/reportextensiondatasetmodify/devenv-onbeforepostdataitem-reportextensiondatasetmodify-trigger.md)  
+[OnBeforePreDataItem (report extension dataset modify) trigger](triggers-auto/reportextensiondatasetmodify/devenv-onbeforepredataitem-reportextensiondatasetmodify-trigger.md)  

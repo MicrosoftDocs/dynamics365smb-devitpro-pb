@@ -1,17 +1,21 @@
 ---
-title: "SumIndexField Technology (SIFT)"
-description: Provides an introduction to SIFT indexes in Business Central.
-ms.date: 04/01/2021
-ms.topic: article
+title: "SumIndexField Technology (SIFT) in Business Central"
+description: Learn how SumIndexField Technology speeds up eligible FlowField calculations and query aggregate results in Business Central by maintaining totals.
+ms.date: 12/09/2026
+ms.topic: overview
 author: jswymer
+ai-usage: ai-assisted
 ---
-# SumIndexField Technology (SIFT)
-SumIndexField Technology \(SIFT\) lets you quickly calculate the sums of numeric data type \(Decimal, Integer, BigInteger, and Duration\) columns in tables, even in tables with thousands of records. SIFT is used to optimize the performance of FlowFields and query results in a [!INCLUDE[prod_short](includes/prod_short.md)] application. SIFT involves performing a series of database calls and calculations before arriving at a result. The topics in this section describes how SIFT is implemented in [!INCLUDE[prod_short](includes/prod_short.md)].  
-  
-## Related information  
+# SumIndexField technology (SIFT)
+
+SumIndexField Technology (SIFT) can speed up sums of normal table fields of the `Decimal`, `Integer`, `BigInteger`, and `Duration` data types, including in tables with thousands of records. SIFT can optimize eligible FlowField calculations and query aggregate results when a suitable SIFT key is available.
+
+[!INCLUDE[prod_short](includes/prod_short.md)] normally maintains these preaggregated totals in SQL indexed views and uses them to calculate requested totals. If no suitable maintained SIFT index is available, the calculation uses the base table. The articles in this section explain how SIFT is implemented in [!INCLUDE[prod_short](includes/prod_short.md)].
+
+## Related information
 
 [SIFT and SQL Server](devenv-sift-and-sql-server.md)  
-[SIFT Tuning and Tracing](devenv-sift-tuning-and-tracing.md)  
-[SIFT Performance](devenv-sift-performance.md)  
-[Migrating from SIFT to NCCI](devenv-migrating-from-sift-to-ncci.md)
-[FlowFields](devenv-flowfields.md)
+[SIFT tuning and tracing](devenv-sift-tuning-and-tracing.md)  
+[SIFT performance](devenv-sift-performance.md)  
+[Migrating from SIFT to NCCI](devenv-migrating-from-sift-to-ncci.md)  
+[FlowFields](devenv-flowfields.md)  

@@ -1,20 +1,21 @@
 ---
-title: "Creating a Printer Extension"
-description: Describes how to create an extension that sets up cloud printers. 
+title: "Create a Printer Extension in Business Central"
+description: Create a Business Central printer extension that registers paper trays and sends PDF reports to an email printer by using supported email codeunits.
 ms.date: 04/01/2021
 ms.topic: how-to
 author: jswymer
+ai-usage: ai-assisted
 ---
-# Creating a Printer Extension
+# Creating a printer extension
 
-This article describes how to use the  [OnAfterSetupPrinters](devenv-onaftersetupprinters-event.md) and [OnAfterDocumentPrintReady](devenv-onafterdocumentprintready-event.md) events to set up different printers for reports.
+Use the [OnAfterSetupPrinters](devenv-onaftersetupprinters-event.md) and [OnAfterDocumentPrintReady](devenv-onafterdocumentprintready-event.md) events to register a printer and send reports to it. This example creates a printer extension that sends PDF reports to an email printer.
 
-## Overview
+## How the example works
 
-This article uses a simplified printer extension example for sending reports to an email printer. The example creates a printer extension that sets up a single email printer. Users can then assign the printer to reports from the **Printer Selections** page in the client. In this article, you will:
+The example registers a single email printer. Users can assign the printer to reports on the **Printer Selections** page. In this article, you:
 
-- Create two codeunits, one that subscribes to the OnAfterSetupPrinters event and another that subscribes to the OnAfterDocumentPrintReady event.
-- Use the **SMTP Mail** and **Mail Management** codeunits that are part of the base application for sending the report via email.
+- Create two codeunits: one subscribes to `OnAfterSetupPrinters`, and the other subscribes to `OnAfterDocumentPrintReady`.
+- Use the `Email Message` and `Email` codeunits to attach the generated report and send it through a configured email account.
 
 <!--
 > [!TIP]
@@ -22,40 +23,37 @@ This article uses a simplified printer extension example for sending reports to 
 -->
 ## Set up printers using the OnAfterSetupPrinters event
 
-This section describes how to use the OnAfterSetupPrinters event to set up a printer. When completed, users can select the printer from on the **Printer Selections** page.
+Use `OnAfterSetupPrinters` to register a printer that users can select on the **Printer Selections** page.
 
-### Getting started 
+### Register the example printer
 
 1. Create an AL project for the printer extension.
 
-    See [Get Started with AL](devenv-get-started.md).
+    Learn more about creating a project in [Get started with AL](devenv-get-started.md).
 
-2. Create a codeunit to use for subscribing to the OnAfterSetupPrinters event.
+2. Create a codeunit to subscribe to `OnAfterSetupPrinters`.
 
-2. Create a method that subscribes to the OnAfterSetupPrinters event.
+3. Create a method that subscribes to `OnAfterSetupPrinters`.
 
-    At this point, your code would look something like this:
-    
-    ```AL
+    At this point, your code looks like this:
+
+    ```al
     codeunit 50100 SetupPrinter
     {
         [EventSubscriber(ObjectType::Codeunit, Codeunit::"ReportManagement", 'OnAfterSetupPrinters', '', true, true)]
         procedure OnSetupPrinters(var Printers: Dictionary of [Text[250], JsonObject])
-        var
-            
         begin
-            
         end;
     }
 
     ```
 
-    For more information about subscribing to events, see [Subscribing to Events](devenv-subscribing-to-events.md). 
-3. Now you can start adding code to the event subscriber method to create the printer payloads.
+    Learn more about event subscribers in [Subscribing to events](devenv-subscribing-to-events.md).
+4. Replace the codeunit scaffold with the following implementation to create the printer payload.
 
-    In this example, you set up a printer named 'My Printer' that has two paper trays: A4 and Custom. There are two ways of setting values for a payload JSON object. You can add properties (key-value pairs) by using the Add method, as shown in the example. Or, you can use the ReadFrom method to read the JSON data from the string into a JsonObject variable (see [Using ReadFrom to create the payload](#readfrom)).  
+    The example registers **My Printer** with an `Upper` tray for A4 paper and a `Custom` tray for a custom paper size. You can construct a `JsonObject` by adding properties with `Add`, as shown in the following code. Alternatively, you can read JSON text with `ReadFrom`, as shown in [Using the ReadFrom method to create the payload](#readfrom).
 
-    ```AL
+    ```al
     codeunit 50100 SetupPrinter
     {
         [EventSubscriber(ObjectType::Codeunit, Codeunit::"ReportManagement", 'OnAfterSetupPrinters', '', true, true)]
@@ -90,43 +88,49 @@ This section describes how to use the OnAfterSetupPrinters event to set up a pri
     }
 
     ```
-4. At this point, you can compile your project, and publish/install the extension on the tenant to test the payload.
+5. Compile the project, and then publish and install the extension on the tenant to test the payload.
 
-    Open the **Printer Selections** page in the client. You should see **My Printer** as an option in the **Printer Name** field. If there are errors with payload, you'll get an error when you try to open the **Printer Name** field. For more information, see [Troubleshooting Printer Payload Errors](devenv-reports-troubleshoot-printing.md). 
+    Open the **Printer Selections** page. **My Printer** is an option in the **Printer Name** field. If the payload is invalid, opening the lookup can cause an error. Learn more about diagnosing these errors in [Working with and troubleshooting payloads](devenv-reports-troubleshoot-printing.md).
 
-  
+
 ### About the printer payload
 
-The event subscriber method has one parameter, which is a dictionary of printers. The key is a name of the printer. The value is a JSON object that is referred to as the payload. The payload specifies information about a specific printer. The payload includes several attributes in the following structure:
+The event subscriber receives a dictionary of printers. Each key is a printer name, and its value is a JSON object called the *printer payload*. The following valid payload describes the two trays used in this example:
 
 ```json
 {
     "version": 1,
-    "description":[default=""],
-    "duplex":[default=false],
-    "color":[default=false],
-    "defaultcopies":[default=1],
-    "papertrays":  
+    "description": "",
+    "duplex": false,
+    "color": false,
+    "defaultcopies": 1,
+    "papertrays":
     [
         {
-            "papersourcekind":'Upper' | 1, 
-            "paperkind":'A4' | 9,
-            "units":[default='HI'],
-            "height":[default=0],
-            "width":[default=0],
-            "landscape":[default=false]
+            "papersourcekind": "Upper",
+            "paperkind": "A4"
+        },
+        {
+            "papersourcekind": "Custom",
+            "paperkind": "Custom",
+            "units": "mm",
+            "height": 322,
+            "width": 236,
+            "landscape": false
         }
     ]
 }
 ```
 
-There are few required attributes, such as `version` and `papertrays`. The `papertrays` attribute must contain at least one paper tray setup, which in turn must include the attributes `papersourcekind` and `paperkind`. For more information about the attributes, see [Printer Payload](devenv-onaftersetupprinters-event.md#printpayload).
+The `version` and `papertrays` attributes are required. The `papertrays` array must contain at least one tray, and each tray requires `papersourcekind` and `paperkind`. Use names or numeric values for these two attributes. For example, `"Upper"` is equivalent to `1`, and `"A4"` is equivalent to `9`.
+
+The optional attributes default to an empty `description`, `false` for `duplex` and `color`, and `1` for `defaultcopies`. For each tray, `units` defaults to `HI`, `height` and `width` to `0`, and `landscape` to `false`. A custom paper size requires positive dimensions, so don't omit `height` and `width` when `paperkind` is `Custom`. Learn more about the attributes in [Printer payload](devenv-onaftersetupprinters-event.md#printpayload).
 
 ### <a name="readfrom"></a>Using the ReadFrom method to create the payload
 
-The following example illustrates how to create a payload by using the ReadFrom method.
+As an alternative to `SetupPrinter`, use the following codeunit to create the same payload with `ReadFrom`. Include only one of these setup codeunits in your extension. Both implementations register **My Printer**, so using both causes a duplicate registration.
 
-```AL
+```al
 codeunit 50101 SetupPrinter2
 {
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"ReportManagement", 'OnAfterSetupPrinters', '', true, true)]
@@ -147,16 +151,16 @@ codeunit 50101 SetupPrinter2
 
 A printer can have several paper trays. If a report doesn't specify which paper tray to use or the specified paper tray isn't present in the printer's setup, a default paper tray is used. The default paper tray is the first one defined in the `papertrays` list.
 
-You can change the paper tray for an existing report by subscribing to the `OnAfterGetPaperTrayForReport` event and setting a value for a `DefaultPage` parameter.
+You can change the default paper tray for an existing report by subscribing to `OnAfterGetPaperTrayForReport` and setting its `DefaultPage` parameter. The event also provides `FirstPage` and `LastPage` parameters.
 
-```AL
+```al
 [EventSubscriber(ObjectType::Codeunit, Codeunit::"ReportManagement", 'OnAfterGetPaperTrayForReport', '', true, true)]
 procedure GetPaperTrayForReport(ReportID: Integer; var FirstPage: Integer; var DefaultPage: Integer; var LastPage: Integer)
 ```
 
-As an alternative, if you're creating a new report, you can set a paper tray by specifying PaperSourceDefaultPage property.
+If you're creating a new report, you can set the default paper tray with the `PaperSourceDefaultPage` property.
 
-```AL
+```al
 report 50103 MyReport
 {
     PaperSourceDefaultPage = Upper;
@@ -255,147 +259,83 @@ page 50101 MyPrinterList
 }
 ```
 -->
-## Handle print using the OnAfterDocumentPrintReady event
+## Handle printing with the OnAfterDocumentPrintReady event
 
-This section describes how to subscribe to the OnAfterDocumentPrintReady event. You subscribe to the OnAfterDocumentPrintReady event to define what happens when a user chooses to print a report. The event subscriber specifies how and where to send the report.
+Subscribe to `OnAfterDocumentPrintReady` to handle a generated PDF report that's ready to send to the selected printer. Your subscriber determines how and where to send the document.
 
-### Getting started
+Exit if `Success` is already `true` or the selected printer isn't yours. Set `Success` to `true` only after your extension successfully handles the print request.
 
-1. Create a codeunit to use for subscribing to the OnAfterDocumentPrintReady event.
-2. Create a method that subscribes to OnAfterDocumentPrintReady event.
+### Send the report to an email printer
 
-    At this point, your code would look something like this:
-    
-    ```AL
+1. Create a codeunit to subscribe to `OnAfterDocumentPrintReady`.
+2. Create a method that subscribes to `OnAfterDocumentPrintReady`.
+
+    At this point, your code looks like this:
+
+    ```al
     codeunit 50102 HandlePrintAction
     {
         [EventSubscriber(ObjectType::Codeunit, Codeunit::ReportManagement, 'OnAfterDocumentPrintReady', '', true, true)]
         procedure OnDocumentPrintReady(ObjectType: Option "Report","Page"; ObjectId: Integer; ObjectPayload: JsonObject; DocumentStream: InStream; var Success: Boolean)
-        var
-            
         begin
-            
         end;
     }
     ```
 
-    For more information about subscribing to events, see [Subscribing to Events](devenv-subscribing-to-events.md). 
-3. Now you can start adding code to the event subscriber method to handle the report payload and send the report.
+    Learn more about event subscribers in [Subscribing to events](devenv-subscribing-to-events.md).
+3. Replace the `HandlePrintAction` scaffold with the completed codeunit in the following example. Don't keep both codeunits with ID `50102`.
 
-    The following code sends a report by email to the printer that is named 'My Printer'. In this example, the printer's email address is 'myprinterb@businesscentral.onmicrosoft.com'.
+    The code sends a report by email when the selected printer is **My Printer**. Replace `myprinter@contoso.com` with your printer's email address before testing. The example uses the default email scenario.
 
-    <!--
-    ```
+    ```al
     codeunit 50102 SendReportByEmail
     {
         [EventSubscriber(ObjectType::Codeunit, Codeunit::ReportManagement, 'OnAfterDocumentPrintReady', '', true, true)]
         procedure OnDocumentPrintReady(ObjectType: Option "Report","Page"; ObjectId: Integer; ObjectPayload: JsonObject; DocumentStream: InStream; var Success: Boolean)
         var
-            SMTPMailSetup: Record "SMTP Mail Setup";
-            SMTPMail: Codeunit "SMTP Mail";
-            Receivers: List of [Text];
+            Email: Codeunit Email;
+            EmailMessage: Codeunit "Email Message";
             PrinterNameToken: JsonToken;
-            PrinterName: Text;
             ObjectNameToken: JsonToken;
-            ObjectName: Text;
-            DocumentTypeToken: JsonToken;
-            DocumentTypeParts: List of [Text];
-            FileExtension: Text;
+            AttachmentName: Text[250];
         begin
-            // Step 1: Make sure code only runs for reports
-            if ObjectType = ObjectType::Report then begin
-    
-                // Step 2: Get report object payload information
-                ObjectPayload.Get('printername', PrinterNameToken);
-                PrinterName := PrinterNameToken.AsValue().AsText();
-                if PrinterName = 'My Printer' then begin
-                    ObjectPayload.Get('objectname', ObjectNameToken);
-                    ObjectName := ObjectNameToken.AsValue().AsText();
-                    ObjectPayload.Get('documenttype', DocumentTypeToken);
-    
-                    // Step 3: Build the email message
-                    DocumentTypeParts := DocumentTypeToken.AsValue().AsText().Split('/');
-                    FileExtension := DocumentTypeParts.Get(DocumentTypeParts.Count);
-                    Receivers.Add('Receiver@test.com');
-                    SMTPMailSetup.GetSetup;
-                    SMTPMail.CreateMessage('Sender', 'Sender@test.com', Receivers, 'Title', 'Message');
-                    SMTPMail.AddAttachmentStream(DocumentStream, ObjectName + '.' + FileExtension);
-    
-                    // Step 4: Send the email for print
-                    SMTPMail.Send;
-                    Success := true;
-                    exit;
-                end;
-            end;
-        end;
-    }
-    ```
-    -->
-    ```AL
-    codeunit 50101 SendReportByEmail
-    {
-        [EventSubscriber(ObjectType::Codeunit, Codeunit::ReportManagement, 'OnAfterDocumentPrintReady', '', true, true)]
-        procedure OnDocumentPrintReady(ObjectType: Option "Report","Page"; ObjectId: Integer; ObjectPayload: JsonObject; DocumentStream: InStream; var Success: Boolean)
-        var
-            SMTPMail: Codeunit "SMTP Mail";
-            PrinterNameToken: JsonToken;
-            PrinterName: Text;
-            ObjectNameToken: JsonToken;
-            ObjectName: Text;
-            DocumentTypeToken: JsonToken;
-            DocumentTypeParts: List of [Text];
-            FileExtension: Text;
-            MailManagement: Codeunit "Mail Management";
-            SendFrom: Text;
-            FileName: Text;
-            Recipients: List of [Text];
-        begin
-            begin
-                // Step 1: Before doing anything, it is important to check the current Success value
-                if Success then
-                    exit;
+            if Success then
+                exit;
 
-                // Step 2: Make sure code only runs for reports
-                if ObjectType = ObjectType::Report then begin
+            if ObjectType <> ObjectType::Report then
+                exit;
 
-                    // Step 3: Get report object payload information
-                    ObjectPayload.Get('printername', PrinterNameToken);
-                    PrinterName := PrinterNameToken.AsValue().AsText();
-                    if PrinterName = 'My Printer' then begin
-                        ObjectPayload.Get('objectname', ObjectNameToken);
-                        ObjectName := ObjectNameToken.AsValue().AsText();
-                        ObjectPayload.Get('documenttype', DocumentTypeToken);
+            if not ObjectPayload.Get('printername', PrinterNameToken) then
+                exit;
+            if PrinterNameToken.AsValue().AsText() <> 'My Printer' then
+                exit;
 
-                        // Step 4: Build the email message
-                        DocumentTypeParts := DocumentTypeToken.AsValue().AsText().Split('/');
-                        FileExtension := DocumentTypeParts.Get(DocumentTypeParts.Count);
-                        Recipients.Add('myprinterb@businesscentral.onmicrosoft.com');
-                        SendFrom := MailManagement.GetSenderEmailAddress();
-                        SMTPMail.CreateMessage('Sender', SendFrom, Recipients, 'Hello this is your report', 'Please take a look');
-                        SMTPMail.AddAttachmentStream(DocumentStream, ObjectName + '.' + FileExtension);
+            ObjectPayload.Get('objectname', ObjectNameToken);
+            AttachmentName :=
+                CopyStr(ObjectNameToken.AsValue().AsText(), 1, MaxStrLen(AttachmentName) - 4) + '.pdf';
 
-                        // Step 5: Send the email for print
-                        SMTPMail.Send;
-                        Success := true;
-                        exit;
-                    end;
-                end;
-            end;
+            EmailMessage.Create(
+                'myprinter@contoso.com', 'Report for printing',
+                'Please print the attached report.', false);
+            EmailMessage.AddAttachment(AttachmentName, 'application/pdf', DocumentStream);
+            Success := Email.Send(EmailMessage, Enum::"Email Scenario"::Default);
         end;
     }
     ```
 
-4. At this point, you can compile and publish/install the extension on a tenant to test.
+4. Compile the extension, then publish and install it on a tenant to test.
 
-    First, make sure that SMTP email is set up on the tenant (see [Set Up Email](/dynamics365/business-central/admin-how-setup-email) in the Application Help).
-    
-    Then, on the **Printer Selections** page, set a report to use 'My Printer', and then run and print the report.
+    Configure an email account and the default account used by the default email scenario. Learn more about configuring the account in [Set up email](/dynamics365/business-central/admin-how-setup-email).
+
+    On the **Printer Selections** page, set a report to use **My Printer**, then run and print the report.
+
+The sample sets `Success` to the result of `Email.Send`. A successful send means the email was sent, not that the physical printer completed the job.
 
 ### About the report payload
 
-The event subscriber receives the printer payload and combines it with the report metadata, like the report's ID. This combination is the report payload. The content of the report itself is received as a stream object. You add code to define how and where to send the report payload for printing. In this example, it's sent as an email.
+The platform combines report metadata with information about the selected printer and passes the resulting *report payload* to the subscriber. The generated report document is supplied separately as `DocumentStream`. Your subscriber uses these inputs to send the document to the printer. In this example, the document is an email attachment.
 
-The report object payload is a JSON object that includes several parameters and values arranged in a specific structure, as shown in the following example
+The following example shows some of the properties in the report payload:
 ```json
 {
     "filterviews":
@@ -408,7 +348,7 @@ The report object payload is a JSON object that includes several parameters and 
     "objectname":"Standard Sales - Invoice",
     "objectid":1306,
     "documenttype":"application/pdf",
-    "invokedby":"00000000-0000-0000-0000-000000000001",
+    "invokedby":"aaaaaaaa-0000-1111-2222-bbbbbbbbbbbb",
     "invokeddatetime":"2020-01-17T15:33:52.48+01:00",
     "companyname":"CRONUS International Ltd.",
     "printername":"My Printer",
@@ -427,13 +367,13 @@ The report object payload is a JSON object that includes several parameters and 
 }
 ```
 
-The parameters can be read but not modified at runtime. For more information about the report payload, see [Report Payload](devenv-onafterdocumentprintready-event.md#reportpayload).
+Treat the report payload as input describing the report and selected printer. Changing the JSON doesn't reconfigure the generated document or the platform's print settings. Your subscriber decides how to submit the document and reports the result through `Success`. Learn more about the properties in [Report payload](devenv-onafterdocumentprintready-event.md#reportpayload).
 
 ## Related information  
 
-[Working With and Troubleshooting Payloads](devenv-reports-troubleshoot-printing.md)  
-[Developing Printer Extensions Overview](devenv-reports-printing.md)  
-[Events in AL](devenv-events-in-al.md)   
-[Publishing Events](devenv-publishing-events.md)   
-[Raising Events](devenv-raising-events.md)   
-[Subscribing to Events](devenv-subscribing-to-events.md)  
+[Working with and troubleshooting payloads](devenv-reports-troubleshoot-printing.md)  
+[Developing printer extensions overview](devenv-reports-printing.md)  
+[Events in AL](devenv-events-in-al.md)  
+[Publishing events](devenv-publishing-events.md)  
+[Raising events](devenv-raising-events.md)  
+[Subscribing to events](devenv-subscribing-to-events.md)  

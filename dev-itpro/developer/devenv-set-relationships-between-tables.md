@@ -1,106 +1,139 @@
 ---
-title: "Setting Relationships Between Tables"
-description: "Relationships between tables in relational database design for Business Central."
+title: "Setting Table Relationships in Business Central"
+description: "Define table relationships in Business Central with the TableRelation property. Learn about conditional relations, lookups, validation, and renaming."
 ms.author: solsen
-ms.date: 04/01/2021
+ms.date: 12/09/2026
 ms.topic: concept-article
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 
-# Setting Relationships Between Tables
+# Setting relationships between tables
 
-It is common to distinguish among the following types of relationships between tables in relational database design:  
-  
-- One-to-many relationships  
-  
-- Many-to-many relationships  
-  
-- One-to-one relationships  
-  
-The one-to-many relationship is the most common. If your database design model indicates that you need to set up a many-to-many relationship, then your design is probably inefficient. You can typically break down a many-to-many relationship into two one-to-many relationships. A one-to-one relationship is usually not optimal and can often be avoided by combining the two tables.  
-  
-## Using relationships  
+In Business Central, use table relationships to connect related records. Relational database design distinguishes among these types of relationships:
 
-If your database contains tables with related data, then you can define a relationship between them. You relate tables by specifying one or more fields that contain the same value in related records. These matching fields often have the same name in each table. You can use relationships to:  
-  
-- Validate data entries  
-  
-- Perform lookup functions in other tables 
-  
-- Propagate changes automatically from one table to other tables  
+- One-to-many relationships
+
+- Many-to-many relationships
+
+- One-to-one relationships
+
+These relationship types describe how records are associated. Implement a many-to-many relationship with a junction table that has a one-to-many relationship with each of the other tables. A one-to-one relationship can be useful when related data needs to be stored separately. If the data doesn't need to be separated, consider whether one table is sufficient.
+
+## Uses of table relationships
+
+If your database contains tables with related data, define a relationship between them. Relate tables by specifying one or more fields that contain the same value in related records. These matching fields often have the same name in each table. Use relationships to:
+
+- Validate data entries
+
+- Perform lookup functions in other tables
+
+- Automatically update eligible related records when a referenced primary key value changes during a rename operation.
 
 <!--
-> [!NOTE]  
+> [!NOTE]
 >  For performance reasons, in pages that use the Field virtual table, the **RelationFieldNo** field is blank for fields with complex table relations. To parse all fields that have any table relationships in the **Field** virtual table is time consuming. Accordingly, data such as complex table relations is not available in windows such as the [!INCLUDE[rim](includes/rim_md.md)] configuration worksheet. For more information, see [Field Virtual Table](Field-Virtual-Table.md).  -->
 
 
-## Table relationships and the TableRelation property  
+## Table relationships and the TableRelation property
 
-Table relationships are defined in the [!INCLUDE[d365_dev_long_md](includes/d365_dev_long_md.md)] using the **TableRelation** property. This property allows you to define both simple and advanced table relations.  
-  
-> [!NOTE]  
-> You can define a relationship only to a field that is a member of the primary key group.  
-  
-Advanced table relations are typically prefixed with a conditional statement and include filters. The following syntax is for table relations.  
-  
-```  
-<TableRelation> =  
-   <TableName>[.<FieldName>] [WHERE(<TableFilters>)] |  
-   if (<Conditions>) <TableName>[.<FieldName>]  
-   [WHERE(<TableFilters>)] else <TableRelation>  
-<Conditions> ::=  
-   <TableFilters>  
-<TableFilters> ::=  
-   [<TableFilter> {,<TableFilter>}]  
-<TableFilter> ::=  
-   <DstFieldName>=CONST(<FieldConst>) |  
-   <DstFieldName>=FILTER(<Filter>)  
-```  
+Define table relationships in [!INCLUDE[d365_dev_long_md](includes/d365_dev_long_md.md)] with the [TableRelation property](properties/devenv-tablerelation-property.md). You can define simple relations or use conditions and filters.
 
-For example:
-```AL
-table 50120 TableWithRelation
+> [!NOTE]
+> You can specify a field in the related table. If you omit the field name, the relation uses the first field of that table's primary key.
+
+The following syntax summarizes table relations. Square brackets indicate optional elements, and braces indicate repetition. Conditions test fields on the record that contains the relation. Filters in `WHERE` apply to the related table.
+
+```text
+<TableRelation> ::=
+    <TableName>[.<FieldName>] [WHERE(<TableFilters>)] |
+    IF (<Conditions>) <TableName>[.<FieldName>]
+        [WHERE(<TableFilters>)] [ELSE <TableRelation>]
+<Conditions> ::= <Condition> {, <Condition>}
+<Condition> ::=
+    <SrcFieldName> = CONST(<FieldConst>) |
+    <SrcFieldName> = FILTER(<Filter>)
+<TableFilters> ::= <TableFilter> {, <TableFilter>}
+<TableFilter> ::=
+    <DstFieldName> = CONST(<FieldConst>) |
+    <DstFieldName> = FILTER(<Filter>) |
+    <DstFieldName> = FIELD(<SrcFieldName>)
+```
+
+The following example selects a customer or item relation based on the `Type` field. Add the enum and table as separate AL files in your extension.
+
+```al
+enum 50121 TypeEnum
 {
-  fields
-  {
-    field(1; Id; Integer) { }
-    field(2; Type; enum TypeEnum) { }
-    field(3; Relation; Code[20])
+    Extensible = false;
+
+    value(0; Customer)
     {
-      TableRelation =
-        if (Type = const (Customer)) Customer
-        else if (Type = const (Item)) Item;
+        Caption = 'Customer';
     }
-  }
+    value(1; Item)
+    {
+        Caption = 'Item';
+    }
 }
 ```
 
-  
-The following table describes each of the symbols.  
-  
-|Symbol|Description|  
-|------------|-----------------|  
-|TableName|Specifies the related table.|  
-|FieldName|Specifies a field in the related table.|  
-|Conditions|Table relations can be conditional.|  
-|TableFilters|A list of table filters.|  
-|TableFilter|A constant expression or a filter expression.|  
-|DstFieldName|Specifies the destination field name.|  
-|Filter|A filter expression, such as 10&#124;20..30.|  
+```al
+using Microsoft.Inventory.Item;
+using Microsoft.Sales.Customer;
 
-## Examples of table relationships  
+table 50120 TableWithRelation
+{
+    fields
+    {
+        field(1; Id; Integer) { }
+        field(2; Type; Enum TypeEnum) { }
+        field(3; Relation; Code[20])
+        {
+            TableRelation =
+                if (Type = const(Customer)) Customer."No."
+                else if (Type = const(Item)) Item."No.";
+        }
+    }
 
-For example, you have an **Orders** table that stores orders and a **Salesperson** table that stores the names of all salespeople in your company. In the **Orders** table, you can include a **Salesperson** field that identifies the salesperson. By setting up a relationship between these two tables, you can check whether the **Salesperson** field in the **Orders** table contains a valid code.  
-  
- ![Table relationships.](../media/NAV_ADG_7_Diag_7.png "NAV\_ADG\_7\_Diag\_7")  
-  
-For example, you have a **Vendors** table with all your vendors and a **Currency Code** table. You can create a relationship between a **Currency Code** field in the **Vendors** table and the **Currency Code** table. This will allow users to look up information about valid currency codes.  
-  
-Furthermore, if you change one of the currency codes in the **Currency Code** table, then the change is automatically propagated to all tables that refer to this code.  
-  
-## Related information  
+    keys
+    {
+        key(PK; Id)
+        {
+            Clustered = true;
+        }
+    }
+}
+```
 
-[Overview of Tables](devenv-tables-overview.md)  
-<!-- [How to: Synchronize Table and SQL Server Relationships](How-to--Synchronize-Table-and-SQL-Server-Relationships.md)  
+
+The following table describes each of the symbols.
+
+|Symbol|Description|
+|------------|-----------------|
+|`TableName`|Specifies the related table.|
+|`FieldName`|Specifies the field in the related table. If omitted, the first primary key field is used.|
+|`Conditions`|Tests fields on the record that contains the relation.|
+|`TableFilters`|A list of filters on the related table.|
+|`TableFilter`|A constant expression, filter expression, or field-value mapping.|
+|`DstFieldName`|Specifies a field in the related table.|
+|`SrcFieldName`|Specifies a field on the record that contains the relation. In `FIELD(SrcFieldName)`, its value filters the destination field.|
+|`FieldConst`|Specifies a constant value.|
+|`Filter`|A filter expression, such as `10\|20..30`.|
+
+## Examples of table relationships
+
+For example, you have an `Orders` table that stores orders and a `Salesperson` table that stores the names of all salespeople in your company. In the `Orders` table, you can include a `Salesperson` field that identifies the salesperson. By setting up a relationship between these two tables, you can check whether the `Salesperson` field in the `Orders` table contains a valid code.
+
+:::image type="content" source="../media/NAV_ADG_7_Diag_7.png" alt-text="Diagram showing how the Salesperson field on an Orders table relates to the Code field on a Salesperson table.":::
+
+For example, the `Vendor` table has a `Currency Code` field whose `TableRelation` refers to the `Currency` table. This relation lets users look up valid currency codes.
+
+When a record in the `Currency` table is renamed to change its primary key `Code` value, Business Central updates eligible related records, including the vendor's currency reference. This behavior applies to relations that participate in rename maintenance. It doesn't mean that ordinary field assignments, `Validate`, or `Modify` operations automatically update all related tables.
+
+## Related information
+
+[Overview of tables](devenv-tables-overview.md)  
+<!-- [How to: Synchronize Table and SQL Server Relationships](How-to--Synchronize-Table-and-SQL-Server-Relationships.md)
 [Maintaining Table Relationships on SQL Server](Maintaining-Table-Relationships-on-SQL-Server.md)   -->
