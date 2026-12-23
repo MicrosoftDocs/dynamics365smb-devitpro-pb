@@ -1,8 +1,9 @@
 ---
 title: "Accessing Columns of a Query Dataset"
-ms.date: 04/29/2024
+ms.date: 12/23/2026
 ms.topic: concept-article
 author: jswymer
+ai-usage: ai-assisted
 ---
 # Accessing Columns of a Query Dataset
 
@@ -20,7 +21,7 @@ ColumnValue := QueryVariable.ColumnName
 
 ## Return Value
 
- The data type of the field that is used by the column, unless the column applies a totaling method as specified by the [Method Property](properties/devenv-method-property.md). If the column applies a totaling method, then data type is an integer for the `Count` method and a decimal for all other totaling methods.  
+ The data type of the field that is used by the column, unless the column applies a totaling method as specified by the [Method Property](properties/devenv-method-property.md). If the column applies a totaling method, then data type is an integer for the `Count` method and a decimal for all other totaling methods. However, `Sum`, `Average`, `Min`, and `Max` return an Integer for an Integer field, and `Sum` and `Average` return a BigInteger for a BigInteger field.  
 
  Returns the value of the column in the current active row.  
 
