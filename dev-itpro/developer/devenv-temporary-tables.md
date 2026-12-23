@@ -2,11 +2,12 @@
 title: Temporary tables
 description: Learn about temporary tables in AL for Business Central.
 ms.custom: bap-template
-ms.date: 06/24/2026
+ms.date: 12/23/2026
 ms.reviewer: solsen
 ms.topic: article
 author: SusanneWindfeldPedersen
 ms.author: solsen
+ai-usage: ai-assisted
 ---
 
 # Temporary tables
@@ -79,6 +80,12 @@ var
 ```
 
 You manipulate the temporary table variable as you would with any other database table. For example, you can apply filters and do searches. Learn more about the operations you can do in [Record Data Type](methods-auto/record/record-data-type.md).
+
+### Pass a temporary record variable to a method
+
+If you pass a temporary record variable by value to a parameter that isn't declared as `temporary`, the parameter isn't temporary. Methods such as `Insert`, `Modify`, and `DeleteAll` then change the table in the database, not the temporary table of the caller. This doesn't apply if the `TableType` property of the table is `Temporary`.
+
+To work on the temporary table of the caller, declare the parameter with `var`. If you declare the parameter as `temporary` without `var`, the parameter is temporary, but its table is empty.
 
 ## Use a SourceTableTemporary property on page objects
 
