@@ -2,10 +2,11 @@
 title: "SourceTableTemporary property"
 description: "Sets whether the source table is a temporary table."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/23/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -31,6 +32,10 @@ Sets whether the source table is a temporary table.
 ```AL
 SourceTableTemporary = true;
 ```
+
+## Remarks
+
+If you open the page with `Page.Run` or `Page.RunModal` and pass a record variable that isn't temporary, the source table of the page isn't temporary. The page then shows rows of the table in the database.
 
 ## Related information
 
