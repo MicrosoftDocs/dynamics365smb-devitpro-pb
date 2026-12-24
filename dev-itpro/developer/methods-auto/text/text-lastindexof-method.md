@@ -2,10 +2,11 @@
 title: "Text.LastIndexOf(Text [, Integer]) Method"
 description: "Reports the one-based index position of the last occurrence of a specified string in this instance."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/23/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -43,6 +44,13 @@ The one-based index of the last occurrence of the specified string in this insta
 
 
 [//]: # (IMPORTANT: END>DO_NOT_EDIT)
+
+## Remarks
+
+The search goes backward from *StartIndex*. A match is found only if all of its characters are at or before *StartIndex*. For example, for the text 'abcabcabc', `LastIndexOf('abc', 9)` returns 7 and `LastIndexOf('abc', 8)` returns 4.
+
+A *StartIndex* of up to the length of the string plus 1 is accepted, and a much greater value causes an error. A *StartIndex* less than 1 also causes an error if the string isn't empty. For an empty string, a *StartIndex* of 0 doesn't cause an error. If *Value* is empty and *StartIndex* is omitted, the method returns the length of the string plus 1.
+
 ## Related information
 [Text Data Type](text-data-type.md)  
 [Get Started with AL](../../devenv-get-started.md)  

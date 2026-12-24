@@ -2,10 +2,11 @@
 title: "Label.IndexOf(Text [, Integer]) Method"
 description: "Reports the one-based index of the first occurrence of the specified string in this instance."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/23/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -41,6 +42,11 @@ The one-based index of the first occurrence of the specified string in this inst
 
 
 [//]: # (IMPORTANT: END>DO_NOT_EDIT)
+
+## Remarks
+
+An error occurs if *StartIndex* is less than 1 or greater than the length of the string plus 1. If *Value* is empty and *StartIndex* is omitted, the method returns 1.
+
 ## Related information
 [Label data type](label-data-type.md)  
 [Getting started with AL](../../devenv-get-started.md)  
