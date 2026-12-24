@@ -2,10 +2,11 @@
 title: "OnOpenPage (Page) trigger"
 description: "Runs after a page is initialized and run."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/23/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -35,7 +36,7 @@ This trigger is executed after the [OnInit Trigger](devenv-oninit-page-trigger.m
 
 You use the **OnOpenPage** trigger to change dynamic properties, including those which can only be changed when the page is opened, such as the [Visible Property](../../properties/devenv-visible-property.md). You can also write to the database from the trigger.  
 
-The **OnOpenPage** trigger is the only trigger that can toggle the [Visible Property](../../properties/devenv-visible-property.md) and the property can only be toggled on columns. 
+A variable that the [Visible Property](../../properties/devenv-visible-property.md) uses can also be set in the **OnInit** trigger. The property isn't limited to columns. For example, it also works on cue groups. 
 
 If an error occurs in the trigger execution, then the page closes.  
 
