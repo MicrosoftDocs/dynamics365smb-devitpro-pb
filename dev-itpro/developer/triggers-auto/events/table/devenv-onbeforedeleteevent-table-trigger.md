@@ -2,10 +2,11 @@
 title: "OnBeforeDeleteEvent (Table) trigger event"
 description: "Executed before a record is deleted from a table."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/23/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -39,6 +40,11 @@ Specifies whether to execute the code in the event trigger when it is invoked. I
 
 
 [//]: # (IMPORTANT: END>DO_NOT_EDIT)
+
+## Remarks
+
+The subscriber also runs when *RunTrigger* is false. *RunTrigger* says whether the triggers of the table and its table extensions run.
+
 ## Related information  
 [Get Started with AL](../../../devenv-get-started.md)  
 [Developing Extensions](../../../devenv-dev-overview.md)   
