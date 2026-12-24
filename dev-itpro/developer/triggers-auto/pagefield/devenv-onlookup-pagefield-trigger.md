@@ -2,10 +2,11 @@
 title: "OnLookup (Page Field) trigger"
 description: "Runs in place of the normal lookup features for the current page."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/23/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -52,7 +53,7 @@ There are three lookup options:
 
 For example, for the Customer Code field, a lookup into the Customer table is provided. If you want a lookup into another table or if you want to place a filter on the table before displaying the lookup, use this trigger.  
 
-If an error occurs in the trigger code, the lookup is canceled.  
+If an error occurs in the trigger code, the lookup is canceled. If the trigger returns **false**, the value of *Text* is discarded and no error is raised.  
 
 You can use this trigger to write to the database.  
 
