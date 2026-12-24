@@ -1,7 +1,7 @@
 ---
 title: Query Data Item Links and Joins in Business Central
 description: Link and join data items in Business Central AL queries, compare five join types, and understand their datasets with SQL examples.
-ms.date: 12/07/2026
+ms.date: 12/23/2026
 ms.topic: how-to
 author: jswymer
 ai-usage: ai-assisted
@@ -307,6 +307,9 @@ A `LeftOuterJoin` includes every record from the upper data item's table, even i
 - For each record in the upper data item, a row is added in the dataset that combines columns from the upper and lower data item.
 
 - When a record in the upper data item has no match, the SQL columns from the lower data item are `NULL`. AL returns the corresponding data-type defaults.
+
+> [!NOTE]
+> A [DataItemTableFilter](properties/devenv-dataitemtablefilter-property.md) on a normal field of the lower data item is applied to the joined result. An upper record isn't returned if it has no matching record that passes the filter. That includes an upper record that has no matching record at all.
 
  The following illustration shows a `LeftOuterJoin` type between tables A and B. The shaded area indicates the records that are included in the resulting dataset. In the sample query, the `Salesperson/Purchaser` table is considered the left table.
 
