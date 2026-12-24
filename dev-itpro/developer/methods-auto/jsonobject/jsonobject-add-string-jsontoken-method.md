@@ -2,10 +2,11 @@
 title: "JsonObject.Add(Text, JsonToken) Method"
 description: "Adds a new property to a JsonObject."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/23/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -44,6 +45,8 @@ An instance of the [JsonObject](jsonobject-data-type.md) data type.
 
 ## Remarks
 The operation will fail if the object already contains a property with the given key.
+
+A JSON object that isn't inside another JSON object or array yet is added by reference, and a later `Add` to the same object also shows in the container. If it's already inside one, a copy is added, and later changes don't reach the copy.
 
 ## Related information
 [JsonObject Data Type](jsonobject-data-type.md)  

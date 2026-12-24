@@ -2,10 +2,11 @@
 title: "JsonObject data type"
 description: "Is a container for any well-formed JSON object."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/23/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -93,6 +94,7 @@ The following methods are available on instances of the JsonObject data type.
 
 > [!NOTE]  
 > For performance reasons all HTTP, JSON, TextBuilder, and XML types are reference types, not value types. Reference types holds a pointer to the data elsewhere in memory, whereas value types store its own data.
+> `Add` keeps a reference to a JSON object only if it isn't inside another JSON object or array yet. Otherwise it adds a copy.
 
 ## Remarks 
 An unitialized variable of JsonObject type represents an empty JSON object. Given a value of JsonObject type, you can check if it is empty by checking that the number of keys in the object is 0.
