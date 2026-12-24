@@ -2,10 +2,11 @@
 title: "MaxOccurs property"
 description: "Sets a value that indicates the maximum number of times an element can occur."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/23/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -56,6 +57,8 @@ The minimum number can be either 1 or 0.
   
 The maximum number can be either 1 or infinite.  
   
+When **MaxOccurs** is `Once` on a table element, an XML export writes only the first record inside each parent element and skips the others without an error. An import fails if the element occurs twice inside the same parent element.
+
 ## Related information  
 
 [Properties](devenv-properties.md)
