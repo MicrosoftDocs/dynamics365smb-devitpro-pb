@@ -2,10 +2,11 @@
 title: "Codeunit.Run(Integer [, var Record]) Method"
 description: "Loads and runs the unit of AL code you specify."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/23/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -42,6 +43,8 @@ This optional parameter identifies a record. This parameter is a record data typ
 ## Transaction semantics
 
 When the return value of the Codeunit.Run method is used, for example using the `if Codeunit.Run() then` pattern, any changes done to the database will be committed at the end of the codeunit, unless an error occurs. If you're already in a transaction you must commit first before calling `Codeunit.Run`.
+
+When `Codeunit.Run` returns false, the database changes that the codeunit made after its last `Commit` are rolled back. Changes that it committed itself stay. Changes that it made to the rows of a temporary record variable that you passed aren't rolled back.
 
 Using the `CommitBehavior` attribute together with `Codeunit.Run`, the implicit commit by `Codeunit.Run` isn't affected by `CommitBehavior`. For more information, see [CommitBehavior Attribute](../../attributes/devenv-commitbehavior-attribute.md).
 
