@@ -2,10 +2,11 @@
 title: "Caption property"
 description: "Sets the string that is used to identify a control or other object in the user interface."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/25/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -77,6 +78,8 @@ Caption = 'Name', Locked = true, Comment = 'Keep like this, do not translate.', 
 ## Remarks
 
 A caption is the text used to show the identity of a control. For example, in the caption bar of a page or a label for another control.  
+
+If a page field shows a Text, Option, Enum, or Decimal field of a global record variable for a different table than the page's source table, and the page field has no caption of its own, its caption is the name of the page field, not the caption of the table field. For a Text field, this happens even if the table field sets the **Caption** property.
 
 > [!NOTE]  
 > For query columns, when you run the query from Object Designer, the About This Query window that opens in the [!INCLUDE[rtc](../includes/rtc_md.md)] displays the value for the [Name Property](./devenv-properties.md) of the query column, not the Caption property or CaptionML Property.  
