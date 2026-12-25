@@ -2,10 +2,11 @@
 title: "FieldRef.Caption() Method"
 description: "Gets the current caption of a field as a String."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/25/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -37,7 +38,7 @@ An instance of the [FieldRef](fieldref-data-type.md) data type.
 
 ## Remarks
 
-The Caption method returns the caption of a field. Caption first looks for a [CaptionML Property](../../properties/devenv-captionml-property.md). If it does not find one, it will use the [Name Property](../../properties/devenv-properties.md). This means that Caption is enabled for multilanguage functionality.  
+The Caption method returns the caption of a field for the current language. The caption comes from the [CaptionClass property](../../properties/devenv-captionclass-property.md), or from the [Caption property](../../properties/devenv-caption-property.md) or [CaptionML property](../../properties/devenv-captionml-property.md) and translation files. If none of these gives a caption for a field that is defined in AL, the method returns the name of the field. This means that Caption is enabled for multilanguage functionality.  
   
 This method is similar to the [FieldCaption Method \(Record\)](../../methods-auto/record/record-fieldcaption-method.md).  
   
