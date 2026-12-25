@@ -2,10 +2,11 @@
 title: "HttpRequestMessage.Method([Text]) Method"
 description: "Gets or sets the method type as defined in the HTTP standard."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/23/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -42,7 +43,7 @@ The HTTP method used by the request message. The default is the GET method.
 
 ## Remarks
 
-Supported return values are DELETE, GET, POST, PATCH, and PUT.
+The method returns the name as you set it, including its casing. Besides DELETE, GET, POST, PATCH, and PUT, you can also set HEAD and OPTIONS without an error.
 
 ## Related information
 [HttpRequestMessage Data Type](httprequestmessage-data-type.md)  
