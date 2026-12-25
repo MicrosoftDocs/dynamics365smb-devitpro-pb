@@ -2,10 +2,11 @@
 title: "Record.Consistent(Boolean) Method"
 description: "Marks a table as being consistent or inconsistent."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/25/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -38,6 +39,10 @@ The mark to be set on the table. If this parameter is true, the table is marked 
 Usually this method is only used for accounting routines. If your accounts do not balance, then the accounts are inconsistent. This method makes sure that inconsistent changes are not made in your accounts.  
   
 If an attempt is made to commit a write transaction when a table is marked as inconsistent, then a message is displayed and all updates that were made in the write transaction are ended.
+
+The same error occurs if you use the return value of `Codeunit.Run`, and a table is still marked as inconsistent when the codeunit ends without an error. In this case, `Codeunit.Run` doesn't return **false**, even if the codeunit doesn't write any data.
+
+To remove the mark, call `Consistent(true)` on the same record variable that you called `Consistent(false)` on. If you call it on another record variable for the same table, the table is still marked as inconsistent.
 
 A typical example of an inconsistency occurs when the sum of all the entries in a table that contains general ledger entries does not balance - is not equal to zero.  
   
