@@ -2,10 +2,11 @@
 title: "MediaSet.Remove(Guid) Method"
 description: "Removes a media object from a MediaSet of a record."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/25/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -40,6 +41,10 @@ Specifies the unique ID that is assigned to the media object that you want to re
 
 ## Remarks  
 The Remove method disassociates the media object from the MediaSet. It does not delete the media object from the database.
+
+If no media object with the given ID is in the MediaSet, `Remove` returns **false** and changes nothing. If the set contains other media objects, no error occurs, even if you omit the return value.
+
+The ID that the [ImportStream method](mediaset-importstream-method.md) returns identifies the MediaSet, not the imported media object. To get the ID of a media object in the set, use the [Item method](mediaset-item-method.md).
 
 ## Example  
 This example uses the REMOVE method and [Item Method \(MediaSet\)](../../methods-auto/mediaset/mediaset-item-method.md) to remove a media object from the MediaSet for record '1000' in the table called TableA. This example assumes the following about TableA:
