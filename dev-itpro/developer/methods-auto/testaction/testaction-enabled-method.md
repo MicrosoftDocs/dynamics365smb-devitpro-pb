@@ -1,11 +1,12 @@
 ---
 title: "TestAction.Enabled() Method"
-description: "Enables an action on a test page."
+description: "Gets whether an action on a test page is enabled."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/25/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -13,7 +14,7 @@ ms.reviewer: solsen
 # TestAction.Enabled() Method
 > **Version**: _Available or changed with runtime version 1.0._
 
-Enables an action on a test page.
+Gets whether an action on a test page is enabled.
 
 
 ## Syntax
