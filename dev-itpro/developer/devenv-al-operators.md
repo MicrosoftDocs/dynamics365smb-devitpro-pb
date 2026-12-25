@@ -5,7 +5,7 @@ author: SusanneWindfeldPedersen
 ms.author: solsen
 ms.reviewer: solsen
 ms.topic: concept-article
-ms.date: 11/11/2026
+ms.date: 12/25/2026
 ai-usage: ai-assisted
 ms.update-cycle: 1095-days
 ms.custom: evergreen
@@ -207,13 +207,17 @@ Operators are organized in a hierarchy that determines the order in which the op
 
 2. `not`, `-` (unary), `+` (unary)
 
-3. `*`, `/`, `div`, `mod`, `and`, `xor`
+3. `*`, `/`, `div`, `mod`, `and`
 
-4. `+`, `-`, `or`
+4. `+`, `-`, `or`, `xor`
 
 5. `>`, `>=`, `<`, `<=`, `=`, `<>`, `in`
 
 6. `..` (range)
+
+If an expression combines `or` and `xor` without parentheses, they're grouped from left to right. For example, `A or B xor C` is the same as `(A or B) xor C`.
+
+The `in` operator is an exception to this list: it's applied before `and`, `or`, and `xor`. For example, `A xor B in [C, D]` is the same as `A xor (B in [C, D])`.
 
 ### Example 1
 
