@@ -2,10 +2,11 @@
 title: "Record.ModifyAll(Any, Any [, Boolean]) Method"
 description: "Modifies a field in all records within a range that you specify."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/25/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -49,6 +50,9 @@ If this parameter is true, the code in the OnModify Trigger is executed. If this
 If no filter is set, the field is modified in all records in the table. If a filter is set, the fields are modified only in the records which fall within the range specified by the filter. Records where the field is already equal to the new value are also updated. 
 
 The `OnValidate` field trigger is never run when `ModifyAll` is used. Using ModifyAll() is recommended if field validation is not wanted or needed. Otherwise, [Record.Modify Method](record-modify-method.md) can be used.
+
+You can't use `ModifyAll` to change a field that is part of the primary key. The code compiles, but a runtime error occurs when the method is called.
+
 
 ## Example
 
