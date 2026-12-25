@@ -2,10 +2,11 @@
 title: "RecordRef.FindSet([Boolean]) Method"
 description: "Finds a set of records in a table based on the current key and filter."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/25/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -13,7 +14,7 @@ ms.reviewer: solsen
 # RecordRef.FindSet([Boolean]) Method
 > **Version**: _Available or changed with runtime version 1.0._
 
-Finds a set of records in a table based on the current key and filter. FINDSET can only retrieve records in ascending order.
+Finds a set of records in a table based on the current key and filter. FindSet reads the records in the current sort order. After you call Ascending(false), it reads them in descending order.
 
 
 ## Syntax
