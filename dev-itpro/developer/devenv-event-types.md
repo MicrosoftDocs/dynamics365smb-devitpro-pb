@@ -1,9 +1,10 @@
 ---
 title: Event types
 description: Business Central supports different types of events including BusinessEvent, IntegrationEvent, Global, and trigger events.
-ms.date: 05/21/2025
+ms.date: 12/23/2026
 ms.topic: concept-article
 author: SusanneWindfeldPedersen
+ai-usage: ai-assisted
 ---
 
 # Event types
@@ -125,7 +126,7 @@ The following table describes the parameters of the trigger events:
 |---------------|----------|-----------------|
 |*Rec*|Record|The table that raises the event.|
 |*xRec*|Record|The table that raises the event.|
-|*RunTrigger*|Boolean|Specifies whether to execute the code in the event trigger when it's invoked. If this parameter is true, the code is executed. If this parameter is false, then the code isn't executed.|
+|*RunTrigger*|Boolean|Specifies whether the triggers of the table and its table extensions run. The event subscriber runs whether this value is true or false.|
 |*CurrFieldNo*|Integer|The number of the field that raises the event.|
 
 #### Order of event execution
