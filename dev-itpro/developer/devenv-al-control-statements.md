@@ -1,7 +1,7 @@
 ---
 title: AL control statements
 description: Compound, conditional, and repetitive control statements in AL for Business Central.
-ms.date: 12/04/2026
+ms.date: 12/25/2026
 ms.update-cycle: 1095-days
 ms.topic: concept-article
 author: SusanneWindfeldPedersen
@@ -519,12 +519,14 @@ exit([<Value>])
 
 An `exit` statement is used to interrupt the execution of an AL trigger. The interruption occurs even when the code is executed inside a loop or a similar structure. The `exit` statement is also used when a local method should return a value.  
 
-Using `exit` without a parameter in a local method corresponds to using the parameter value 0. The AL method will return the value `0` or '' (empty string).  
+If the return value of a local method has a name, `exit` without a parameter returns the value that the named return value has at that point. Otherwise, `exit` without a parameter corresponds to using the parameter value 0, and the AL method returns the value `0` or '' (empty string). If the return value is a record, the AL method returns a record in which each field has its initial value.  
 
 A compile-time error occurs if `exit` is called by using a return parameter from either:  
 
-- System-defined triggers, or 
+- System-defined triggers that don't have a return value, or 
 - Local methods that don't return a value.  
+
+In a trigger that has a return value, you can use `exit` with a value. For example, `exit(false)` in the `OnInsertRecord` trigger of a page stops the page from inserting the record.  
 
 #### Example 19
 
