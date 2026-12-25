@@ -2,10 +2,11 @@
 title: "BlankZero property"
 description: "Indicates whether the system displays zeros (0) and No."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/25/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -28,6 +29,10 @@ Indicates whether the system displays zeros (0) and No.
 ```AL
 BlankZero = true;
 ```
+
+## Remarks
+
+If a page field shows a Decimal or Integer field of a global record variable for a different table than the page's source table, the **BlankZero** property of the table field isn't used. The page field shows zeros even if the table field sets `BlankZero = true`.
 
 ## Related information  
  [BlankNumbers Property](devenv-blanknumbers-property.md)

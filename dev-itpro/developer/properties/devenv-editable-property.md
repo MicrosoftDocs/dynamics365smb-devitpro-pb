@@ -2,10 +2,11 @@
 title: "Editable property"
 description: "Sets a value that indicates whether a field, page, or control can be edited through the UI."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/25/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -41,6 +42,8 @@ Editable = true;
 ## Remarks
 
 For fields, use this property to make a field for display only.  
+
+If a page field shows a Text field of a global record variable for a different table than the page's source table, the setting `Editable = false` on the table field doesn't apply to the page field. To make the page field non-editable, set `Editable = false` on the page field.
 
 For controls, if the **Editable** property for the container that contains this control is set to **false**, then that setting overrides what you enter here.  
 

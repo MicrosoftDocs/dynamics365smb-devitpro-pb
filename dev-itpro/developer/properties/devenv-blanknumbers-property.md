@@ -2,10 +2,11 @@
 title: "BlankNumbers property"
 description: "Indicates whether the system will clear a range of numbers as it formats them."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/25/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -36,6 +37,10 @@ Indicates whether the system will clear a range of numbers as it formats them.
 ```AL
 BlankNumbers = BlankNegAndZero;
 ```
+
+## Remarks
+
+If a page field shows a Decimal field of a global record variable for a different table than the page's source table, the setting `BlankNumbers = BlankNeg` on the table field isn't used. The page field shows negative numbers.
 
 ## Related information  
  [BlankZero Property](devenv-blankzero-property.md)
