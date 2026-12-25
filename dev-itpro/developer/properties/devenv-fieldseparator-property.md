@@ -2,10 +2,11 @@
 title: "FieldSeparator property"
 description: "Sets the string that is to be used to separate fields."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/25/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -43,7 +44,7 @@ FieldSeparator = '<TAB>';
 
 **FieldSeparator** is only used if the **Format** property is set to **Variable Text**. Otherwise, the setting is ignored. 
 
-This property specifies how tables should be separated. The default value is a comma (**<,>**).  
+This property specifies how fields should be separated. The default value is a comma (**<,>**).  
 
 The strings in the preceding table must be entered literally, using the < and > characters. These special strings can be combined and can also be mixed with other characters.  
   
