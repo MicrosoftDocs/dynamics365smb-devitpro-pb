@@ -2,10 +2,11 @@
 title: "RecordRef.GetPosition([Boolean]) Method"
 description: "Gets a string that contains the primary key of the current record."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/25/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -33,7 +34,7 @@ Indicates whether a reference to the field caption or the field number should be
 ## Return Value
 *String*  
 &emsp;Type: [Text](../text/text-data-type.md)  
-The name or number of the field that contains the primary key.
+A string with the primary key fields and their values in the current record. For example, for the key value A2 in a field with the caption Code Cap, the string is `Code Cap=CONST(A2)`, or `Field1=0(A2)` if *UseNames* is **false**.
 
 
 [//]: # (IMPORTANT: END>DO_NOT_EDIT)
