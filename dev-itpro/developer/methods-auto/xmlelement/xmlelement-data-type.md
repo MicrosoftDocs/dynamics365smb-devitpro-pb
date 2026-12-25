@@ -2,10 +2,11 @@
 title: "XmlElement data type"
 description: "Represents an XML element."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/25/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -41,7 +42,7 @@ The following methods are available on instances of the XmlElement data type.
 |[GetChildElements()](xmlelement-getchildelements--method.md)|Gets a list containing the child elements for this element, in document order.|
 |[GetChildElements(Text)](xmlelement-getchildelements-string-method.md)|Gets a list containing the child elements for this element, in document order.|
 |[GetChildElements(Text, Text)](xmlelement-getchildelements-string-string-method.md)|Gets a list containing the child elements for this element, in document order.|
-|[GetChildNodes()](xmlelement-getchildnodes-method.md)|Gets a list containing the child elements for this element, in document order.|
+|[GetChildNodes()](xmlelement-getchildnodes-method.md)|Gets a list containing the child nodes for this element, in document order.|
 |[GetDescendantElements()](xmlelement-getdescendantelements--method.md)|Gets a list containing the descendant elements for this element, in document order.|
 |[GetDescendantElements(Text)](xmlelement-getdescendantelements-string-method.md)|Gets a list containing the descendant elements for this element, in document order.|
 |[GetDescendantElements(Text, Text)](xmlelement-getdescendantelements-string-string-method.md)|Gets a list containing the descendant elements for this element, in document order.|

@@ -2,10 +2,11 @@
 title: "XmlDocument data type"
 description: "Represents an XML document."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/25/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -42,7 +43,7 @@ The following methods are available on instances of the XmlDocument data type.
 |[GetChildElements()](xmldocument-getchildelements--method.md)|Gets a list containing the child elements for this document, in document order.|
 |[GetChildElements(Text)](xmldocument-getchildelements-string-method.md)|Gets a list containing the child elements for this document, in document order.|
 |[GetChildElements(Text, Text)](xmldocument-getchildelements-string-string-method.md)|Gets a list containing the child elements for this document, in document order.|
-|[GetChildNodes()](xmldocument-getchildnodes-method.md)|Gets a list containing the child elements for this document, in document order.|
+|[GetChildNodes()](xmldocument-getchildnodes-method.md)|Gets a list containing the child nodes for this document, in document order.|
 |[GetDeclaration(var XmlDeclaration)](xmldocument-getdeclaration-method.md)|Gets the XML declaration for this document.|
 |[GetDescendantElements()](xmldocument-getdescendantelements--method.md)|Gets a list containing the descendant elements for this document, in document order.|
 |[GetDescendantElements(Text)](xmldocument-getdescendantelements-string-method.md)|Gets a list containing the descendant elements for this document, in document order.|
