@@ -40,7 +40,7 @@ The value to insert into Field.
 
 ## Code example
 
-The following example shows how to use the `Validate` method to validate a field in a record. The example uses the `Customer` table and validates the fields `"No."`, `Name`, `"Phone No."`, `Address`, and `City`. The `Validate` method not only assigns the value but also triggers any validation logic defined for the field in the table. This ensures that the data adheres to any business rules or constraints defined in the table. The `CustomerRec.Insert()` method is called to insert the newly created and validated record into the database. This step doesn't commit the data. If an error occurs before the transaction is committed, the insert is rolled back.
+The following example shows how to use the `Validate` method to validate a field in a record. The example uses the `Customer` table and validates the fields `"No."`, `Name`, `"Phone No."`, `Address`, and `City`. The `Validate` method not only assigns the value but also triggers any validation logic defined for the field in the table. This ensures that the data adheres to any business rules or constraints defined in the table. The `CustomerRec.Insert()` method is called to insert the newly created and validated record into the database. This step doesn't commit the data. If an unhandled error occurs before the transaction is committed, the insert is rolled back.
 
 ```al
 codeunit 50222 MyCodeunit
