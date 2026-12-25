@@ -2,10 +2,11 @@
 title: "File.TextMode([Boolean]) Method"
 description: "Sets whether a file should be opened as an ASCII file or a binary file."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/23/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -46,7 +47,7 @@ An instance of the [File](file-data-type.md) data type.
 
 ## Remarks
 
-This method should be used before File.Open is used to open the file. If you use this method on a file that is already open, then an error occurs.  
+You can also call this method on a file that is already open. No error occurs.  
   
 ## Example  
 
