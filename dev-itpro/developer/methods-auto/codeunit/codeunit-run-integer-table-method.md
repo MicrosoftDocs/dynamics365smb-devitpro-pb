@@ -2,10 +2,11 @@
 title: "Codeunit.Run(Integer [, var Record]) Method"
 description: "Loads and runs the unit of AL code you specify."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/23/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -37,6 +38,11 @@ This optional parameter identifies a record. This parameter is a record data typ
 
 
 [//]: # (IMPORTANT: END>DO_NOT_EDIT)
+
+## Remarks
+
+When `Codeunit.Run` returns false, the database changes that the codeunit made after its last `Commit` are rolled back. Changes that it committed itself stay. Changes that it made to the rows of a temporary record variable that you passed aren't rolled back.
+
 ## See Also
 [Codeunit data type](codeunit-data-type.md)  
 [Getting started with AL](../../devenv-get-started.md)  
