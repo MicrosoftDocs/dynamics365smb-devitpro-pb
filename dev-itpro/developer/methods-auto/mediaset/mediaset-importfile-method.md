@@ -2,10 +2,11 @@
 title: "MediaSet.ImportFile(Text, Text [, Text]) Method"
 description: "Adds a media, such as a JPEG image, to the MediaSet data type field of a record for displaying the media in the client."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/25/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -51,7 +52,7 @@ The unique ID that is assigned to the MediaSet of the record. If you omit this o
 ## Remarks  
  You use this method to upload a media file as part of a collection of media objects that you want to associate with a record. The method is similar to the [ImportFile Method \(Media\)](../../methods-auto/media/media-importfile-method.md) except that this method enables you to import multiple media files for the same record. For example, you can add multiple images for an item in table **27 Item**.
 
- When a media file is imported, a media object is created and stored in the system table **2000000181 Tenant Media** of the application database. The media object is assigned a unique identifier \(GUID\).
+ When a media file is imported, a media object is created and stored in the system table **2000000184 Tenant Media** of the application database. The media object is assigned a unique identifier \(GUID\).
 
  In addition, the media object is assigned to a MediaSet which also has a specific GUID. This GUID is included in the MediaSet data type field as a reference to the media objects. The MediaSet and its GUID are created with the first media that is imported, and the information is stored in table **2000000183 Tenant Media Set**. All additional media objects for the record are then associated with the same MediaSet GUID.  
 
@@ -85,7 +86,7 @@ begin
     Message(Text000,itemRec."No.", count, mediasetId);   
 end;
 ```  
-If you run system table **2000000181 Tenant Media**, you should see the new images in the list.
+If you run system table **2000000184 Tenant Media**, you should see the new images in the list.
 
 ## Related information
 [MediaSet Data Type](mediaset-data-type.md)  

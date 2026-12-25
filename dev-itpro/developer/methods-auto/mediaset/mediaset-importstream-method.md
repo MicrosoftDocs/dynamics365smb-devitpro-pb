@@ -2,10 +2,11 @@
 title: "MediaSet.ImportStream(InStream, Text [, Text]) Method"
 description: "Adds a media file, such as a JPEG image, from an InStream object to the MediaSet of record for displaying in the client."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/25/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -49,7 +50,7 @@ The unique ID that is assigned to the MediaSet of the record. If you omit this o
 ## Remarks  
  You can use this method to upload media that you want to associate with a record to the database. For example, you can upload media to items in table **27 Item**. The method is similar to the [ImportStream Method \(Media\)](../../methods-auto/media/media-importstream-instream-text-text-method.md) except that this method enables you to import multiple media objects on the same record.  
 
-When a media is imported, it is assigned a unique identifier \(GUID\) and stored in the system table **2000000181 Tenant Media** of the application database.
+When a media is imported, it is assigned a unique identifier \(GUID\) and stored in the system table **2000000184 Tenant Media** of the application database.
 
 In addition, the media object is assigned to a MediaSet which also has a specific GUID. This GUID is included in the MediaSet data type field as a reference to the media objects. The MediaSet and its GUID are created with the first media that is imported, and the information is stored in table **2000000183 Tenant Media Set**. All additional media objects for the record are then associated with the same MediaSet GUID.
 
@@ -100,7 +101,7 @@ begin
 end;
 ```  
 
-If you run system table **2000000181 Tenant Media**, you should see the new images in the list.
+If you run system table **2000000184 Tenant Media**, you should see the new images in the list.
 ## Related information
 [MediaSet Data Type](mediaset-data-type.md)  
 [Get Started with AL](../../devenv-get-started.md)  
