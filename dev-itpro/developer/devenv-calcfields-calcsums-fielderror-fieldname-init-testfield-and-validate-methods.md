@@ -1,13 +1,14 @@
 ---
 title: Field calculation methods
 description: CalcFields, CalcSums, FieldError, FieldName, Init, TestField, and Validate Methods in Business Central.
-ms.date: 06/29/2026
+ms.date: 12/25/2026
 ms.update-cycle: 1095-days
 ms.topic: how-to
 author: SusanneWindfeldPedersen
 ms.author: solsen
 ms.reviewer: solsen
 ms.custom: evergreen
+ai-usage: ai-assisted
 ---
 
 # Field calculation methods
@@ -165,7 +166,7 @@ TestField tests whether a field contains a specific value. It has the following 
 Record.TestField(Field, [Value]);  
 ```  
 
-If the test fails, that is, if the field doesn't contain the specified value, an error message is displayed and a run-time error is triggered. This means that any changes that were made to the record are discarded. If the value that you test against is an empty string, the field must have a value other than blank or 0 (zero).  
+If the test fails, that is, if the field doesn't contain the specified value, an error message is displayed and a run-time error is triggered. This means that any changes that were made to the record are discarded. If you don't specify a value, the field must have a value other than blank or 0 (zero). If you test a text or code field against an empty string, the field must be blank.  
 
 ### Automatic navigation behavior
 
