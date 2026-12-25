@@ -2,10 +2,11 @@
 title: "Label.Replace(Text, Text) Method"
 description: "Returns a new Text in which all occurrences of a specified string in the current instance are replaced with another specified string."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/25/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -41,6 +42,11 @@ The end result Text.
 
 
 [//]: # (IMPORTANT: END>DO_NOT_EDIT)
+
+## Remarks
+
+An error occurs if *OldValue* is an empty string, even if the string that you call the method on is also empty. If *NewValue* is an empty string, the method removes all occurrences of *OldValue*.
+
 ## Related information
 [Label data type](label-data-type.md)  
 [Getting started with AL](../../devenv-get-started.md)  
