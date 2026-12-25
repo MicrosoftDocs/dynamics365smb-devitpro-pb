@@ -34,7 +34,7 @@ Defines the direction of the search and how many records to step include. If thi
 ## Return Value
 *[Optional] Steps*  
 &emsp;Type: [Integer](../integer/integer-data-type.md)  
-The number of records that the method moved. It can be smaller than *Steps*: if only two records are left, `Next(10)` returns 2. It's 0 if the method is at the last record and you call `Next()`.
+The number of records that the method moved. It can be smaller than *Steps*: if only two records are left, `Next(10)` returns 2. It's 0 if you call `Next()` at the last record.
 
 
 [//]: # (IMPORTANT: END>DO_NOT_EDIT)

@@ -38,7 +38,7 @@ If you do not specify this parameter, then the next record is found.
 ## Return Value
 *[Optional] Steps*  
 &emsp;Type: [Integer](../integer/integer-data-type.md)  
-The number of records that the method moved. It's negative when the method moves backward, for example -2 after `Next(-2)`. It's 0 if the method is at the first record and you call `Next(-1)`.
+The number of records that the method moved. It's negative when the method moves backward, for example -2 after `Next(-2)`. It's 0 if you call `Next(-1)` at the first record.
 
 
 [//]: # (IMPORTANT: END>DO_NOT_EDIT)
