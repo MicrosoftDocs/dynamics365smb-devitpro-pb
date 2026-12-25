@@ -2,10 +2,11 @@
 title: "RecordRef.FieldIndex(Integer) Method"
 description: "Gets the FieldRef of the field that has the specified index in the table that is referred to by the RecordRef."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/25/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -39,9 +40,9 @@ The FieldRef of the field that has the specified index.
 [//]: # (IMPORTANT: END>DO_NOT_EDIT)
 
 ## Remarks  
- The fields in the primary key are always listed first in the index. Therefore, the order of the fields in the index is not necessarily the same as the order of the fields in the table.  
+ The fields in the primary key are always listed first in the index. Therefore, the order of the fields in the index is not necessarily the same as the order of the fields in the table. The fields that table extensions add aren't necessarily in the order of their field numbers. To get a specific field, use the [Field method](recordref-field-integer-method.md) with the field number.  
 
- If the index is out of the range supplied or if no table is selected, then the method returns an error.  
+ If the index is out of range or if no table is selected, then the method returns an error.  
 
 ## Example  
 
