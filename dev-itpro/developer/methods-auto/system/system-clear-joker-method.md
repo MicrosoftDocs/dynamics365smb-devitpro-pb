@@ -2,10 +2,11 @@
 title: "System.Clear(var Array of [Any]) Method"
 description: "Clears the value of a single variable."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/23/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -54,6 +55,9 @@ If you use **Clear** on a codeunit, only the reference to the codeunit is delete
 If you have an array of controls, the whole array is destroyed when the array variable goes out of scope.  
 
 If you have an array of automation servers, you may clear the whole array at once, or clear each element individually.  
+
+`Clear` on a temporary record variable doesn't delete its rows. To remove them, call `DeleteAll`.
+
 
 ## Example 1
 
