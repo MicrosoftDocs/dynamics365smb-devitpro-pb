@@ -2,10 +2,11 @@
 title: "Record.Validate(Any [, Any]) Method"
 description: "Calls the OnValidate trigger for the field that you specify."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/25/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -39,7 +40,7 @@ The value to insert into Field.
 
 ## Code example
 
-The following example shows how to use the `Validate` method to validate a field in a record. The example uses the `Customer` table and validates the fields `"No."`, `Name`, `"Phone No."`, `Address`, and `City`. The `Validate` method not only assigns the value but also triggers any validation logic defined for the field in the table. This ensures that the data adheres to any business rules or constraints defined in the table. The `CustomerRec.Insert()` method is called to insert the newly created and validated record into the database. This step commits the data, making it available for use in the system.
+The following example shows how to use the `Validate` method to validate a field in a record. The example uses the `Customer` table and validates the fields `"No."`, `Name`, `"Phone No."`, `Address`, and `City`. The `Validate` method not only assigns the value but also triggers any validation logic defined for the field in the table. This ensures that the data adheres to any business rules or constraints defined in the table. The `CustomerRec.Insert()` method is called to insert the newly created and validated record into the database. This step doesn't commit the data. If an error occurs before the transaction is committed, the insert is rolled back.
 
 ```al
 codeunit 50222 MyCodeunit
