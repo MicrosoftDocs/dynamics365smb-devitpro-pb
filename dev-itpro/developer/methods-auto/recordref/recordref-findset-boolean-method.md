@@ -14,7 +14,7 @@ ai-usage: ai-assisted
 # RecordRef.FindSet([Boolean]) Method
 > **Version**: _Available or changed with runtime version 1.0._
 
-Finds a set of records in a table based on the current key and filter. FindSet reads the records in the current sort order. After you call Ascending(false), it reads them in descending order.
+Finds a set of records in a table based on the current key and filter. FindSet reads the records in ascending order by default. After you call Ascending(false), it reads them in descending order.
 
 
 ## Syntax
