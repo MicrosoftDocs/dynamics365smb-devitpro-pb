@@ -2,10 +2,11 @@
 title: "TestPage.FindPreviousField(TestField, Any) Method"
 description: "Finds the previous field in the data set that is displayed on a test page."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/25/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -41,6 +42,11 @@ The value of the field.
 
 
 [//]: # (IMPORTANT: END>DO_NOT_EDIT)
+
+## Remarks
+
+The search starts before the current row and doesn't continue from the last row of the data set.
+
 ## Related information
 [TestPage Data Type](testpage-data-type.md)  
 [Get Started with AL](../../devenv-get-started.md)  
