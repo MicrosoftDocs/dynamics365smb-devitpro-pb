@@ -2,10 +2,11 @@
 title: "InStream.ReadText(var Text [, Integer]) Method"
 description: "Reads text from an InStream object."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/23/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -52,6 +53,9 @@ If you do not use the optional return value and the data being read is less than
   
 If you use the return value, you must verify the validity of the data that has been read.  
   
+
+On a UTF-8 stream, the return value is the number of bytes of the returned text, not the number of characters. To get the number of characters, use `StrLen` on the text.
+
 ## Example
 
 This example shows to use the InStream.ReadText method to read stream from a text file. This example is only supported on Business Central on-premises.
