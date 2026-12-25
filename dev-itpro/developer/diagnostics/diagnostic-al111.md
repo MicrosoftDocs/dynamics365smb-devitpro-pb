@@ -2,10 +2,11 @@
 title: "Compiler Error AL0111"
 description: "Semicolon expected."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/25/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -28,7 +29,7 @@ Common causes:
 - A missing `;` after an assignment, a method call, or a variable declaration.
 - A property line that isn't terminated.
 
-Some constructs must *not* end with a semicolon. Don't add one after a `moveafter` or `movebefore` operation in a `tableextension` or `pageextension`, and don't put a semicolon on the statement immediately before an `else`.
+Some constructs must *not* end with a semicolon. Don't add one after a `moveafter` or `movebefore` operation in a `tableextension` or `pageextension`, and don't put a semicolon on the statement immediately before the `else` of an `if` statement. The statement before the `else` of a `case` statement can end with a semicolon.
 
 ```al
 // Missing semicolon -> AL0111
