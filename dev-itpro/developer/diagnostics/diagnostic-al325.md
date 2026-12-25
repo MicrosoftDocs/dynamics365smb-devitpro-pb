@@ -2,10 +2,11 @@
 title: "Compiler Error AL0325"
 description: "The field '{0}' in the table '{1}' cannot be included in a key because its type is '{2}'."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/25/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -18,7 +19,7 @@ The field '{0}' in the table '{1}' cannot be included in a key because its type 
 
 
 ## Description
-Only fields of the type Guid, Decimal or Integer can be included in a key.  
+The field has a data type that isn't allowed in a key. Examples of types that are allowed are Code, Decimal, Guid, Integer, and Option.  
 
 [//]: # (IMPORTANT: END>DO_NOT_EDIT)
 ## Related information  
