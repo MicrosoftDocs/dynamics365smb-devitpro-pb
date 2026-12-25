@@ -2,10 +2,11 @@
 title: "TestPage.Last() Method"
 description: "Sets the current row of the test page as the last row in the data set."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/25/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -36,7 +37,7 @@ An instance of the [TestPage](testpage-data-type.md) data type.
 ## Remarks  
 If *TestPage* is closed or has never been opened, then the method call fails.  
 
-The Last method loops over all records until it sets  the identifies the current record.  For each record, the [OnAfterGetCurrRecord Trigger](../../triggers-auto/page/devenv-onaftergetcurrrecord-page-trigger.md) is executed.  
+When the Last method moves to the last row, the [OnAfterGetCurrRecord Trigger](../../triggers-auto/page/devenv-onaftergetcurrrecord-page-trigger.md) is executed for that row, not for the rows before it.  
   
 ## Example  
  This example sets the current row to the last customer in the dataset. It requires that you create a TestPage variable named CustomerList with a Subtype of Customer List.  
