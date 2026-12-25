@@ -2,10 +2,11 @@
 title: "RecordRef.Next([Integer]) Method"
 description: "Steps through a specified number of records and retrieves a record."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/25/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -33,7 +34,7 @@ Defines the direction of the search and how many records to step include. If thi
 ## Return Value
 *[Optional] Steps*  
 &emsp;Type: [Integer](../integer/integer-data-type.md)  
-Defines the direction of the search and how many records to include.
+The number of records that the method moved. It can be smaller than *Steps*: if only two records are left, `Next(10)` returns 2. It's 0 if you call `Next()` at the last record.
 
 
 [//]: # (IMPORTANT: END>DO_NOT_EDIT)
