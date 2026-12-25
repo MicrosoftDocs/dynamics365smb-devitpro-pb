@@ -2,10 +2,11 @@
 title: "List data type"
 description: "Represents a strongly typed list of ordered objects that can be accessed by index."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/23/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -45,7 +46,7 @@ The following methods are available on instances of the List data type.
 
 ## Remarks  
 
-The List can only be used with simple types i.e. you can have a List of [Integer] but cannot have a List of [Blob]. Similarly, the List data type does not support holding instantiated records. For this purpose, use temporary tables.
+The List can be used with simple types, for example a List of [Integer], and also with interfaces and codeunits, but you cannot have a List of [Blob]. Similarly, the List data type does not support holding instantiated records. For this purpose, use temporary tables. On a List of an interface, `Contains` and `IndexOf` raise an error.
 
 Lists are 1-based indexed, that is, the indexing of a List begins with 1.
 
