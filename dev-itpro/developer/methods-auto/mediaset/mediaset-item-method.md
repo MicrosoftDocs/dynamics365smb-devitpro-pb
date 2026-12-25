@@ -2,10 +2,11 @@
 title: "MediaSet.Item(Integer) Method"
 description: "Gets the unique identifier (GUID) of a media object that is assigned to a MediaSet on a record."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/25/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -37,6 +38,11 @@ The unique identifier (GUID) of the media object.
 
 
 [//]: # (IMPORTANT: END>DO_NOT_EDIT)
+
+## Remarks
+
+The index of the first media object in the MediaSet is 1. Learn more in [Indexing of media objects in a media set](../../devenv-working-with-media-on-records.md#Indexing). An error occurs if *Index* is 0 or greater than the number of media objects in the MediaSet. To get this number, use the [Count method](mediaset-count-method.md).
+
 
 ## Example  
 For an example of using the Item method, see this [example](../../methods-auto/mediaset/mediaset-insert-method.md).
