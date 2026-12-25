@@ -1,11 +1,12 @@
 ---
 title: Formatting values, dates, and time
 description: Learn how to format values, dates, and time in Business Central.
-ms.date: 07/03/2026
+ms.date: 12/25/2026
 ms.topic: concept-article
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
 ms.author: solsen
+ai-usage: ai-assisted
 ---
 
 # Formatting values, dates, and time
@@ -174,10 +175,12 @@ The following table shows the standard Time formats with the regional setting of
   
 |**US Time**|**Format**|**Example**|  
 |-----------------|----------------|-----------------|  
-|\<Hours12>:\<Minutes,2>:\<Seconds,2>\<Second dec.> \<AM/PM>|0|4:35:55 AM|  
-|\<Hours12>:\<Minutes,2>:\<Seconds,2>\<Second dec.> \<AM/PM>|1|4:35:55.553 AM|  
-|\<Hours24,2>\<Filler Character,0>\<Minutes,2>\<Seconds,2> \<Second dec.>T|2|043555 .553T|  
+|\<Hours12,2>:\<Minutes,2>:\<Seconds,2> \<AM/PM>|0|4:35:55 AM|  
+|\<Hours12,2>:\<Minutes,2>:\<Seconds,2>\<Second dec.> \<AM/PM>|1|4:35:55.553 AM|  
+|\<Hours24,2>\<Filler Character,0>\<Minutes,2>\<Seconds,2>\<Second dec.>T|2|043555.553T|  
 |\<XML format>|9|04:35:55.553|  
+
+In the US time formats 0 and 1, the text starts with a space if the hour has only one digit.
 
 ## Standard dateTime formats
 
@@ -214,10 +217,12 @@ The following table shows the standard DateTime formats with the regional settin
 
 |**Boolean**|**Format**|**Example**|  
 |-----------------|----------------|-----------------|  
-|\<Text>|0|True/False|  
-|\<Text>|1|True/False|  
+|\<Text>|0|Yes/No|  
+|\<Text>|1|Yes/No|  
 |\<Number>|2|1/0|  
 |\<XML format>|9|true/false|  
+
+The examples for formats 0 and 1 are for English. The text depends on the language, for example `Nein` for `false` in German. To get `true` or `false` independent of the language, use format 9.
 
 ## Standard GUID formats  
 
