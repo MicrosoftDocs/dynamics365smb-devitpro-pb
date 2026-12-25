@@ -41,7 +41,7 @@ If this parameter is true, the code in the OnInsert Trigger is executed. If this
 
 ## Remarks
 
-When you insert a record into a database table, the platform assigns the SystemId. A SystemId that you assign to the record variable before you call this method isn't kept. To insert a record with a specific SystemId, use [Insert(Boolean, Boolean)](record-insert-boolean-boolean-method.md) with the *InsertWithSystemId* parameter set to **true**.
+A SystemId that you assign to a record variable of a database table before you call this method isn't kept. To insert a record with a specific SystemId, use [Insert(Boolean, Boolean)](record-insert-boolean-boolean-method.md) with the *InsertWithSystemId* parameter set to **true**.
 
 ## Related information
 [Record Data Type](record-data-type.md)  
