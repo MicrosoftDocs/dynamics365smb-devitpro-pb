@@ -3,7 +3,7 @@ title: AL variables
 description: Description of AL user-defined and system-defined variables.
 ms.reviewer: solsen
 ms.topic: concept-article
-ms.date: 11/11/2026
+ms.date: 12/26/2026
 ai-usage: ai-assisted
 ms.update-cycle: 1095-days
 author: KennieNP
@@ -37,7 +37,7 @@ You must follow the following rules and restrictions when you name variables:
 
 - Uppercase and lowercase letters aren't distinct. For example, Smith and SMITH refer to the same variable.  
 
-- The maximum length of a variable name is 128 characters.  
+- The maximum length of a variable name is 120 characters. If you enclose the name in quotation marks, the quotation marks count, so the maximum is 118 characters.  
 
 - A variable can't have the same name as an AL method or a reserved word. This applies to both uppercase and lowercase spellings. For example, you can't use `begin` as a valid variable name.  
 
@@ -45,7 +45,7 @@ When you name a variable, you can't use special characters unless you enclose th
 
 - The first character must be one of the following:  
 - A letter or an underscore
-- The first character is followed by a maximum of 29 characters, which can be any of the following:  
+- The first character can be followed by any of the following characters:  
   - A letter
   - An underscore
   - A digit
