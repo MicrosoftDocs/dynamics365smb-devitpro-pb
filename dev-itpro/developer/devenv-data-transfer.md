@@ -4,8 +4,9 @@ description: Learn about the DataTransfer object type and how to use it to move 
 author: jswymer
 ms.topic: how-to
 ms.author: jswymer
-ms.date: 03/07/2023
+ms.date: 12/26/2026
 ms.reviewer: jswymer
+ai-usage: ai-assisted
 ---
 
 # Transferring data between tables using DataTransfer
@@ -56,7 +57,7 @@ The DataTransfer object can be used for essentially two operations:
 - Copy data from entire rows in a table to rows in another table. A typical scenario is when you've made a table obsolete.
 
 > [!IMPORTANT]
-> The DataTransfer object can only be used in upgrade code and it'll throw a runtime error if used outside of upgrade codeunits.  
+> The DataTransfer object can only be used in upgrade code, and in install code that runs while an extension is being installed. In other code, methods such as `AddFieldValue` and `CopyRows` raise a runtime error.  
 >
 > Using the DataTransfer object in install codeunits, it's checked that the install code is running inside the scope of installing an extension, meaning that the install code is triggered from the `OnInstallAppPerDatabase` and `OnInstallAppPerCompany` events that are emitted during installation.
 
