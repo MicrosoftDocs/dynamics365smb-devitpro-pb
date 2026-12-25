@@ -2,10 +2,11 @@
 title: "Compiler Error AL0321"
 description: "Variable {0} cannot be included in the data set."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/25/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -18,7 +19,7 @@ Variable {0} cannot be included in the data set. Only simple types and record fi
 
 
 ## Description
-Only variables of the type BigInteger,Boolean, Char, Decimal, Integer, Option, Enum, Text and Code can be included in the data set.  
+Variables of types such as BigInteger, Boolean, Char, Code, Date, Decimal, Enum, Integer, Option, and Text can be included in the data set.  
 
 [//]: # (IMPORTANT: END>DO_NOT_EDIT)
 ## Related information  
