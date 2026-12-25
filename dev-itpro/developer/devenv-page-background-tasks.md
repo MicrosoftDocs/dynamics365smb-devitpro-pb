@@ -3,7 +3,7 @@ title: "Page Background Tasks in Business Central"
 description: Create page background tasks in Business Central to run read-only calculations, handle results and errors, and keep pages responsive.
 author: jswymer
 ms.author: jswymer
-ms.date: 12/07/2026
+ms.date: 12/26/2026
 ms.topic: how-to
 ms.reviewer: jswymer
 ai-usage: ai-assisted
@@ -504,7 +504,7 @@ The task ID check leaves errors from unrelated tasks untouched. This demonstrati
 
 The `TestPage` data type includes `RunPageBackgroundTask`, which runs the worker in a child session and waits for completion. The following test codeunit is a smoke-test example that displays the returned dictionary. It isn't an assertion-based test suite.
 
-By default, this helper doesn't invoke completion or error triggers. Set `RunCompletionTriggers` to `true` to test their handling. The helper doesn't reproduce production scheduling, timeouts, or page-close and navigation cancellation.
+By default, this helper doesn't invoke completion or error triggers. Set `RunCompletionTriggers` to `true` to test their handling. The helper doesn't reproduce production scheduling, timeouts, or page-close and navigation cancellation. A task that you run with this helper can read changes that the test didn't commit, but not in every case.
 
 ```AL
 codeunit 50122 MyPBTCodeunit
