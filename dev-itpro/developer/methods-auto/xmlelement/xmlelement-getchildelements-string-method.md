@@ -2,10 +2,11 @@
 title: "XmlElement.GetChildElements(Text) Method"
 description: "Gets a list containing the child elements for this element, in document order."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/25/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -37,6 +38,11 @@ A list containing the child elements for this element, in document order.
 
 
 [//]: # (IMPORTANT: END>DO_NOT_EDIT)
+
+## Remarks
+
+A name without a namespace only matches elements that aren't in a namespace. For elements in a namespace, including a default namespace (`xmlns="..."`), use [GetChildElements(Text, Text)](xmlelement-getchildelements-string-string-method.md).
+
 ## Related information
 [XmlElement Data Type](xmlelement-data-type.md)  
 [Get Started with AL](../../devenv-get-started.md)  
