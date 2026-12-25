@@ -2,10 +2,11 @@
 title: "OnQueryClosePage (Page) trigger"
 description: "Runs when a page closes and before the OnClosePage trigger executes."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/23/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -43,7 +44,7 @@ The CloseAction chosen by the user; usually OK or Cancel.
 ## Remarks
 
 > [!IMPORTANT]  
-> The trigger is only invoked when the page is hosted in a modal popup window \(MPO\).  
+> The trigger is also invoked when the page isn't modal, for example a page opened with `Page.Run`.  
 
 If the page that is closing and all its child pages return **true** in the OnQueryClosePage trigger, then the [OnClosePage Trigger](devenv-onclosepage-page-trigger.md) is called for all child pages and then for the parent page.  
 
