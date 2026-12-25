@@ -2,10 +2,11 @@
 title: "Record.DeleteAll([Boolean]) Method"
 description: "Deletes all records in a table that fall within a specified range."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/23/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -36,10 +37,10 @@ Specifies whether to run the AL code in the OnDelete Trigger. If this parameter 
 ## Remarks
 
 > [!IMPORTANT]  
-> By design, the global variables of the record instance being deleted will be initialized to their default value during the **DeleteAll** method execution, independently of the value that was previously set.
+> `OnDelete` doesn't run on your record variable. It runs on a new instance that has default values in its global variables, and that one instance is used for all records.
 
 > [!NOTE]  
-> Setting `RunTrigger` to **false** only affects the `OnDelete` trigger. The `OnBeforeDelete` and `OnAfterDelete` triggers from table extensions will still run regardless.
+> Setting `RunTrigger` to **false** skips the `OnDelete` trigger of the table and the `OnBeforeDelete`, `OnDelete`, and `OnAfterDelete` triggers of table extensions. Subscribers to `OnBeforeDeleteEvent` and `OnAfterDeleteEvent` still run for each record.
 
 ## Related information
 [Record Data Type](record-data-type.md)  
