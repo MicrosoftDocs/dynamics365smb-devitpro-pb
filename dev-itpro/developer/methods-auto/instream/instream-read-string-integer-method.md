@@ -2,10 +2,11 @@
 title: "InStream.Read(var Text [, Integer]) Method"
 description: "Reads a specified number of bytes from an InStream object."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/23/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -46,7 +47,7 @@ Describes the number of characters to be read. If you do not specify Length, the
 
 Read reads until the specified length or a zero byte. For more information about how zero bytes and line endings are read, see [WRITE, WriteText, Read, and ReadTEXT Method Behavior Regarding Line Endings and Zero Terminators](../../devenv-write-read-methods-line-break-behavior.md).
  
-If the optional return value \(*Read*\) is not present and the data being read is less than the length requested to be read, then you receive an error message.  
+If a stream with the default encoding or UTF-8 encoding holds less data than the requested length, the method returns the data that is left. No error occurs, even if you omit the optional return value \(*Read*\).  
   
 If the return value is present, then you must verify the validity of the data that has been read.
 
