@@ -2,10 +2,11 @@
 title: "Record.SetView(Text) Method"
 description: "Sets the current sort order, key, and filters on a table."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/23/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -36,7 +37,7 @@ A string that contains the sort order, key, and filter to set. The string format
 ## Remarks  
 The value of the *String* parameter can be returned by the [GetView Method \(Record\)](record-getview-method.md) with the UseNames parameter explicitly set to *false*.
 
-If the SetView method is executed with an empty string, all the filters are removed and the primary key is used.
+If you call `SetView` with an empty string, it removes the filters of the current filter group and uses the primary key. Filters in other filter groups stay, and a descending sort order stays descending.
 
 If no table is selected, the SetView method fails.
 
