@@ -2,10 +2,11 @@
 title: "JsonObject.Add(Text, Text) Method"
 description: "Adds a new property to a JsonObject."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/23/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -45,11 +46,11 @@ An instance of the [JsonObject](jsonobject-data-type.md) data type.
 ## Remarks
 The operation will fail if the object already contains a property with the given key.
 
-Note that text constants, such as labels or raw text values assigned in the source code, will be transformed by the compiler. All characters that require escaping in C# strings will be prefixed with the backslash symbol ('\\'). These characters include single and double quotes, backslashes, control characters (for example, line feed or tab). For more information, refer to [String escape sequences](/dotnet/csharp/programming-guide/strings/#string-escape-sequences).
+The text is stored as given. A backslash in the text is an ordinary character. For example, `'C:\temp'` is stored with one backslash, followed by `temp`. Characters that JSON requires to be escaped, such as quotes and backslashes, are escaped when the object is written with `WriteTo`. `AsText` returns them without the escaping.
 
 ## Example 1
 
-In this example, the newline symbol '\n' is changed to '\\\\n' when the value is added to the JSON object.
+In this example, the label holds a backslash followed by n. `WriteTo` escapes the backslash.
 
 ```AL
 local procedure AddMultilineTextValue()
