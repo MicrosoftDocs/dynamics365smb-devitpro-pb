@@ -2,10 +2,11 @@
 title: "Record.SetFilter(Any, Text [, Any,...]) Method"
 description: "Assigns a filter to a field that you specify."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/23/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -43,7 +44,7 @@ Replacement values to insert in replacement fields in the filter expression. The
 
 ## Remarks
 
-`SetFilter` does not filter for empty values. For example, if you set `MyRecord.SetFilter(MyTextField, '');` no filter is applied.
+`SetFilter` does not filter for empty values. For example, if you set `MyRecord.SetFilter(MyTextField, '');` no filter is applied. The call also removes a filter that the field already has in the current filter group.
 This method is like the SetFilter Method (FieldRef) method. For more information, see [FieldRef.SetFilter(String [, Any,...]) Method](../fieldref/fieldref-setfilter-method.md).
   
 The filter set by the [SetFilter Method (Record)](record-setfilter-method.md) or the [SetRange Method (Record)](record-setrange-method.md) apply to the currently selected filter group. For more information see [FilterGroup Method (Record)](record-filtergroup-method.md).
