@@ -2,10 +2,11 @@
 title: "Text.ConvertStr(Text, Text, Text) Method"
 description: "Replaces all chars in source found in FromCharacters with the corresponding char in ToCharacters and returns the converted string."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/23/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -49,7 +50,7 @@ The input string with the converted characters.
   
  If the lengths of the *FromCharacters* and *ToCharacters* strings are not equal, then a run-time error occurs.  
   
- If either the *FromCharacters* or the *ToCharacters* strings are empty, then the source is returned unchanged.  
+ If the *FromCharacters* and *ToCharacters* strings are both empty, the source is returned unchanged. If only one of them is empty, a run-time error occurs.  
   
 ## Example  
 
