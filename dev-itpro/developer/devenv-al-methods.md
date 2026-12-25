@@ -2,11 +2,12 @@
 title: Working with AL methods
 description: Methods also known as procedures are a fundamental programming element in AL for Business Central.
 ms.custom: evergreen
-ms.date: 04/17/2024
+ms.date: 12/25/2026
 ms.update-cycle: 1095-days
 ms.topic: concept-article
 author: SusanneWindfeldPedersen
 ms.collection: get-started
+ai-usage: ai-assisted
 ---
 
 # Working with AL methods
@@ -116,7 +117,7 @@ In a method call, the parameters are separated by commas, and the optional param
   
 When passing parameters there are two options; you can be *passing by value*, which is the default behavior, or *passing by reference*, in which case you must specify the `var` keyword. 
 
-- If a parameter is *passed by value*, then a *copy of the variable* is passed to the method. Any changes that the method makes to the value of the variable are local changes that affect only the copy, not the variable itself.
+- If a parameter is *passed by value*, then a *copy of the variable* is passed to the method. Any changes that the method makes to the value of the variable are local changes that affect only the copy, not the variable itself. `List` and `Dictionary` are reference types. If the method adds items to the `List` or `Dictionary` that the caller passes by value, the items are also added for the caller.
   
 - If a parameter is *passed by reference*, then a *reference to the variable* is passed to the method. The method can change the value of the variable itself.  
 
