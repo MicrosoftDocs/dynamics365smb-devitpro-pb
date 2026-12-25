@@ -3,7 +3,7 @@ title: AL variables
 description: Description of AL user-defined and system-defined variables.
 ms.reviewer: solsen
 ms.topic: concept-article
-ms.date: 11/11/2026
+ms.date: 12/26/2026
 ai-usage: ai-assisted
 ms.update-cycle: 1095-days
 author: KennieNP
@@ -119,7 +119,7 @@ Automatic type conversion in assignments can occur between the string data types
 The same assignment rules apply for arrays in AL. Furthermore, if the left operand in an assignment (the variable) is an array, the dimension or dimensions of the right side expression must correspond to the dimension or dimensions of the variable.  
 
 > [!NOTE]  
-> The type conversion that occurs in assignments can cause runtime errors even though the data types are convertible. A runtime error can occur in an assignment if the converted value is outside the valid range for the left side variable. Also, a runtime error can occur if the converted value is outside the valid range for a parameter in a method call.
+> The type conversion that occurs in assignments can cause runtime errors even though the data types are convertible. A runtime error can occur in an assignment if the converted value is outside the valid range for the left side variable. Also, a runtime error can occur if the converted value is outside the valid range for a parameter in a method call. A runtime error also occurs if you assign a `Decimal` value that has a fractional part to an `Integer` variable, or pass it to an `Integer` parameter. The value isn't rounded or truncated.
 
 ### Valid assignments
 
