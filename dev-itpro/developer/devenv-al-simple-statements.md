@@ -1,7 +1,7 @@
 ---
 title: AL simple statements
 description: Describes the simple, single-line statements in AL for Business Central with examples
-ms.date: 01/24/2025
+ms.date: 12/25/2026
 ms.update-cycle: 1095-days
 ms.topic: concept-article
 ms.author: solsen
@@ -9,6 +9,7 @@ author: SusanneWindfeldPedersen
 ms.collection: get-started
 ms.reviewer: solsen
 ms.custom: evergreen
+ai-usage: ai-assisted
 ---
 
 # AL simple statements
@@ -105,7 +106,7 @@ You use `AssertError` statements in test methods to test how your application be
 > [!NOTE]
 > `AssertError` expects any type of error including UI error messages.
 
-If a simple or compound statement that follows the `AssertError` keyword causes an error, then execution successfully continues to the next statement in the test method. You can get the error text of the statement by using the [GetLastErrorText method](./methods-auto/library.md).  
+If a simple or compound statement that follows the `AssertError` keyword causes an error, then execution successfully continues to the next statement in the test method. The error rolls back the current transaction, including changes to records in the database that were made before the `AssertError` statement and weren't committed. You can get the error text of the statement by using the [GetLastErrorText method](./methods-auto/library.md).  
 
 If a statement that follows the `AssertError` keyword doesn't cause an error, then the `AssertError` statement causes the following error and the test method that is running produces a FAILURE result:  
 
