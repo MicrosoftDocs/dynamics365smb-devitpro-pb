@@ -2,10 +2,11 @@
 title: "JsonValue.SetValue(BigInteger) Method"
 description: "Set the contents of the JsonValue variable to the JSON representation of the given value."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/23/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -34,7 +35,7 @@ An instance of the [JsonValue](jsonvalue-data-type.md) data type.
 [//]: # (IMPORTANT: END>DO_NOT_EDIT)
 
 ## Remarks 
-- When Value is BigInteger, Decimal, the value will be stored as a String to not lose precision.
+- When *Value* is a BigInteger or Decimal, it's serialized as a JSON number, not as a JSON string.
 - The JsonValue will be disconnected from its current JSON tree and the data contained by the JsonValue will be replaced with the new value.
 
 ## Related information

@@ -2,10 +2,11 @@
 title: "JsonArray.Insert(Integer, BigInteger) Method"
 description: "Inserts the value at the given index in the array while shifting all the values to the right by one position."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/23/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -47,7 +48,7 @@ An instance of the [JsonArray](jsonarray-data-type.md) data type.
 > [!NOTE]  
 > The JsonArray is 0-based by design.
 
-The operation will fail if the Index is smaller than 0 or greater or equal than JsonArray.Count.
+The operation fails if Index is smaller than 0 or greater than `JsonArray.Count`. An Index equal to `JsonArray.Count` appends the value at the end.
 
 ## Related information
 [JsonArray Data Type](jsonarray-data-type.md)  
