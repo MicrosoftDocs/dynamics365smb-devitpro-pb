@@ -2,10 +2,11 @@
 title: "RecordRef.CurrentKeyIndex([Integer]) Method"
 description: "Gets or sets the current key of the table referred to by the RecordRef."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/25/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -13,7 +14,7 @@ ms.reviewer: solsen
 # RecordRef.CurrentKeyIndex([Integer]) Method
 > **Version**: _Available or changed with runtime version 1.0._
 
-Gets or sets the current key of the table referred to by the RecordRef. The current key is set or returned as a number. This first key = 1, and so on. If RecordRef does not have an active record, CURRENTKEYINDEX will return -1. If this value is then passed to KEYINDEX, an index out of bounds error will occur. Therefore it is important to implement a check of the RecordRef parameter.
+Gets or sets the current key of the table referred to by the RecordRef. The current key is set or returned as a number. This first key = 1, and so on. If the RecordRef isn't open, CurrentKeyIndex raises the error 'The record is not open.'. It returns -1, for example, after GetTable from a record variable that is sorted on a field that no key of the table starts with. If this value is then passed to KEYINDEX, an index out of bounds error will occur. Therefore it is important to implement a check of the RecordRef parameter.
 
 
 ## Syntax
