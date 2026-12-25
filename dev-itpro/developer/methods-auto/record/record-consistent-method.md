@@ -40,9 +40,12 @@ Usually this method is only used for accounting routines. If your accounts do no
   
 If an attempt is made to commit a write transaction when a table is marked as inconsistent, then a message is displayed and all updates that were made in the write transaction are ended.
 
-The same error occurs if you use the return value of `Codeunit.Run`, and a table is still marked as inconsistent when the codeunit ends without an error. In this case, `Codeunit.Run` doesn't return **false**, even if the codeunit doesn't write any data.
+If you use the return value of `Codeunit.Run`, the same error also occurs in the following cases. In these cases, `Codeunit.Run` doesn't return **false**, even if the codeunit doesn't write any data.
 
-To remove the mark, call `Consistent(true)` on the same record variable that you called `Consistent(false)` on. If you call it on another record variable for the same table, the table is still marked as inconsistent.
+- A table is already marked as inconsistent when you call `Codeunit.Run`, and no data has been changed in the transaction yet. The error occurs before the codeunit runs.
+- The codeunit marks a table as inconsistent, and ends without an error while the table is still marked. The error occurs when the codeunit ends.
+
+If only one record variable has marked the table as inconsistent, call `Consistent(true)` on that variable to remove the mark. If you call it on another record variable for the same table instead, the table is still marked as inconsistent.
 
 A typical example of an inconsistency occurs when the sum of all the entries in a table that contains general ledger entries does not balance - is not equal to zero.  
   
