@@ -2,10 +2,11 @@
 title: "Text.PadLeft(Integer [, Char]) Method"
 description: "Returns a new Text that right-aligns the characters in this instance by padding them on the left, for a specified total length."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/25/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -43,6 +44,11 @@ The end result Text.
 
 
 [//]: # (IMPORTANT: END>DO_NOT_EDIT)
+
+## Remarks
+
+*Count* is the minimum length of the result. If the string already has *Count* characters or more, the method returns it unchanged and doesn't shorten it. If you omit *Char*, the method adds spaces. An error occurs if *Count* is negative.
+
 ## Related information
 [Text Data Type](text-data-type.md)  
 [Get Started with AL](../../devenv-get-started.md)  
