@@ -2,10 +2,11 @@
 title: "DataTransfer.SetTables(Integer, Integer) Method"
 description: "Sets the source and destination tables for the data transfer."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/25/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -42,6 +43,9 @@ The destination table for the transfer.
 [!INCLUDE[data-transfer](../../../developer/includes/data-transfer.md)]
 
 Use this method when copying data in rows or fields of table to rows or fields of another table. For more information, see [Transferring Data Between Tables](../../../developer/devenv-data-transfer.md).
+
+If you call `SetTables` again before you copy the data, the field mappings that you added before are kept. If you then map the same destination field again, an error occurs and nothing is copied. To start over with other tables, call `Clear` on the DataTransfer variable first. `Clear` also removes the source filters and the constant values.
+
 
 ## Example
 
