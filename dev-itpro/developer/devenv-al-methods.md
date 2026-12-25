@@ -2,11 +2,12 @@
 title: Working with AL methods
 description: Methods also known as procedures are a fundamental programming element in AL for Business Central.
 ms.custom: evergreen
-ms.date: 04/17/2024
+ms.date: 12/25/2026
 ms.update-cycle: 1095-days
 ms.topic: concept-article
 author: SusanneWindfeldPedersen
 ms.collection: get-started
+ai-usage: ai-assisted
 ---
 
 # Working with AL methods
@@ -120,6 +121,29 @@ When passing parameters there are two options; you can be *passing by value*, wh
   
 - If a parameter is *passed by reference*, then a *reference to the variable* is passed to the method. The method can change the value of the variable itself.  
 
+If a parameter is an array, the array that you pass must have the same number of dimensions as the parameter, but the lengths of the dimensions can differ from the lengths in the parameter declaration. Inside the method, the array has the lengths of the array that you passed. The [ArrayLen method](methods-auto/system/system-arraylen-method.md) returns these lengths. Reading or writing an element with an index outside these lengths causes a runtime error, even if the index is valid for the lengths in the parameter declaration. This behavior is the same for arrays passed by value and by reference.
+
+In the following example, the parameter is declared with 5 elements, but the method is called with arrays of 3 and 8 elements. The loop uses `ArrayLen` to include all elements of the array that was passed.
+
+```AL
+procedure AddArrays()
+var
+    ThreeNumbers: array[3] of Integer;
+    EightNumbers: array[8] of Integer;
+    Total: Integer;
+begin
+    Total := AddNumbers(ThreeNumbers); // The loop in AddNumbers runs 3 times
+    Total := AddNumbers(EightNumbers); // The loop in AddNumbers runs 8 times
+end;
+
+local procedure AddNumbers(Numbers: array[5] of Integer) Total: Integer
+var
+    i: Integer;
+begin
+    for i := 1 to ArrayLen(Numbers) do
+        Total += Numbers[i];
+end;
+```
 
 ## Example 1  
 
