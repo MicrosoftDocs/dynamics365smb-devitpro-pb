@@ -1,10 +1,11 @@
 ---
 title: Testing the application overview
 description: Learn about how to use automated tests in Business Central
-ms.date: 09/30/2025
+ms.date: 12/25/2026
 ms.reviewer: solsen
 ms.topic: overview
 author: jswymer
+ai-usage: ai-assisted
 ---
 
 # Testing the application overview
@@ -79,7 +80,7 @@ Learn more in [Create Handler methods](devenv-creating-handler-methods.md).
 
 You use `AssertError` statements in test methods to test how your application behaves under failing conditions. These statements are called positive and negative tests. The `AssertError` keyword specifies that an error is expected at run time in the statement that follows the `AssertError` keyword.
 
-If a simple or compound statement that follows the `AssertError` keyword causes an error, then execution successfully continues to the next statement in the test method. You can get the error text of the statement by using the [GETLASTERRORTEXT Method](methods-auto/system/system-getlasterrortext--method.md).
+If a simple or compound statement that follows the `AssertError` keyword causes an error, then execution successfully continues to the next statement in the test method. The error rolls back the current transaction, including changes to records in the database that were made before the `AssertError` statement and weren't committed. You can get the error text of the statement by using the [GETLASTERRORTEXT Method](methods-auto/system/system-getlasterrortext--method.md).
 
 If a statement that follows the `AssertError` keyword doesn't cause an error, then the `AssertError` statement causes the following error and the test method that's running produces a FAILURE result.
 
