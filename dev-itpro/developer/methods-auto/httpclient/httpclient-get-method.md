@@ -2,10 +2,11 @@
 title: "HttpClient.Get(Text, var HttpResponseMessage) Method"
 description: "Sends a GET request to get the resource identified by the request URL."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/23/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -41,6 +42,11 @@ Accessing the HttpContent property of HttpResponseMessage in a case when the req
 
 
 [//]: # (IMPORTANT: END>DO_NOT_EDIT)
+
+## Remarks
+
+If the host name can't be resolved, `Get` returns false. Reading the content of *Response* then raises no error and returns an empty text.
+
 
 ## Ways that HttpClient.Get calls can fail
 The method HttpClient.Get can fail and return false in the following ways:
