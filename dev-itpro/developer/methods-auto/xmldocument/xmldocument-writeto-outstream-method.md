@@ -2,10 +2,11 @@
 title: "XmlDocument.WriteTo(OutStream) Method"
 description: "Serializes and saves the current node to the given variable."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/25/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -37,6 +38,12 @@ The OutStream to which you want to save the serialized representation of the nod
 
 
 [//]: # (IMPORTANT: END>DO_NOT_EDIT)
+
+## Remarks
+
+If the document has no XML declaration, it's written as UTF-8, and a declaration with `encoding="utf-8"` is added. The output starts with a byte order mark if nothing was written to the OutStream before.
+
+If the document has an XML declaration with an encoding, that encoding decides how the document is written, not the text encoding of the OutStream. For example, a document that declares ISO-8859-1 is written in ISO-8859-1, also to an OutStream that was created with `TextEncoding::UTF8`.
 
 
 ## Example
