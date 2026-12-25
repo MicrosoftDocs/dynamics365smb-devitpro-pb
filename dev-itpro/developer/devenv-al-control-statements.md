@@ -1,7 +1,7 @@
 ---
 title: AL control statements
 description: Compound, conditional, and repetitive control statements in AL for Business Central.
-ms.date: 12/04/2026
+ms.date: 12/25/2026
 ms.update-cycle: 1095-days
 ms.topic: concept-article
 author: SusanneWindfeldPedersen
@@ -380,6 +380,8 @@ foreach <Element> in <List> do
 ```  
 
 The *`<List>`* variable must be of the List, XmlNodeList, XmlAttributeCollection, or JsonArray type. The *`<Element>`* variable must be a data type that is compatible with elements specified by the *`<List>`*.  
+
+If the *`<List>`* variable is of the List type, don't change it in the loop. If the statement in the loop calls `Add`, `Insert`, `RemoveAt`, or `Set` on the variable, a runtime error occurs when the loop continues with the next element.
 
 The following code example iterates through a list of customer names and returns each customer name in a message.
 
