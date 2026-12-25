@@ -2,10 +2,11 @@
 title: "Media.ExportStream(OutStream) Method"
 description: "Exports the current media object (such as a JPEG image) that is used on record to an OUTSTREAM object."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/25/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -37,6 +38,11 @@ The OutStream object that is created by the object that will receive the media c
 
 
 [//]: # (IMPORTANT: END>DO_NOT_EDIT)
+
+## Remarks
+
+If the Media field is empty, `ExportStream` returns **false** and writes nothing to the stream. In this case, no error occurs, even if you omit the return value. To check whether the field contains media, use the [HasValue method](media-hasvalue-method.md).
+
 
 ## Example  
  This example uses the ExportStream to iterate over a sample table named **My Items** table and export any media that is used on records to an OutStream that is created on a file object.  
