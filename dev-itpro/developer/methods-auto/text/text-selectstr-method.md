@@ -2,10 +2,11 @@
 title: "Text.SelectStr(Integer, Text) Method"
 description: "Retrieves a substring from a comma-separated string."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/23/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -42,9 +43,9 @@ The substring from the comma-separated string at the index specified.
 
 ## Remarks
   
-Any trailing commas are removed before the operation starts.  
+Every comma separates two values, so a trailing comma adds an empty value at the end.  
   
-If *Number* is less than 1 or greater than the number of real values \(excluding trailing commas\) in the string, then an error is returned.  
+If *Number* is less than 1 or greater than the number of values in the string, then an error is returned.  
   
 Quotes aren't supported. For example, a,b,"c,d",e is treated as a five-element substring where substring 4 is d".  
   
@@ -93,12 +94,12 @@ var
     Text002: Label '11,22,33,,55,,,';
 begin
     CommaStr2 := Text002;  
-    SubStr5 := SelectStr(6,CommaStr2);  
+    SubStr5 := SelectStr(9,CommaStr2);  
     Message('>%1<\', SubStr5);  
 end;
 ```  
   
- This example returns an error.  
+ This example returns an error, because the string has only eight values.  
 
 ## Related information
 [Text Data Type](text-data-type.md)  
