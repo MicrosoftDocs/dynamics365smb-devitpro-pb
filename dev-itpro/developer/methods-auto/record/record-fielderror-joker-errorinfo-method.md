@@ -2,10 +2,11 @@
 title: "Record.FieldError(Any, ErrorInfo) Method"
 description: "Stops the execution of the code causing a run-time error, and creates an error message for a field."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/25/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -40,6 +41,8 @@ Additional information to include in the error if the test fails.
 ## Remarks  
 
 Like a runtime error, this method causes the system to automatically end any transaction.  
+
+The **Message** of the *ErrorInfo* parameter is used in the same way as the *Text* parameter in example 3. The error text is the caption of the field, the message, and then the table caption and the primary key. If the message is empty, the error has the default text that examples 1 and 2 show.
   
 ## Programming guidelines
 
