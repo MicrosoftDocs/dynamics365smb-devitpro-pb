@@ -2,10 +2,11 @@
 title: "Media.ImportStream(InStream, Text [, Text]) Method"
 description: "Adds a media type (MIME), such as jpeg image, from an InStream object to a Media data type field of a record for displaying the media in the client."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/25/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -50,6 +51,8 @@ The unique ID that is assigned to the media object in the database. You can also
  You can use this method to import media into the database, and associate the media with a record. For example, you can upload an image of all items in table **27 Item**. When media is imported, the object is stored in the system table **2000000184 Tenant Media** of the application database.  
 
 If you import media on a record that already has a media object, and a modify operation is performed, the original media object will be permanently deleted from the database. However, if there are other rows in the same table that reference the original media object from the same field index, the original media object is not deleted from the database. This behavior allows a row to be copied.
+
+The server can re-encode a picture when you import it. For example, the size and the content of a stored PNG file can differ from the file that you imported.
 
 ## Example  
 **Preparation:**   
