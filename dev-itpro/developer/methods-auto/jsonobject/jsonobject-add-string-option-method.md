@@ -2,10 +2,11 @@
 title: "JsonObject.Add(Text, Option) Method"
 description: "Adds a new property to a JsonObject."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/23/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -44,6 +45,8 @@ An instance of the [JsonObject](jsonobject-data-type.md) data type.
 
 ## Remarks
 The operation will fail if the object already contains a property with the given key.
+
+An Option value is stored as its ordinal number, not as its name.
 
 ## Related information
 [JsonObject Data Type](jsonobject-data-type.md)  
