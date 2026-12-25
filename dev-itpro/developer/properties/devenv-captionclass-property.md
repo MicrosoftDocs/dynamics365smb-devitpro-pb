@@ -2,10 +2,11 @@
 title: "CaptionClass property"
 description: "Controls the caption that is used in the label of a field in a database table or in the label of a control on a page."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/25/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -50,7 +51,7 @@ The `Caption Class` (codeunit 42) in the system application exposes two events; 
 
 For more information, see the system [Caption Class](https://github.com/microsoft/BCApps/tree/main/src/System%20Application/App/Caption%20Class).
 
-The Caption Class raises an `OnResolveCaptionClass` event for any other value of `<Caption Area>`.
+The Caption Class raises an `OnResolveCaptionClass` event for any other value of `<Caption Area>`. The result is cached in the session. As long as it's in the cache, the event isn't raised again for the same `CaptionClass` value in the same language, even if you close and reopen the page. To clear the cache, use the [SelectLatestVersion method](../methods-auto/database/database-selectlatestversion--method.md).
 
 ```al
 [IntegrationEvent(false, false)]
