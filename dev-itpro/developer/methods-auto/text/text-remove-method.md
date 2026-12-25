@@ -2,10 +2,11 @@
 title: "Text.Remove(Integer [, Integer]) Method"
 description: "Returns a new Text in which a specified number of characters from the current string are deleted."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/25/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -43,6 +44,15 @@ The end result Text.
 
 
 [//]: # (IMPORTANT: END>DO_NOT_EDIT)
+
+## Remarks
+
+If you omit *Count*, the method deletes all characters from *StartIndex* to the end of the string. An error occurs in these cases:
+
+- *StartIndex* is less than 1.
+- *Count* is omitted, and *StartIndex* is greater than the length of the string plus 1.
+- *Count* is negative or greater than the number of characters from *StartIndex* to the end of the string.
+
 ## Related information
 [Text Data Type](text-data-type.md)  
 [Get Started with AL](../../devenv-get-started.md)  
