@@ -2,10 +2,11 @@
 title: "FieldRef.GetEnumValueCaptionFromOrdinalValue(Integer) Method"
 description: "Gets an Enum value (or Option member) caption for the from the Enum metadata for the field that is currently selected."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/25/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -37,6 +38,11 @@ The Enum value caption.
 
 
 [//]: # (IMPORTANT: END>DO_NOT_EDIT)
+
+## Remarks
+
+If the Enum field or Option field has no value with the ordinal *Ordinal*, no error occurs. The method returns the ordinal as text, not an empty text.
+
 ## Related information
 [FieldRef Data Type](fieldref-data-type.md)  
 [Get Started with AL](../../devenv-get-started.md)  
