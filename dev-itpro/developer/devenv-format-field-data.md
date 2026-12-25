@@ -1,10 +1,11 @@
 ---
 title: Formatting the data in a field
 description: Learn how to format data in a field, either on the table level or on the page/report level.
-ms.date: 07/03/2026
+ms.date: 12/25/2026
 ms.topic: concept-article
 author: jswymer
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 
 # Formatting decimal values in fields
@@ -19,6 +20,8 @@ This article describes how you can format the decimal values that appear in fiel
 ## Implementation overview
 
 When you use a field on a page or report, set the **AutoFormatType** and **AutoFormatExpression** properties directly on the page field or report field \(column\), or set them on the underlying table field. If you specify the properties on the table field, the format applies wherever you use the field. Specifying the properties on the page or report field only applies the format to the specific page or report. If you specify the properties on the table field and the page or report field, the settings on the page or report field take precedence.  
+
+There's an exception if the table field sets `AutoFormatType = 10`. A page field that sets `AutoFormatType = 0`, or that sets only the **DecimalPlaces** property, still uses the format of the table field. To show a different format on the page, set `AutoFormatType = 10` and a different **AutoFormatExpression** on the page field.
 
 
 When you use the **AutoFormatType** and **AutoFormatExpression** properties to format a field, two events are raised by the system codeunit **45 Auto Format**: OnResolveAutoFormat and OnAfterResolveAutoFormat.
@@ -111,7 +114,9 @@ report 50143 MyCustomerReport
 
 The settings for the **AutoFormatType**, **AutoFormatExpression**, and **DecimalPlaces** properties depend on the type of data that you display. For example, this data could be currency amounts, unit amounts, simple decimals, or ratios. Usually, the **AutoFormatType** property is the primary setting. It determines the options for setting the **DecimalPlaces** and **AutoFormatExpression** properties.  
 
-If you don't set the **AutoFormatType** property or set it to an incorrect value, the default setting is used, regardless of whether the **AutoFormatExpression** or **DecimalPlaces** properties are set. The default setting uses `AutoFormatType = 1` and `AutoFormatExpression = ''`.
+If you set the **DecimalPlaces** property on a page field, and neither the page field nor the table field sets the **AutoFormatType** property, the value is shown with the number of decimal places that you set.
+
+If none of the three properties is set on the page field or on the table field, the default setting is used. If you set the **AutoFormatType** property to an incorrect value, the default setting is used, regardless of whether the **AutoFormatExpression** or **DecimalPlaces** properties are set. The default setting uses `AutoFormatType = 1` and `AutoFormatExpression = ''`.
   
 The following tables describe how to set each of the properties to achieve the format that you want.
 
@@ -121,7 +126,7 @@ With the following setup, the **AutoFormatExpression** property is ignored.
   
 |AutoFormatType Property|DecimalPlaces Property|Usage Description|  
 |---------------------------|--------------------------|---------------------------|
-|0|Set to the number of decimal places that you want to display for the value.|Use this configuration when you want to format the decimal value according to the Standard Format 0 (which is the default format) with a specific number of decimal places.<br /><br /> For example, if the value is a US decimal `-76543.21` and you set the **DecimalPlaces** property to `0`, then the value appears as **76,543**. The properties look like this:<br /><br />`AutoFormatType = 0;`<br />`DecimalPlaces = 0;`|
+|0|Set to the number of decimal places that you want to display for the value.|Use this configuration when you want to format the decimal value according to the Standard Format 0 (which is the default format) with a specific number of decimal places.<br /><br /> For example, if the value is a US decimal `-76543.21` and you set the **DecimalPlaces** property to `0`, then the value appears as **-76,543**. The properties look like this:<br /><br />`AutoFormatType = 0;`<br />`DecimalPlaces = 0;`|
 
 ## Setting the AutoFormatExpression property
 
