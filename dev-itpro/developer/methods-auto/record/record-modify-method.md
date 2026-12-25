@@ -2,10 +2,11 @@
 title: "Record.Modify([Boolean]) Method"
 description: "Modifies a record in a table."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/25/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -37,6 +38,11 @@ Specifies whether to run the AL code in the OnModify Trigger. If this parameter 
 
 
 [//]: # (IMPORTANT: END>DO_NOT_EDIT)
+
+## Remarks
+
+If another record variable modified the record after you read it, your variable holds an older version of the record. `Modify` through your variable can then raise an error with the code `DB:RecordChanged`, or overwrite the other change without an error. Read the record again before you change its fields.
+
 ## Related information
 [Record Data Type](record-data-type.md)  
 [Get Started with AL](../../devenv-get-started.md)  
