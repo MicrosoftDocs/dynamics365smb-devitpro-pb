@@ -2,10 +2,11 @@
 title: "Database.LockTimeout([Boolean]) Method"
 description: "Determines whether the lock timeout setting is set to On."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/23/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -43,6 +44,8 @@ This value shows whether to use a lock timeout.
 This method has been designed specifically for use in long-running processes that should not be terminated because of a lock time-out, for example batch jobs that run overnight.  
 
 When the AL code has finished running, the default setting is used again. This method does not change the duration of a lock time-out.  
+
+The default setting is also used again after a `Commit` of database changes. If your code still needs the lock time-out off after the `Commit`, call `LockTimeout(false)` again.
 
 ## Related information
 
