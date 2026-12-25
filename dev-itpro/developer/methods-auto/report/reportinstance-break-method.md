@@ -2,10 +2,11 @@
 title: "Report.Break() Method"
 description: "Exits from a loop or a trigger in a data item trigger of a report or XmlPort."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/25/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -34,7 +35,7 @@ An instance of the [Report](report-data-type.md) data type.
  Compare this with the [QUIT Method \(Report, XMLport\)](../report/reportinstance-quit-method.md).  
 
 > [!NOTE]
-> BREAK still calls remaining triggers for the current record, but the record is omitted from the dataset.
+> BREAK still calls remaining triggers for the current record, but the record is omitted from the dataset. For example, if you call Break in the **OnBeforeAfterGetRecord** trigger of a report extension, the **OnAfterGetRecord** trigger of the report and the **OnAfterAfterGetRecord** trigger of the report extension still run for the current record. The child data items don't run for that record. The remaining records of the data item are skipped, and its **OnPostDataItem** trigger runs.
 
 > [!TIP]  
 > You can also use the [AL BREAK Statement](../../devenv-al-control-statements.md) to exit an iteration or loop. The difference is that the BREAK statement does not terminate the trigger. It just exits the loop.  
