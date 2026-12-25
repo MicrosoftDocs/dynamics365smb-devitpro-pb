@@ -51,7 +51,7 @@ If no filter is set, the field is modified in all records in the table. If a fil
 
 The `OnValidate` field trigger is never run when `ModifyAll` is used. Using ModifyAll() is recommended if field validation is not wanted or needed. Otherwise, [Record.Modify Method](record-modify-method.md) can be used.
 
-You can't use `ModifyAll` to change a field that is part of the primary key. The code compiles, but a runtime error occurs when the method is called.
+You can't use `ModifyAll` to change a field that is part of the primary key. The code compiles, but a runtime error occurs when the method is called on a table that has records.
 
 
 ## Example
