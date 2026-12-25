@@ -2,10 +2,11 @@
 title: "Record.Insert(Boolean) Method"
 description: "Inserts a record into a table."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/25/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -37,6 +38,11 @@ If this parameter is true, the code in the OnInsert Trigger is executed. If this
 
 
 [//]: # (IMPORTANT: END>DO_NOT_EDIT)
+
+## Remarks
+
+A SystemId that you assign to a record variable of a database table before you call this method isn't kept. To insert a record with a specific SystemId, use [Insert(Boolean, Boolean)](record-insert-boolean-boolean-method.md) with the *InsertWithSystemId* parameter set to **true**.
+
 ## Related information
 [Record Data Type](record-data-type.md)  
 [Get Started with AL](../../devenv-get-started.md)  
