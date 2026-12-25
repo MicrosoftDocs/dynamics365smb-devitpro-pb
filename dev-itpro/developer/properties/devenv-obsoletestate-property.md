@@ -2,10 +2,11 @@
 title: "ObsoleteState property"
 description: "Marks whether the object will be deprecated."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/25/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -78,7 +79,7 @@ ObsoleteState = Pending;
 By coding against this property, you can use this property as a way to communicate through code to other developers which objects and elements will become obsolete over time and those which are already obsolete, enabling them to adjust their application code accordingly.
 
 > [!NOTE]  
-> For all elements, except for **Tables** and **Table fields**, setting `ObsoleteState = Removed` will throw [Compiler Error AL0169](../diagnostics/diagnostic-al169.md) because after an appropriate warning state of `Pending`, these elements can be deleted.
+> For all elements, except for **Tables**, **Table fields**, and **Table keys**, setting `ObsoleteState = Removed` will throw [Compiler Error AL0169](../diagnostics/diagnostic-al169.md) because after an appropriate warning state of `Pending`, these elements can be deleted.
 
 > [!NOTE]  
 > When developing using [!INCLUDE[nav_dev_long_md](../includes/nav_dev_long_md.md)] (C/SIDE), you do not get warnings or errors when you compile objects that reference table objects, fields, or keys that are marked as **Pending** or **Removed**. **ObsoleteState** property is only detected by the AL compiler, which will return warnings for references to elements marked as **Pending** and errors for references to elements marked as **Removed**.
