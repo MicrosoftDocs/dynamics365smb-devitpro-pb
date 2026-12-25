@@ -2,9 +2,10 @@
 title: Subscribing to events
 description: Designing event subscribers in AL for Business Central. 
 ms.custom: bap-template
-ms.date: 04/18/2024
+ms.date: 12/26/2026
 ms.topic: how-to
 author: SusanneWindfeldPedersen
+ai-usage: ai-assisted
 ---
  
 # Subscribing to events
@@ -49,7 +50,7 @@ For an explanation about the different types, see [Event Types](devenv-event-typ
     |`<Event Publisher Object Type>`|Specify the type of object that publishes the event. This argument can be `Codeunit`, `Page`, `Report`, `Table`, or `XMLPort`. |no|
     |`<Event Publisher Object>`|Specify the object that publishes the event. You can set this argument to the ID, such as `50100`, or the recommended way is to use the object name by using the syntax `<Object Type>::"<Object Name>"`, such as `Codeunit::"MyPublishers"`, or for database triggers `Database::"Customer"`.|no|
     |`<Published Event Name>`|Specify the name of method that publishes the event in the object that is specified by the `<Event Publisher Object>` parameter. |no|
-    |`<Published Event Element Name>`|Specifies the table field that the trigger event pertains to. This argument only requires a value for database trigger events, that is, when the `<Event Publisher Object Type>` is set to `Table` and the `<Published Event Name>` argument is a validate trigger event, such as `OnAfterValidateEvent`.|no|
+    |`<Published Event Element Name>`|Specifies the table field, page control, or page action that the trigger event pertains to. This argument only requires a value for the trigger events `OnBeforeValidateEvent` and `OnAfterValidateEvent` of a table or page, and `OnBeforeActionEvent` and `OnAfterActionEvent` of a page. For a page, specify the name of the control or action on the page.|no|
     |`<SkipOnMissingLicense>`|Set to `true` to skip the event subscriber method call if the user's license doesn't cover the event subscriber codeunit. If `false`, an error is thrown and the code execution stops. `false` is the default.|yes|
     |`<SkipOnMissingPermission>`|Set to `true` to skip the event subscriber method call if the user doesn't have the correct permissions the event subscriber codeunit. If `false`, an error is thrown and the code execution stops. `false` is the default.  |yes|
    
