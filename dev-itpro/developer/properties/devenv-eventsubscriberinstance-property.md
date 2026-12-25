@@ -2,10 +2,11 @@
 title: "EventSubscriberInstance property"
 description: "Specifies how event subscriber functions in a codeunit are bound to the codeunit instance and the events that they subscribe to."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/26/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -23,7 +24,7 @@ Specifies how event subscriber functions in a codeunit are bound to the codeunit
 |Value|Available or changed with|Description|
 |-----------|-----------|---------------------------------------|
 |**StaticAutomatic**|runtime version 1.0|Subscribers are automatically bound to the events that they subscribe to. |
-|**Manual**|runtime version 1.0|Subscribers are bound to an event only if the **BINDSUBSCRIPTION** method is called from the code that raises the event.|
+|**Manual**|runtime version 1.0|Subscribers are bound to an event only if the **BINDSUBSCRIPTION** method is called. The code that calls the method doesn't have to be the code that raises the event.|
 
 [//]: # (IMPORTANT: END>DO_NOT_EDIT)
 
