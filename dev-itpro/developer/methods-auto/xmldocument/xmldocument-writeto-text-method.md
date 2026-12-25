@@ -2,10 +2,11 @@
 title: "XmlDocument.WriteTo(var Text) Method"
 description: "Serializes and saves the current node to the given variable."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/25/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -37,6 +38,11 @@ The Text variable to which you want to save the serialized representation of the
 
 
 [//]: # (IMPORTANT: END>DO_NOT_EDIT)
+
+## Remarks
+
+If the document has no XML declaration, the text starts with a declaration that has `encoding="utf-16"`. To get another encoding name in the text, such as `utf-8`, set a declaration with [SetDeclaration](xmldocument-setdeclaration-method.md) before you call `WriteTo`.
+
 ## Related information
 [XmlDocument Data Type](xmldocument-data-type.md)  
 [Get Started with AL](../../devenv-get-started.md)  
