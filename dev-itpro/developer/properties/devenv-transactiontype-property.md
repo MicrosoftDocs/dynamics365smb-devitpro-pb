@@ -2,10 +2,11 @@
 title: "TransactionType property"
 description: "Sets the transaction type."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/26/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -50,7 +51,7 @@ The following table shows transaction behavior with SQL Server.
 >  
 > Phantom reads cannot occur with SERIALIZABLE locking because the filter range is locked instead of the records. Phantom reads can occur with REPEATABLE READ locking because only the records are locked. You should know this difference when you upgrade from an earlier version to [!INCLUDE[d365fin_long_md](../includes/d365fin_long_md.md)]. For more information about phantom reads, see [Concurrency Effects](/previous-versions/sql/sql-server-2008-r2/ms190805(v=sql.105)) in the MSDN Library.  
   
-Report and XMLport objects have a **TransactionType** property, which you can view and modify in the **Properties** window. The **TransactionType** property that is specified on a report or XMLport object is used only when you run the report or XMLport from Object Designer.  
+Report and XMLport objects have a **TransactionType** property, which you can view and modify in the **Properties** window. The **TransactionType** property that is specified on a report also applies when AL code runs the report with `Report.Run` and no write is waiting to be committed. For example, if the property is **Browse**, **Report**, or **Snapshot**, an `Insert` call in the report raises an error. The **TransactionType** property that is specified on an XMLport object is used only when you run the XMLport from Object Designer.  
   
 ## Related information
 
