@@ -1,7 +1,7 @@
 ---
 title: System-defined variables
 description: Describes the system-defined variables that are automatically declared and initialized in AL for Business Central.
-ms.date: 04/26/2024
+ms.date: 12/26/2026
 ms.update-cycle: 1095-days
 ms.reviewer: solsen
 ms.topic: article
@@ -9,6 +9,7 @@ ms.custom: evergreen
 author: SusanneWindfeldPedersen
 ms.author: solsen
 ms.collection: get-started
+ai-usage: ai-assisted
 ---
 
 # System-defined variables
@@ -22,7 +23,7 @@ ms.collection: get-started
 |`CurrPage`|This variable specifies the current page.|  
 |`CurrReport`|This variable specifies the current report.|  
 |`RequestOptionsPage`|This variable specifies the request options page for the current report.|  
-|`CurrFieldNo`|This variable specifies the field number of the current field in the current table. Retained for compatibility reasons.| 
+|`CurrFieldNo`|This variable specifies the field number of the current field in the current table. When a value is set in a page field, it holds the number of that field in the `OnValidate` trigger of the table field, also during a nested `Validate` call on the same record. It's 0 for another record variable, and in the `OnInsert` and `OnModify` triggers when the page inserts or modifies the record. It's also 0 when a test codeunit calls `Validate` on its own record variable. Retained for compatibility reasons.| 
 
 ## Using Rec and xRec
 
