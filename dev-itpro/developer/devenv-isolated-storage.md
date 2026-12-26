@@ -1,14 +1,17 @@
 ---
 title: Isolated Storage
 description: Isolated Storage is a data storage that provides isolation between extensions, so that you can keep keys/values in one extension from being accessed from other extensions.
-ms.date: 06/14/2024
+ms.date: 12/26/2026
 ms.topic: article
 author: SusanneWindfeldPedersen
+ai-usage: ai-assisted
 ---
 
 # Isolated Storage
 
 Isolated Storage is a data storage that provides isolation between extensions, so that you can keep keys/values in one extension from being accessed from other extensions. Keys/values in the Isolated Storage are accessible through an API. The option type used for classifying data is [DataScope Option Type](methods-auto/datascope/datascope-option.md) and the data type used is the [IsolatedStorage Data Type](methods-auto/isolatedstorage/isolatedstorage-data-type.md).
+
+Two keys that are the text form of the same GUID, one in uppercase and one in lowercase, are two different keys.
 
 The methods supported for IsolatedStorage are:
 
