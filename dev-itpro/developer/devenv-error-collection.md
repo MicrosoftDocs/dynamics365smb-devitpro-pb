@@ -2,11 +2,12 @@
 title: Collecting Errors
 description: Learn how to write AL code that returns more than one error and presents users with more detailed error information.
 ms.custom: bap-template
-ms.date: 05/19/2025
+ms.date: 12/26/2026
 ms.topic: concept-article
 author: jswymer
 ms.author: jswymer
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 
 # Collecting errors
@@ -15,7 +16,7 @@ This article explains how to write AL code that captures multiple errors and dis
 
 ## How to use the collectible errors feature
 
-Normally, when an error occurs in a procedure, the procedure stops on the first error it meets. Using collectable errors essentially postpones error handling to the end of the procedure call. AL code execution doesn't stop on errors. But instead, it continues until the end and gathers errors as they occur.
+Normally, when an error occurs in a procedure, the procedure stops on the first error it meets. Using collectable errors essentially postpones error handling to the end of the procedure call. AL code execution doesn't stop on collectible errors. But instead, it continues until the end and gathers errors as they occur. An error that isn't collectible, such as `Error('text')`, still stops the procedure that it occurs in, and the code after the error in that procedure doesn't run.
 
 One use of the collectible errors feature is for validating multiple conditions, where you check each condition with a collectible error. Then, instead of stopping the user and presenting each validation separately, you present all errors collected in a single page during the final validation. 
 
