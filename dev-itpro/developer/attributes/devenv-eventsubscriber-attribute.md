@@ -2,10 +2,11 @@
 title: "EventSubscriber attribute"
 description: "Specifies the event to which the method subscribes."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/26/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -45,7 +46,7 @@ Specifies the name of method that publishes the event in the object that is spec
 
 *ElementName*  
 &emsp;Type: [Text](../methods-auto/text/text-data-type.md)  
-Specifies the table field that the trigger event pertains to. This argument only requires a value for database trigger events, that is, when the *ObjectType* is set to **table** and the *EventName* argument is a validate trigger event, such as `OnAfterValidateEvent`.  
+Specifies the table field, page control, or page action that the trigger event pertains to. This argument only requires a value for the trigger events `OnBeforeValidateEvent` and `OnAfterValidateEvent` of a table or page, and `OnBeforeActionEvent` and `OnAfterActionEvent` of a page. For a page, specify the name of the control or action on the page.  
 
 *SkipOnMissingLicense*  
 &emsp;Type: [Boolean](../methods-auto/boolean/boolean-data-type.md)  
