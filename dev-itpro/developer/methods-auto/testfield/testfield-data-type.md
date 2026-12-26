@@ -2,10 +2,11 @@
 title: "TestField data type"
 description: "Represents a testable field on a page."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/26/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -26,7 +27,7 @@ The following methods are available on instances of the TestField data type.
 |[AsBoolean()](testfield-asboolean-method.md)|Converts the value in a field on a test page to a Boolean data type.|
 |[AsDate()](testfield-asdate-method.md)|Converts the value in a field on a test page to a Date data type.|
 |[AsDateTime()](testfield-asdatetime-method.md)|Converts the value in a field on a test page to a DateTime data type.|
-|[AsDecimal()](testfield-asdecimal-method.md)|Converts the value in a field on a test page to a Date data type.|
+|[AsDecimal()](testfield-asdecimal-method.md)|Converts the value in a field on a test page to a Decimal data type.|
 |[AsInteger()](testfield-asinteger-method.md)|Converts the value of the field on a test page to an Integer data type.|
 |[AssertEquals(Any)](testfield-assertequals-method.md)|Asserts that the value in a field on a test page equals a specified value.|
 |[AssistEdit()](testfield-assistedit-method.md)|Provides assist-edit functionality to a field on a test page.|

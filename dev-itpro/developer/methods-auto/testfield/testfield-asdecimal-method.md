@@ -1,11 +1,12 @@
 ---
 title: "TestField.AsDecimal() Method"
-description: "Converts the value in a field on a test page to a Date data type."
+description: "Converts the value in a field on a test page to a Decimal data type."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/26/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -13,7 +14,7 @@ ms.reviewer: solsen
 # TestField.AsDecimal() Method
 > **Version**: _Available or changed with runtime version 1.0._
 
-Converts the value in a field on a test page to a Date data type.
+Converts the value in a field on a test page to a Decimal data type.
 
 
 ## Syntax
