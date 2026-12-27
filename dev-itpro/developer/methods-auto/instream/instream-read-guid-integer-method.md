@@ -2,10 +2,11 @@
 title: "InStream.Read(var Guid [, Integer]) Method"
 description: "Reads a specified number of bytes from an InStream object."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/27/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -44,7 +45,7 @@ Describes the number of characters to be read. If you do not specify Length, the
 
 ## Remarks
 
-Read reads until the specified length or a zero byte. For more information about how zero bytes and line endings are read, see [Write, WriteText, Read, and ReadText Method Behavior Regarding Line Endings and Zero Terminators](../../devenv-write-read-methods-line-break-behavior.md).
+If you don't specify *Length*, a zero byte doesn't end the read of a Guid value: `Read` reads all 16 bytes. For more information about how zero bytes and line endings are read, see [Write, WriteText, Read, and ReadText Method Behavior Regarding Line Endings and Zero Terminators](../../devenv-write-read-methods-line-break-behavior.md).
  
  If the optional return value \(*Read*\) is not present and the data being read is less than the length requested to be read, then you receive an error message.  
   
