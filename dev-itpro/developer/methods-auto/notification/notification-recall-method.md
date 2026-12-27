@@ -2,10 +2,11 @@
 title: "Notification.Recall() Method"
 description: "Recall a sent notification."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/27/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -28,7 +29,7 @@ An instance of the [Notification](notification-data-type.md) data type.
 ## Return Value
 *[Optional] Ok*  
 &emsp;Type: [Boolean](../boolean/boolean-data-type.md)  
-**true** if it succeeds in sending a recall request to the client; otherwise **false**. The same notification can be recalled more than once, without failing. Also, a notification can be recalled successfully even if it hasn't been sent. If you omit this optional return value and the operation does not execute successfully, a runtime error will occur.  
+**true** if it succeeds in sending a recall request to the client; otherwise **false**. The same notification can be recalled more than once, without failing. If a notification that hasn't been sent has an `Id`, it can also be recalled successfully. If it has no `Id`, the method returns **false**. If you omit this optional return value and the operation does not execute successfully, a runtime error will occur.  
 
 
 [//]: # (IMPORTANT: END>DO_NOT_EDIT)
