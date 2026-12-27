@@ -2,10 +2,11 @@
 title: "Report.Language([Integer]) Method"
 description: "Gets or sets the current language setting for the report."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/27/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -42,7 +43,7 @@ The current language setting for the report.
 
 ## Remarks
 
-The `Language` integer parameter must point to a valid Windows Language Code Identifier (LCID). For more information, see [Windows Language Code Identifier (LCID) Reference](/openspecs/windows_protocols/ms-lcid/70feba9f-294e-491e-b6eb-56532684c37f). The `Language` codeunit includes the `GetLanguageId` method that can safely return a valid LCID from a language code in the `Language` table. If you call `Report.Language` with an invalid LCID, then a runtime error occurs.
+The `Language` integer parameter must point to a valid Windows Language Code Identifier (LCID). For more information, see [Windows Language Code Identifier (LCID) Reference](/openspecs/windows_protocols/ms-lcid/70feba9f-294e-491e-b6eb-56532684c37f). The `Language` codeunit includes the `GetLanguageId` method that can safely return a valid LCID from a language code in the `Language` table. If you call `Report.Language` with an invalid LCID, a runtime error occurs. In a report, setting `CurrReport.Language` to 0 or 99999 causes this error, but setting it to -1 doesn't.
 
 If you have reports that you want to print in the language of the recipient rather than in your own working language, you can add a single line of code in the report to handle this. This functionality is already enabled for most reports in the standard [!INCLUDE [prod_short](../../includes/prod_short.md)] database. The document is printed in the language that's specified in the **Language Code** field on the **Customer Card** page.
 
