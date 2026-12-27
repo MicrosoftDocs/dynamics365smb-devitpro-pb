@@ -2,10 +2,11 @@
 title: "File.Write(Text) Method"
 description: "Writes to an MS-DOS encoded file or binary file."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/27/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -38,7 +39,7 @@ The data that you want to write to the file.
 [//]: # (IMPORTANT: END>DO_NOT_EDIT)
 
 ## Remarks  
- You must call the [TextMode Method \(File\)](file-textmode-method.md) before you call the Write method.  
+ You don't have to call the [TextMode Method \(File\)](file-textmode-method.md) before you call the Write method to write a text.  
   
  If [TextMode Method \(File\)](file-textmode-method.md) is set to **true** and *Value* is an integer, then the integer is written as text, followed by a new line character.  
   
