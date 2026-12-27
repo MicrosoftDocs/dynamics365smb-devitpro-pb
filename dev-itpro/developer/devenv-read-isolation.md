@@ -6,8 +6,9 @@ ms.author: magram
 ms.reviewer: jswymer
 
 ms.topic: how-to
-ms.date: 01/08/2024
+ms.date: 12/26/2026
 ms.custom: bap-template
+ai-usage: ai-assisted
 ---
 
 # Record instance isolation level
@@ -47,6 +48,8 @@ end;
 ## Using record instance isolation level
 
 With the introduction of record instance isolation level, it's possible to explicitly select the isolation level for reads on a record instance. Record instance isolation level overrides the transaction's isolation level for a given table. It's possible to both heighten and lower the isolation level, with the effect being localized to the record instance instead of lasting for the entire length of the transaction.
+
+The level is a setting of the record variable. The `Copy` method gives the target variable the same level. An assignment (`:=`) and the `TransferFields` method don't copy it. `Reset`, `Clear`, and `LockTable` on the variable set the level back to `Default`, and `Init` keeps it.
 
 The following example shows AL code with SQL isolation level hints annotated on database reads, with record instance isolation level used to override the transaction's isolation level.
 
