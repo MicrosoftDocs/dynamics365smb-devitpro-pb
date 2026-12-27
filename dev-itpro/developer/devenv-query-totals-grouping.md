@@ -1,9 +1,10 @@
 ---
 title: Aggregating data in query objects
 description: Do calculations on the fields of a column and return the calculated value in the dataset. Know the Dynamics NAV Total methods for running queries.
-ms.date: 05/03/2024
+ms.date: 12/26/2026
 ms.topic: concept-article
 author: jswymer
+ai-usage: ai-assisted
 ---
 
 # Aggregating data in query objects
@@ -30,6 +31,8 @@ column(Name; Field)
 ```
 
 Setting an aggregate method on a column will automatically group the resultant data set by the other columns in the query. Records that have matching values for the other columns are grouped together into a single row in the results. The aggregate method is then applied against the group and a summary value returned in the row. It's similar to the GROUP BY clause in SQL SELECT statements.
+
+If a query has one data item, its table has no records, and no filter is set, the result depends on the columns. If every column has a `Sum`, `Count`, `Average`, `Min`, or `Max` method, the query returns one row with 0 in the numeric columns. If the query also has a column without a `Method` property, it returns no rows.
 
 The aggregate methods and grouping are further explained in the following sections.  
   
