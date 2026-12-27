@@ -1,11 +1,12 @@
 ---
 title: "System.GetLastErrorText(Boolean) Method"
-description: "Gets the last error that occurred in the debugger."
+description: "Gets the text of the last error that occurred."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/27/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -13,7 +14,7 @@ ms.reviewer: solsen
 # System.GetLastErrorText(Boolean) Method
 > **Version**: _Available or changed with runtime version 7.0._
 
-Gets the last error that occurred in the debugger.
+Gets the text of the last error that occurred.
 
 
 ## Syntax
