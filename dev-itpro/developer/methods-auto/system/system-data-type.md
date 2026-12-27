@@ -2,10 +2,11 @@
 title: "System data type"
 description: "Is a complex data type."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/27/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -69,8 +70,8 @@ The following methods are available on the System data type.
 |[GetLastErrorCallStack()](system-getlasterrorcallstack-method.md)|Gets the call stack from where the last error occurred.|
 |[GetLastErrorCode()](system-getlasterrorcode-method.md)|Gets the classification of the last error that occurred.|
 |[GetLastErrorObject()](system-getlasterrorobject-method.md)|Gets the last System.Exception object that occurred.|
-|[GetLastErrorText()](system-getlasterrortext--method.md)|Gets the last error that occurred in the debugger.|
-|[GetLastErrorText(Boolean)](system-getlasterrortext-boolean-method.md)|Gets the last error that occurred in the debugger.|
+|[GetLastErrorText()](system-getlasterrortext--method.md)|Gets the text of the last error that occurred.|
+|[GetLastErrorText(Boolean)](system-getlasterrortext-boolean-method.md)|Gets the text of the last error that occurred.|
 |[GetUrl(ClientType [, Text] [, ObjectType] [, Integer] [, Record] [, Boolean])](system-geturl-clienttype-string-objecttype-integer-table-boolean-method.md)|Generates a URL for the specified client target that is based on the configuration of the server instance. If the code runs in a multitenant deployment architecture, the generated URL will automatically apply to the tenant ID of the current user.|
 |[GetUrl(ClientType, Text, ObjectType, Integer, RecordRef [, Boolean])](system-geturl-clienttype-string-objecttype-integer-recordref-boolean-method.md)|Generates a URL for the specified client target that is based on the configuration of the server instance. If the code runs in a multitenant deployment architecture, the generated URL will automatically apply to the tenant ID of the current user.|
 |[GetUrl(ClientType [, Text] [, ObjectType] [, Integer] [, Record] [, Boolean] [, Text])](system-geturl-clienttype-string-objecttype-integer-table-boolean-string-method.md)|Generates a URL for the specified client target that is based on the configuration of the server instance. If the code runs in a multitenant deployment architecture, the generated URL will automatically apply to the tenant ID of the current user.|

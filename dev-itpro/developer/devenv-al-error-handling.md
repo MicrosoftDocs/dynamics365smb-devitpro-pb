@@ -1,13 +1,14 @@
 ---
 title: AL error handling
 description: Deal with unexpected situations that occur when code is run in AL for Business Central.
-ms.date: 03/01/2024
+ms.date: 12/27/2026
 ms.update-cycle: 1095-days
 ms.topic: concept-article
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
 ms.custom: evergreen
 ms.collection: get-started
+ai-usage: ai-assisted
 ---
 
 # AL error handling
@@ -40,7 +41,7 @@ For examples of using different error handling methods in AL, see the following 
 |[GetLastErrorCallStack Method](methods-auto/system/system-getlasterrorcallstack-method.md)| Gets the call stack from where the last error occurred. |
 |[GetLastErrorCode Method](methods-auto/system/system-getlasterrorcode-method.md)| Gets the classification of the last error that occurred. |
 |[GetLastErrorObject Method](methods-auto/system/system-getlasterrorobject-method.md)| Gets the last System.Exception object that occurred. |
-|[GetLastErrorText Method](methods-auto/system/system-getlasterrortext--method.md)| Gets the last error that occurred in the debugger. |
+|[GetLastErrorText Method](methods-auto/system/system-getlasterrortext--method.md)| Gets the text of the last error that occurred. |
 
 > [!TIP]  
 > If you already know the name of a data type, use the **Filter by title** field in the upper left corner, above the table of contents to find the topic faster.
