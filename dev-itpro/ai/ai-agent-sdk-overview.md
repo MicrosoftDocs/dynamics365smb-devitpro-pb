@@ -39,7 +39,7 @@ To define an agent in AL, you need to extend the enum that defines the available
 |-----------|---------|
 | `IAgentFactory` | Defines how agent instances are created and configured, including default settings, setup pages, and creation rules. |
 | `IAgentMetadata` | Provides runtime metadata for individual agent instances, such as initials, setup pages, summary pages, and annotations. |
-| `IAgentTaskExecution` | Controls how agents process and execute tasks, including message analysis, user intervention suggestions, page context, and business skills enablement (version 30.0 and later). |
+| `IAgentTaskExecution` | Controls how agents process and execute tasks, including message analysis, user intervention suggestions, page context, and control over business skills (version 30.0 and later). |
 
 Learn more in [Define and register an agent programmatically  (preview)](ai-agent-sdk-define-register.md).
 

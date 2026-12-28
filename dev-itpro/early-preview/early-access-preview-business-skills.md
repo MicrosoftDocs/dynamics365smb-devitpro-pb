@@ -96,11 +96,11 @@ The **Use business skills** toggle is on by default for new agents and off by de
 1. In the agent dialog, make sure **Use business skills** is turned on. Activate the agent and follow the steps to run a task from a template.
 1. Review the agent task list. The agent should find the sales order you modified and indicate that it isn't ready to release because of partial shipping.
 
-## Use business skills with coded agents
+## Control business skills for coded agents
 
-From Business Central version 30.0, agents implemented in AL can opt in to business skills through `IAgentTaskExecution.IsBusinessSkillsEnabledForAgent(AgentId: Guid): Boolean`. The default implementation returns `false`. To enable business skills for your agent, implement the method and register the codeunit as the `IAgentTaskExecution` implementation for your agent type.
+From Business Central version 30.0, developers can control whether agents implemented in AL use business skills through `IAgentTaskExecution.IsBusinessSkillsEnabledForAgent(AgentId: Guid): Boolean`. To explicitly enable or disable business skills for your agent, implement the method and register the codeunit as the `IAgentTaskExecution` implementation for your agent type.
 
-Learn more in [Enable business skills for a coded agent](../ai/ai-agent-sdk-define-register.md#enable-business-skills). The preview prerequisites and limitations in this article also apply to coded agents.
+Learn more in [Control business skills for an agent](../ai/ai-agent-sdk-define-register.md#control-business-skills-for-an-agent). The preview prerequisites and limitations in this article also apply to coded agents.
 
 ## AI consumption and billing
 

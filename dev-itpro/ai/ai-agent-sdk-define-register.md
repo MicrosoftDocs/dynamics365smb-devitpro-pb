@@ -313,12 +313,14 @@ begin
 end;
 ```
 
-### Enable business skills
+### Control business skills for an agent
+
+This method is available from Business Central version 30.0. Business skills are an early access preview feature. Your environment must meet the [Business skills preview prerequisites](../early-preview/early-access-preview-business-skills.md#prerequisites).
+
+The `IsBusinessSkillsEnabledForAgent(AgentId: Guid): Boolean` method controls whether an agent instance can use business skills during task execution. Return `true` to enable business skills for the specified agent, or `false` to disable them.
 
 > [!NOTE]
-> This method is available from Business Central version 30.0. Business skills are an early access preview feature. Your environment must meet the [Business skills preview prerequisites](../early-preview/early-access-preview-business-skills.md#prerequisites).
-
-The `IsBusinessSkillsEnabledForAgent(AgentId: Guid): Boolean` method specifies whether an agent instance is enabled to use business skills during task execution. Return `true` to enable business skills for the specified agent, or `false` to disable them. The default implementation returns `false`, so an implementation that doesn't override this method doesn't opt in.
+> The default implementation currently returns `false`. In a future release, it will return `true` so business skills are enabled by default for agents.
 
 `AgentId` is the agent's user security ID, not its `Agent Metadata Provider` enum value. The callback is available to extensions that target `Cloud` and doesn't require an implementation of the experimental interface.
 
@@ -336,7 +338,7 @@ codeunit 50102 MyAgentTaskExecution implements IAgentTaskExecution
 }
 ```
 
-Register this codeunit with `IAgentTaskExecution = MyAgentTaskExecution` in your `Agent Metadata Provider` enum extension, as shown in [Register the agent type](#register-the-agent-type). Defining the method without registering the implementation doesn't enable business skills for your agent type.
+To use this implementation, register the codeunit with `IAgentTaskExecution = MyAgentTaskExecution` in your `Agent Metadata Provider` enum extension, as shown in [Register the agent type](#register-the-agent-type).
 
 For per-agent configuration, return the agent's stored setting instead of always returning `true`, using `AgentId` to identify the agent instance. The callback doesn't create a configuration field or a UI toggle; your extension must provide those if needed. Keep the callback read-only because the platform can evaluate it in a read-only session.
 
