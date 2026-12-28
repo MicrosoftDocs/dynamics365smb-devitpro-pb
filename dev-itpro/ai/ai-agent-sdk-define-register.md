@@ -344,6 +344,8 @@ For per-agent configuration, return the agent's stored setting instead of always
 
 If your agent previously enabled business skills through `IAgentExperimental.IsOptInFeatureEnabled` and `"Agent Opt In Feature"::BusinessIQ`, migrate that logic to `IsBusinessSkillsEnabledForAgent`. The obsolete `BusinessIQ` enum value is retained for compatibility, but no longer controls business skills enablement.
 
+To create and maintain skills from AL, see [Manage business skills programmatically (preview)](ai-agent-sdk-business-skills.md).
+
 ## IAgentArchiving interface
 
 [!INCLUDE [2026-releasewave2-later](../includes/2026-releasewave2-later.md)]

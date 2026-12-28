@@ -54,6 +54,12 @@ Once you've defined your agent type, you need to create setup pages and configur
 
 Learn more in [Agent setup and configuration (preview)](ai-agent-sdk-configuration.md).
 
+## Managing business skills programmatically
+
+From Business Central version 30.0, use the `Business Skill Builder` and `Business Skill` codeunits to create skills from extension resources, update their content and metadata, and manage activation and deletion.
+
+Learn more in [Manage business skills programmatically (preview)](ai-agent-sdk-business-skills.md).
+
 ## Managing agent tasks programmatically 
 
 The API for building agents provides codeunits to trigger and manage agent tasks programmatically:
@@ -70,6 +76,7 @@ Learn more in [Managing agent tasks programmatically  (preview)](ai-agent-sdk-ta
 
 [Define and register an agent programmatically (preview)](ai-agent-sdk-define-register.md)  
 [Agent setup and configuration (preview)](ai-agent-sdk-configuration.md)  
+[Manage business skills programmatically (preview)](ai-agent-sdk-business-skills.md)  
 [Managing agent tasks programmatically (preview)](ai-agent-sdk-tasks.md)  
 [Overview (preview)](ai-development-toolkit-landing-page.yml)  
 [Designing and coding agents (preview)](ai-development-toolkit-overview.md)   

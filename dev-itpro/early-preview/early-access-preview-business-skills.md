@@ -102,6 +102,12 @@ From Business Central version 30.0, developers can control whether agents implem
 
 Learn more in [Control business skills for an agent](../ai/ai-agent-sdk-define-register.md#control-business-skills-for-an-agent). The preview prerequisites and limitations in this article also apply to coded agents.
 
+## Manage business skills with AL
+
+From Business Central version 30.0, you can package skill instructions in extensions and use the public AL APIs to create skills, update their content and versions, and manage their activation state.
+
+Learn more in [Manage business skills programmatically (preview)](../ai/ai-agent-sdk-business-skills.md).
+
 ## AI consumption and billing
 
 During the early access preview, you might incur usage-based billing, depending on how you use business skills.
@@ -147,16 +153,14 @@ Microsoft is actively working on evolving this feature. The following limitation
 - You can't author skills that are only used by a specific agent.
 - AI-assisted authoring of business skills and automated quality checks aren't supported in Copilot chat.
 - You can't reference additional resources from skills, such as documents, people, custom MCP servers, or scripts.
-- You can't author skills directly in AL or add them via MCP.
+- You can't add skills via MCP.
 - This feature was validated in English only. You can use it in other languages, but it might not work as intended. Language quality can vary based on your interaction or system settings, which might affect accuracy and the user experience.
 
 ### Limitations with governance and distribution
 
 - There's currently no grouping or organizing mechanism for skills.
 - You can't use security permissions to determine which users can edit or read specific business skills.
-- You can't package and deploy skills using extensions.
 - The platform currently offers no way to hide skill content to protect intellectual property.
-- There's no lifecycle management or versioning capability.
 
 ### Limitations with skill discovery and usage
 
