@@ -100,13 +100,6 @@ Use the `Business Skill` codeunit to manage the skill's lifecycle. These methods
 
 These operations remain subject to the applicable permissions and validation.
 
-## Read content and check availability
-
-The `Business Skill` codeunit also provides methods that take a `Business Skill` record:
-
-- `GetContent(var BusinessSkill)` loads and returns the stored instructions as `SecretText`.
-- `IsAvailable(BusinessSkill)` returns whether the skill is active and available for use.
-
 ## Related information
 
 [Control business skills for an agent](ai-agent-sdk-define-register.md#control-business-skills-for-an-agent)  
