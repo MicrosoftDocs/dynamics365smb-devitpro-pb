@@ -8,8 +8,9 @@ ms.topic: how-to
 ms.collection:
   - get-started
   - bap-ai-copilot
-ms.date: 10/02/2026
+ms.date: 12/28/2026
 ms.update-cycle: 180-days
+ai-usage: ai-assisted
 ---
 
 # Configure agents programmatically (preview)
@@ -217,6 +218,7 @@ Other applications can then call these public procedures to interact with your a
 
 ## Related information
 
+[Manage business skills programmatically (preview)](ai-agent-sdk-business-skills.md)  
 [Create agent setup pages (preview)](ai-agent-sdk-setup-page.md)  
 [Understand agent visibility (preview)](ai-development-toolkit-agent-visibility.md#archived-agents)  
 [Coding agents in AL (preview)](ai-agent-sdk-overview.md)  
