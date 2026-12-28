@@ -1,7 +1,7 @@
 ---
 title: Business Skills in Business Central (Early Access Preview for Partner Sandbox Environments Only)
 description: Learn about the early access preview of business skills, try shared instructions with Copilot and custom agents, and provide feedback to Microsoft.
-ms.date: 12/08/2026
+ms.date: 12/28/2026
 author: jswymer
 ms.author: jswymer
 ms.reviewer: jswymer
@@ -54,7 +54,7 @@ User requirements:
 - Users have a valid Business Central license. A Microsoft 365 Copilot license isn't required for this feature, but it is required to experience the full range of Copilot capabilities.
 - Users have access to Microsoft Copilot in the Microsoft 365 tenant. Learn more in [Manage Microsoft Copilot settings in the Microsoft 365 admin center](/microsoft-365/copilot/microsoft-365-copilot-page).
 
-No additional setup, settings, configuration, MCP connectivity, or model training is required to use business skills.
+No additional environment setup, MCP connectivity, or model training is required to use business skills. Enable business skills for individual agents as described in this article.
 
 ## Use business skills with Copilot
 
@@ -95,6 +95,12 @@ The **Use business skills** toggle is on by default for new agents and off by de
 1. Create a new agent from the agent avatar in Business Central. You can create your own agent from scratch or use the Sales Validation Agent sample. The remaining steps assume you're using the Sales Validation Agent sample. Learn more in [Create a Sales Validation Agent (preview)](../ai/ai-development-toolkit-sales-validation.md).
 1. In the agent dialog, make sure **Use business skills** is turned on. Activate the agent and follow the steps to run a task from a template.
 1. Review the agent task list. The agent should find the sales order you modified and indicate that it isn't ready to release because of partial shipping.
+
+## Use business skills with coded agents
+
+From Business Central version 30.0, agents implemented in AL can opt in to business skills through `IAgentTaskExecution.IsBusinessSkillsEnabledForAgent(AgentId: Guid): Boolean`. The default implementation returns `false`. To enable business skills for your agent, implement the method and register the codeunit as the `IAgentTaskExecution` implementation for your agent type.
+
+Learn more in [Enable business skills for a coded agent](../ai/ai-agent-sdk-define-register.md#enable-business-skills). The preview prerequisites and limitations in this article also apply to coded agents.
 
 ## AI consumption and billing
 
@@ -154,7 +160,7 @@ Microsoft is actively working on evolving this feature. The following limitation
 
 ### Limitations with skill discovery and usage
 
-- Business skills aren't yet supported with the Copilot Cowork plugin for Business Central, via MCP tools, or for coded custom agents using the agent SDK.
+- Business skills aren't yet supported with the Copilot Cowork plugin for Business Central or via MCP tools.
 
 ## Responsible AI FAQ for business skills
 

@@ -8,8 +8,9 @@ ms.topic: concept-article
 ms.collection:
   - get-started
   - bap-ai-copilot
-ms.date: 10/02/2026
+ms.date: 12/28/2026
 ms.update-cycle: 180-days
+ai-usage: ai-assisted
 ---
 
 # Coding agents in AL (preview)
@@ -38,7 +39,7 @@ To define an agent in AL, you need to extend the enum that defines the available
 |-----------|---------|
 | `IAgentFactory` | Defines how agent instances are created and configured, including default settings, setup pages, and creation rules. |
 | `IAgentMetadata` | Provides runtime metadata for individual agent instances, such as initials, setup pages, summary pages, and annotations. |
-| `IAgentTaskExecution` | Controls how agents process and execute tasks, including message analysis, user intervention suggestions, and page context. |
+| `IAgentTaskExecution` | Controls how agents process and execute tasks, including message analysis, user intervention suggestions, page context, and business skills enablement (version 30.0 and later). |
 
 Learn more in [Define and register an agent programmatically  (preview)](ai-agent-sdk-define-register.md).
 

@@ -8,8 +8,9 @@ ms.topic: concept-article
 ms.collection:
   - get-started
   - bap-ai-copilot
-ms.date: 10/02/2026
+ms.date: 12/28/2026
 ms.update-cycle: 180-days
+ai-usage: ai-assisted
 ---
 
 # Define and register an agent programmatically (preview)
@@ -311,6 +312,35 @@ begin
     end;
 end;
 ```
+
+### Enable business skills
+
+> [!NOTE]
+> This method is available from Business Central version 30.0. Business skills are an early access preview feature. Your environment must meet the [Business skills preview prerequisites](../early-preview/early-access-preview-business-skills.md#prerequisites).
+
+The `IsBusinessSkillsEnabledForAgent(AgentId: Guid): Boolean` method specifies whether an agent instance is enabled to use business skills during task execution. Return `true` to enable business skills for the specified agent, or `false` to disable them. The default implementation returns `false`, so an implementation that doesn't override this method doesn't opt in.
+
+`AgentId` is the agent's user security ID, not its `Agent Metadata Provider` enum value. The callback is available to extensions that target `Cloud` and doesn't require an implementation of the experimental interface.
+
+The following example enables business skills for all agent instances that use this task-execution implementation:
+
+```al
+using System.Agents;
+
+codeunit 50102 MyAgentTaskExecution implements IAgentTaskExecution
+{
+    procedure IsBusinessSkillsEnabledForAgent(AgentId: Guid): Boolean
+    begin
+        exit(true);
+    end;
+}
+```
+
+Register this codeunit with `IAgentTaskExecution = MyAgentTaskExecution` in your `Agent Metadata Provider` enum extension, as shown in [Register the agent type](#register-the-agent-type). Defining the method without registering the implementation doesn't enable business skills for your agent type.
+
+For per-agent configuration, return the agent's stored setting instead of always returning `true`, using `AgentId` to identify the agent instance. The callback doesn't create a configuration field or a UI toggle; your extension must provide those if needed. Keep the callback read-only because the platform can evaluate it in a read-only session.
+
+If your agent previously enabled business skills through `IAgentExperimental.IsOptInFeatureEnabled` and `"Agent Opt In Feature"::BusinessIQ`, migrate that logic to `IsBusinessSkillsEnabledForAgent`. The obsolete `BusinessIQ` enum value is retained for compatibility, but no longer controls business skills enablement.
 
 ## IAgentArchiving interface
 
