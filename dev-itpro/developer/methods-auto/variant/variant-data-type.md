@@ -2,10 +2,11 @@
 title: "Variant data type"
 description: "Represents an AL variable object."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/31/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -91,6 +92,27 @@ The following methods are available on instances of the Variant data type.
 |[IsXmlWriteOptions()](variant-isxmlwriteoptions-method.md)|Indicates whether an AL variant contains an XmlWriteOptions variable.|
 
 [//]: # (IMPORTANT: END>DO_NOT_EDIT)
+
+## Remarks
+
+### Records in a Variant
+
+If you assign a record to a Variant, for example `MyVariant := MyRecord;`, the Variant holds a copy of the record variable as it is at that moment. Later changes to the record variable, such as other filters, another current record, or new field values, don't change the Variant.
+
+- [RecordRef.GetTable](../recordref/recordref-gettable-method.md) with the Variant gives the RecordRef the filters, the current key, the marks and the `MarkedOnly` setting, the `ReadIsolation` setting, and the field values that the record variable had when it was assigned.
+- If you assign the Variant to a record variable, for example `MyRecord := MyVariant;`, only the field values are assigned. The record variable doesn't get the filters, the key, or the marks. It stays temporary or not temporary, as it's declared. If it isn't temporary, `Insert` inserts the record into the table in the database, also when the Variant holds a temporary record.
+- The company that `ChangeCompany` selected for the record isn't kept in the Variant. A RecordRef in a Variant keeps its company.
+
+### Temporary records in a Variant
+
+- If you assign a temporary record to a Variant variable, for example `MyVariant := MyTempRecord;`, the Variant holds a temporary record with an empty temporary table. The records of `MyTempRecord` aren't in it.
+- If you pass a temporary record directly as the argument of a Variant parameter, or return it with `exit` from a method whose return type is Variant, the Variant uses the same temporary table as the temporary record. If you assign such a Variant to another Variant, both use the same temporary table. A record that you insert through one of them is also there for the others.
+- To read these records through a temporary record variable, use `OtherTempRecord.Copy(MyVariant, true);`. Learn more in [Record.Copy method](../record/record-copy-method.md).
+
+### RecordRef in a Variant
+
+If you assign a RecordRef to a Variant, the Variant refers to the same RecordRef. Filters that you set and records that you find through the RecordRef after the assignment are also visible through the Variant.
+
 ## Related information  
 [Get Started with AL](../../devenv-get-started.md)  
 [Developing Extensions](../../devenv-dev-overview.md)  
