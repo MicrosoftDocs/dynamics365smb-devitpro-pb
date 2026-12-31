@@ -3,7 +3,7 @@ title: "Page Background Tasks in Business Central"
 description: Create page background tasks in Business Central to run read-only calculations, handle results and errors, and keep pages responsive.
 author: jswymer
 ms.author: jswymer
-ms.date: 12/07/2026
+ms.date: 12/31/2026
 ms.topic: how-to
 ms.reviewer: jswymer
 ai-usage: ai-assisted
@@ -88,7 +88,7 @@ The background task codeunit is a standard codeunit, which you create like any o
 
 - The `OnRun()` trigger runs without a record.
 - It can't display any UI.
-- It can read persistent data but can't change it. A write attempt fails with a read-only restriction or a denied write operation. For example, an insert can produce a message such as `You don't have the following permissions on TableData 50125: Insert`. Granting more write permissions doesn't make the child session writable.
+- It can read persistent data but can't change it. A write attempt fails with a read-only restriction or a denied write operation. For example, an insert can produce a message such as `You don't have the following permissions on TableData 50125: Insert`. Granting more write permissions doesn't make the child session writable. This also applies to Isolated Storage. For example, when a test runs the task with `TestPage.RunPageBackgroundTask`, `IsolatedStorage.Set` and `IsolatedStorage.Delete` fail with the error code `DB:ReadOnlySession`, and `IsolatedStorage.Get` and `IsolatedStorage.Contains` of a key that doesn't exist return `false` without an error.
 - Convert typed values to and from text by using `Format()` and `Evaluate()`.
 
 Learn more about creating the object in [Codeunit object](devenv-codeunit-object.md).
