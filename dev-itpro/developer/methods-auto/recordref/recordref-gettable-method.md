@@ -2,10 +2,11 @@
 title: "RecordRef.GetTable(Record) Method"
 description: "Gets the table of a Record variable and causes the RecordRef to refer to the same table."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/31/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -34,7 +35,9 @@ Use this record variable to specify the table to which the RecordRefVar refers.
 [//]: # (IMPORTANT: END>DO_NOT_EDIT)
 
 ## Remarks  
- Any filters that are applied to the *RecordVar* are also applied to the *RecordRefVar*.  
+ `GetTable` copies these settings and values of the record to the RecordRef: the filters, the current key and sort order, the marks and the `MarkedOnly` setting, the field values of the current record (also values that aren't saved yet), and the `SetAutoCalcFields`, `SetLoadFields`, and `ReadIsolation` settings. The RecordRef gets copies. Later changes to the filters or field values of the record don't change the RecordRef, and changes to the filters or field values of the RecordRef don't change the record.
+
+ If the record is temporary, the RecordRef is also temporary and uses the same temporary table as the record. Records that you insert or delete through the RecordRef are also inserted or deleted for the record, and the other way around.  
   
  Another way to select the table to which a RecordRef refers is to use the [Open Method \(RecordRef\)](recordref-open-method.md) and specify a table number in the parameters.  
   
