@@ -2,10 +2,11 @@
 title: "Record.FilterGroup([Integer]) Method"
 description: "Gets or sets the filter group that is applied to a table."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/31/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -76,8 +77,16 @@ If you have filters on *multiple fields in the same filter group*, then only rec
   
 A filter set in a group different from filter group 0 cannot be changed by a user that uses a filter dialog to set a filter. If, for example, a filter has been set on customer numbers 1000 to 2000 in group 4, then the user can set a filter that delimits this selection further, but cannot widen it to include customer numbers outside the range 1000 to 2000.  
   
+### Filters in filter group 1
+
+A filter in filter group 1 isn't a setting of the record variable that sets it. It applies to the table until a record variable removes it or the session ends. Every other `Record` and `RecordRef` variable of the same table uses the filter and returns it in its own filter group 1. This includes variables in other methods and objects, temporary record variables, and records that are passed by value. The filters of the other filter groups apply only to the record variable that sets them.
+
+- If any record variable of the table sets a new filter on the same field in filter group 1, the new filter replaces the previous filter for all variables.
+- `Count`, `IsEmpty`, `FindFirst`, `FindLast`, `FindSet`, `ModifyAll`, and `DeleteAll` only include the records within the filter. `Get`, `Insert`, `Modify`, and `Delete` also reach records outside the filter.
+- `Reset` and `Clear` don't remove a filter in filter group 1. The filter also stays when the variable that set it goes out of scope. In a test codeunit, the filter is still there in the next test method.
+
 ### Reset filter
-To reset the filters in filter group 1, you add an empty filter to the group. To add an empty filter, to filter group 1, you must first set the filter group.  
+To reset the filters in filter group 1, you add an empty filter to the group. `Reset` and `Clear` aren't enough. You can add the empty filter through any record variable of the table. To add an empty filter, to filter group 1, you must first set the filter group.  
   
 ```al
 Rec.FilterGroup(1);  
