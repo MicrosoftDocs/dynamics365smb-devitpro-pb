@@ -2,10 +2,11 @@
 title: "RecordRef.SetTable(Record, Boolean) Method"
 description: "Sets the table to which a Record variable refers as the same table as a RecordRef variable."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/31/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -36,6 +37,11 @@ Specifies whether the method copies filters, views, automatically calculated Flo
 
 
 [//]: # (IMPORTANT: END>DO_NOT_EDIT)
+
+## Remarks
+
+If *ShareTable* is `true`, both the RecordRef and the record must be temporary. If they aren't temporary, this error occurs: "The COPY function can only be used with the shareTable argument set to true if both records are temporary." If both are temporary, the record uses the same temporary table as the RecordRef.
+
 ## Related information
 [RecordRef Data Type](recordref-data-type.md)  
 [Getting Started with AL](../../devenv-get-started.md)  
