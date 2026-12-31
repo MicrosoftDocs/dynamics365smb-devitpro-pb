@@ -2,10 +2,11 @@
 title: "EventSubscriberInstance property"
 description: "Specifies how event subscriber functions in a codeunit are bound to the codeunit instance and the events that they subscribe to."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/31/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -53,6 +54,13 @@ This setting enables you to control which event subscriber instances are called 
  The binding of event subscribers to events is manual. To establish the binding, you must call the **BindSubscription** method to pass an instance of an event subscriber codeunit. Only then will the event subscribers be called.
 
 You stop the event subscriber calls by either calling the **UnBindSubscription** method or by letting the previously bound instance go out of scope. For example, you declare a local variable, call **BindSubscription**, and then eventually exit the method that declares the local variable. All bindings on the instance are automatically unbound.
+
+Unless you call **UnBindSubscription**, the binding stays while a variable still refers to the bound instance:
+
+- If you pass the bound codeunit variable by value to another method, the method gets the same instance. The binding stays when the method returns.
+- If a method binds an instance in a local variable and assigns it to a variable of the caller, the binding stays after the method returns.
+- If only local variables of a method refer to the instance, also several of them, the binding ends when the method returns.
+- If the codeunit has the [SingleInstance property](devenv-singleinstance-property.md) set to `true`, the binding stays after the local variable goes out of scope. You can end it by calling **UnBindSubscription** with another variable of the same codeunit.
 
 By controlling the instance of the subscriber codeunit, you control the lifespan. If you store the instance on a single instance codeunit global variable, you're effectively creating a binding that lasts the whole session. However, it's still only bound for the current session. Other sessions must also call **BindSubscription** to establish the direct binding to the instance of the subscriber codeunit. 
 
