@@ -3,11 +3,12 @@ title: Events in Microsoft Dynamics 365 Business Central
 description: Events are a programming concept that can ease application upgrade and limit the code modifications in customized applications during platform changes. 
 author: jswymer
 ms.author: solsen
-ms.date: 04/24/2025
+ms.date: 12/31/2026
 ms.update-cycle: 1095-days
 ms.topic: article
 ms.reviewer: solsen
 ms.custom: evergreen
+ai-usage: ai-assisted
 ---
 
 # Events in AL
@@ -69,6 +70,15 @@ Implementing events consists of the following tasks:
 
     At the consumer end, add one or more subscriber methods that subscribe to published events when they're raised. Learn more in [Subscribing to events](devenv-subscribing-to-events.md).  
 
+
+## See which subscribers are registered
+
+The **Event Subscription** virtual table has one row for each event subscriber method. You can read it in AL code to check that a subscriber is registered and that it runs. These columns are useful:
+
+- **Event Type**: `Trigger` for a table or page trigger event, `Integration` for an integration event, and `Business` for a business event.
+- **Published Function**: the name of the event. For a table field trigger event, the name is followed by ` - ` and the field name, for example `OnBeforeValidateEvent - Name`. For a page field or page action trigger event, the name is followed by ` - ` and a number.
+- **Number of Calls**: increases by one each time the subscriber runs for the event.
+- **Active**, **Originating App Name**, and **Subscriber Instance**: whether the subscription is active, the app that contains the subscriber, and how the subscriber is bound, for example `Static-Automatic`.
 
 ## Related information
 
