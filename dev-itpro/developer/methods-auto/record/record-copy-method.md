@@ -2,10 +2,11 @@
 title: "Record.Copy(Record [, Boolean]) Method"
 description: "Copies a specified record's filters, views, automatically calculated FlowFields, marks, fields, and keys that are associated with the record from a table or creates a reference to a record."
 ms.author: solsen
-ms.date: 10/01/2026
+ms.date: 12/31/2026
 ms.topic: reference
 author: SusanneWindfeldPedersen
 ms.reviewer: solsen
+ai-usage: ai-assisted
 ---
 [//]: # (START>DO_NOT_EDIT)
 [//]: # (IMPORTANT:Do not edit any of the content between here and the END>DO_NOT_EDIT.)
@@ -44,6 +45,19 @@ The behavior of the `Copy` method depends on the `ShareTable` parameter and whet
 - **`ShareTable` is `false` (default):** The method copies the current record's field values, filters, sorting, marks, field load info, read behavior, and automatically calculated FlowFields from the source record to the target record. The two records are fully independent afterward — changes to one don't affect the other. This works regardless of whether the source or target is temporary.
 
 - **`ShareTable` is `true`:** The method shares the underlying temporary table data between the source and target records so that both records point to the same in-memory data. Both the source and target records must be temporary. If either record isn't temporary, a runtime error occurs.
+
+  The target record also gets the filters, the key, the sort order, the marks, and the field values of the source record. After the call, the two record variables keep their own views. For example, `Reset` on the target record doesn't remove the filters and marks of the source record.
+
+  If either record isn't temporary, the error message is: "The COPY function can only be used with the shareTable argument set to true if both records are temporary."
+
+### Copy without ShareTable doesn't copy the records of a temporary table
+
+When `ShareTable` is `false`, the target record keeps its own table:
+
+- If both records are temporary, the target record keeps its own temporary table. For example, if the temporary table of the target record is empty, it stays empty after the call.
+- If the source record isn't temporary and the target record is temporary, the target record keeps its own records. The copied filters and key apply to these records.
+
+To work on the same temporary records through both records, set `ShareTable` to `true`.
 
 ### Copy from a temporary record to a non-temporary record
 
